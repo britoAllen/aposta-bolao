@@ -3,1048 +3,516 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mega da Virada - R$ 1 Bilhão | Bolão Oficial</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#f3f6f4">
-
+    <title>Admin Dashboard | Mega da Virada</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <script src="config.js"></script>
 
     <style>
         :root {
-            --bg-page: #f3f6f4;
-            --surface-card: #fcfdfb;
-            --surface-tint: #ebf2ed;
-            --text-main: #1d2c23;
-            --text-muted: #5b6d62;
-            --emerald-soft: #1f7a4c;
-            --emerald-light: #e3f1ea;
+            --bg-soft: #f3f6f4;
+            --card-soft: #fcfdfb;
+            --tint-soft: #ebf2ed;
+            --text-soft: #1d2c23;
+            --muted-soft: #5b6d62;
+            --green-soft: #1f7a4c;
             --amber-soft: #b57910;
-            --amber-light: #fdf4e2;
             --border-soft: #d6e1da;
         }
-
         body {
-            background: linear-gradient(180deg, #eef4f0 0%, #f6f4ed 55%, #f2f6f3 100%);
-            color: var(--text-main);
+            background: linear-gradient(180deg, #eef4f0 0%, #f6f4ed 100%);
+            color: var(--text-soft);
             font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
         }
-
-        .navbar-custom {
-            background: rgba(252, 253, 251, 0.92);
-            backdrop-filter: blur(10px);
+        .navbar-admin {
+            background: rgba(252, 253, 251, 0.95);
             border-bottom: 1px solid var(--border-soft);
         }
-
-        .brand-logo {
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            color: var(--emerald-soft);
-            font-size: 1.35rem;
-        }
-
-        .hero-box {
-            position: relative;
-            border-radius: 22px;
-            overflow: hidden;
-            border: 1px solid var(--border-soft);
-            box-shadow: 0 12px 30px rgba(29, 44, 35, 0.07);
-            min-height: 510px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(180deg, #f7faf8 0%, #e7f2ec 78%, #d7ebe0 100%);
-        }
-
-        #rainCanvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            padding: 2rem 1rem;
-            max-width: 840px;
-        }
-
-        .prize-badge {
-            display: inline-block;
-            background: var(--amber-light);
-            border: 1px solid #e6c582;
-            color: var(--amber-soft);
-            padding: 6px 16px;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.82rem;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            margin-bottom: 0.85rem;
-        }
-
-        .prize-value {
-            font-size: clamp(2rem, 5.8vw, 4.1rem);
-            font-weight: 900;
-            line-height: 1.08;
-            color: var(--emerald-soft);
-            margin: 0.4rem 0;
-        }
-
-        .last-draw-card {
-            background: rgba(252, 253, 251, 0.92);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--border-soft);
-            border-radius: 16px;
-            padding: 1.2rem;
-            margin-top: 1.6rem;
-            box-shadow: 0 8px 20px rgba(29, 44, 35, 0.06);
-        }
-
-        .mega-ball {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: linear-gradient(145deg, #2b935e, #196940);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 1.2rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 10px rgba(25, 105, 64, 0.25);
-            border: 2px solid #e8c26b;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .stat-card {
-            background: var(--surface-card);
+        .admin-card {
+            background: var(--card-soft);
             border: 1px solid var(--border-soft);
             border-radius: 18px;
             padding: 1.4rem;
             height: 100%;
             box-shadow: 0 6px 20px rgba(29, 44, 35, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-
-        .stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 26px rgba(29, 44, 35, 0.08);
-        }
-
-        .stat-title {
+        .card-header-custom {
             font-weight: 800;
-            font-size: 1.02rem;
-            color: var(--emerald-soft);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 1rem;
+            color: var(--green-soft);
             border-bottom: 1px solid var(--border-soft);
-            padding-bottom: 0.6rem;
-        }
-
-        .dezena-pill {
+            padding-bottom: 0.7rem;
+            margin-bottom: 1.1rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: var(--surface-tint);
-            padding: 6px 12px;
-            border-radius: 10px;
-            margin-bottom: 6px;
-            font-size: 0.88rem;
+            gap: 8px;
         }
-
-        .dezena-num-hot {
-            background: #c84b31;
-            color: #fff;
-            font-weight: 800;
-            padding: 2px 9px;
-            border-radius: 50px;
-            font-family: 'JetBrains Mono', monospace;
+        .form-control, .form-select {
+            background-color: #f8faf9;
+            border-color: var(--border-soft);
+            color: var(--text-soft);
         }
-
-        .dezena-num-cold {
-            background: #2b6cb0;
-            color: #fff;
-            font-weight: 800;
-            padding: 2px 9px;
-            border-radius: 50px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .metric-box {
-            background: var(--surface-tint);
-            border: 1px solid var(--border-soft);
-            border-radius: 12px;
-            padding: 0.85rem;
-        }
-
         .btn-soft-gold {
             background-color: var(--amber-soft);
             color: #ffffff;
             font-weight: 800;
             border: none;
         }
-
         .btn-soft-gold:hover {
             background-color: #97640b;
             color: #ffffff;
         }
-
-        .form-control {
-            background-color: #f8faf9;
-            border-color: var(--border-soft);
-            color: var(--text-main);
+        .ticket-box {
+            background: var(--tint-soft);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
         }
-
-        .drop-zone {
-            border: 2px dashed #9cb8a8;
-            border-radius: 14px;
-            padding: 1.8rem 1rem;
+        .ball-mini {
+            display: inline-block;
+            background: var(--green-soft);
+            color: #ffffff;
+            border: 1px solid #e2be68;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            line-height: 28px;
             text-align: center;
-            cursor: pointer;
-            background: var(--surface-tint);
-            transition: all 0.2s;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin: 2px;
         }
-
-        .drop-zone:hover, .drop-zone.dragover {
-            border-color: var(--emerald-soft);
-            background: var(--emerald-light);
+        .receipt-scroll {
+            max-height: 430px;
+            overflow-y: auto;
         }
     </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-custom sticky-top py-3">
+    <nav class="navbar navbar-admin sticky-top py-3">
         <div class="container d-flex justify-content-between align-items-center">
-            <a href="login.html" class="btn btn-outline-success btn-sm fw-bold rounded-pill px-3">
-                <i class="bi bi-shield-lock-fill me-1"></i> Admin Area
-            </a>
-            <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="index.html">
-                <span>MEGA DA VIRADA</span>
-                <i class="bi bi-clover-fill" style="color: var(--amber-soft);"></i>
-            </a>
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-speedometer2 fs-4" style="color: var(--green-soft);"></i>
+                <span class="fw-bold">Admin Panel • <span id="lblAdminUser" style="color: var(--amber-soft);">---</span></span>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="index.html" target="_blank" class="btn btn-outline-success btn-sm fw-semibold">
+                    <i class="bi bi-box-arrow-up-right me-1"></i>Home
+                </a>
+                <button id="btnLogout" class="btn btn-outline-danger btn-sm fw-bold">
+                    <i class="bi bi-power me-1"></i>Logout
+                </button>
+            </div>
         </div>
     </nav>
 
     <main class="container my-4">
+        <div class="row g-4">
 
-        <section class="hero-box mb-5">
-            <canvas id="rainCanvas"></canvas>
-            <div class="hero-content">
-                <span class="prize-badge"><i class="bi bi-stars me-1"></i> Edição Especial Histórica</span>
-                <h1 class="fw-bold text-uppercase fs-3 mb-1">Aposte agora na Mega-Sena da Virada!</h1>
-                <div class="prize-value">R$ 1.000.000.000,00</div>
-                <p class="fs-5 fw-bold text-uppercase mb-3" style="color: var(--amber-soft);">
-                    UM BILHÃO DE REAIS EM PRÊMIO!
-                </p>
-                <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-                    <a href="#secao-pix" class="btn btn-soft-gold btn-lg rounded-pill px-4 shadow-sm">
-                        <i class="bi bi-qr-code-scan me-2"></i>Participar via PIX
-                    </a>
-                    <a href="#secao-comprovante" class="btn btn-outline-dark btn-lg rounded-pill px-4 bg-white bg-opacity-75">
-                        <i class="bi bi-receipt me-2"></i>Enviar Comprovante
-                    </a>
-                </div>
+            <div class="col-12 col-lg-6">
+                <div class="admin-card">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-cash-coin me-2"></i>Arrecadação & Capacidade de Apostas</span>
+                        <span class="badge bg-success" id="qtdComprovantesBadge">0 recibos</span>
+                    </div>
 
-                <div class="last-draw-card mx-auto" style="max-width: 620px;">
-                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                        <span class="badge text-uppercase px-3 py-2" style="background: var(--emerald-light); color: var(--emerald-soft);">
-                            <i class="bi bi-trophy-fill me-1" style="color: var(--amber-soft);"></i> Último Concurso: <strong id="ultimoConcursoNum">---</strong>
-                        </span>
-                        <span class="small" style="color: var(--text-muted);" id="ultimoConcursoData">Data: --/--/----</span>
+                    <div class="p-3 rounded-4 mb-3 text-center" style="background: var(--tint-soft); border: 1px solid var(--border-soft);">
+                        <div class="small text-uppercase" style="color: var(--muted-soft);">Valor Total Arrecadado</div>
+                        <div class="display-6 fw-bold" style="color: var(--green-soft);" id="lblTotalArrecadado">R$ 0,00</div>
                     </div>
-                    <div class="d-flex justify-content-center flex-wrap gap-2 gap-md-3 my-2" id="ultimoConcursoBolas">
-                        <span class="mega-ball">--</span>
-                        <span class="mega-ball">--</span>
-                        <span class="mega-ball">--</span>
-                        <span class="mega-ball">--</span>
-                        <span class="mega-ball">--</span>
-                        <span class="mega-ball">--</span>
+
+                    <label class="form-label small fw-semibold">Simular quantos jogos podem ser feitos com:</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text bg-light" style="border-color: var(--border-soft);">Dezenas por bilhete</span>
+                        <select id="selectDezenasArrecadacao" class="form-select">
+                            <option value="6">6 dezenas (R$ 5,00 / jogo)</option>
+                            <option value="7">7 dezenas (R$ 35,00 / jogo)</option>
+                            <option value="8">8 dezenas (R$ 140,00 / jogo)</option>
+                            <option value="9">9 dezenas (R$ 420,00 / jogo)</option>
+                            <option value="10">10 dezenas (R$ 1.050,00 / jogo)</option>
+                            <option value="11">11 dezenas (R$ 2.310,00 / jogo)</option>
+                            <option value="12">12 dezenas (R$ 4.620,00 / jogo)</option>
+                            <option value="13">13 dezenas (R$ 8.580,00 / jogo)</option>
+                            <option value="14">14 dezenas (R$ 15.015,00 / jogo)</option>
+                            <option value="15">15 dezenas (R$ 25.025,00 / jogo)</option>
+                            <option value="16">16 dezenas (R$ 40.040,00 / jogo)</option>
+                            <option value="17">17 dezenas (R$ 61.880,00 / jogo)</option>
+                            <option value="18">18 dezenas (R$ 92.820,00 / jogo)</option>
+                            <option value="19">19 dezenas (R$ 135.660,00 / jogo)</option>
+                            <option value="20">20 dezenas (R$ 193.800,00 / jogo)</option>
+                        </select>
                     </div>
-                    <div class="mt-3 small fw-semibold" style="color: var(--amber-soft);" id="ultimoConcursoInfo">
-                        Carregando histórico oficial dos sorteios...
+
+                    <div class="row g-2 text-center">
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background: #e3f1ea; border: 1px solid #b8d8c7;">
+                                <div class="small">Jogos Possíveis</div>
+                                <div class="fs-3 fw-bold" style="color: var(--green-soft);" id="lblJogosPossiveis">0</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-3" style="background: var(--tint-soft); border: 1px solid var(--border-soft);">
+                                <div class="small">Troco / Saldo Restante</div>
+                                <div class="fs-4 fw-bold" style="color: var(--amber-soft);" id="lblSaldoRestante">R$ 0,00</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </section>
 
-        <section class="mb-5">
-            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
-                <h2 class="fw-bold fs-4 m-0"><i class="bi bi-bar-chart-line-fill me-2" style="color: var(--emerald-soft);"></i>Inteligência & Estatísticas Oficiais</h2>
-                <span class="badge rounded-pill px-3 py-2" style="background: var(--emerald-light); color: var(--emerald-soft);" id="totalConcursosBadge">0 concursos analisados</span>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-12 col-lg-6">
-                    <div class="stat-card">
-                        <div class="stat-title">
-                            <i class="bi bi-sliders"></i> Probabilidade & Valor da Aposta (6 a 20 Dezenas)
+            <div class="col-12 col-lg-6">
+                <div class="admin-card">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-qr-code me-2"></i>Configurar Chave PIX Oficial</span>
+                    </div>
+                    <form id="formConfigPix">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Chave PIX (CPF, E-mail, Celular ou Aleatória)</label>
+                            <input type="text" id="adminChavePix" class="form-control fw-bold" required>
                         </div>
-                        <label for="sliderDezenas" class="form-label d-flex justify-content-between align-items-center">
-                            <span>Quantidade de dezenas marcadas:</span>
-                            <span class="badge fs-6 fw-bold" style="background: var(--amber-light); color: var(--amber-soft);" id="lblQtdDezenas">6 dezenas</span>
-                        </label>
-                        <input type="range" class="form-range my-2" min="6" max="20" step="1" value="6" id="sliderDezenas">
-                        <div class="d-flex justify-content-between small mb-3" style="color: var(--text-muted);">
-                            <span>6 (Mín)</span>
-                            <span>10</span>
-                            <span>15</span>
-                            <span>20 (Máx)</span>
-                        </div>
-
-                        <div class="row g-2 text-center mt-2">
-                            <div class="col-6">
-                                <div class="metric-box">
-                                    <div class="small" style="color: var(--text-muted);">Valor do Jogo (R$)</div>
-                                    <div class="fs-5 fw-bold" style="color: var(--amber-soft);" id="lblValorAposta">R$ 5,00</div>
-                                </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-7">
+                                <label class="form-label small fw-semibold">Nome do Recebedor (máx. 25 letras)</label>
+                                <input type="text" id="adminNomePix" maxlength="25" class="form-control" required>
                             </div>
-                            <div class="col-6">
-                                <div class="metric-box">
-                                    <div class="small" style="color: var(--text-muted);">Chance na Sena (1 em)</div>
-                                    <div class="fs-5 fw-bold" style="color: var(--emerald-soft);" id="lblChanceSena">50.063.860</div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="metric-box">
-                                    <div class="small" style="color: var(--text-muted);">Chance na Quina (1 em)</div>
-                                    <div class="fw-bold" id="lblChanceQuina">154.518</div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="metric-box">
-                                    <div class="small" style="color: var(--text-muted);">Chance na Quadra (1 em)</div>
-                                    <div class="fw-bold" id="lblChanceQuadra">2.332</div>
-                                </div>
+                            <div class="col-md-5">
+                                <label class="form-label small fw-semibold">Cidade (máx. 15 letras)</label>
+                                <input type="text" id="adminCidadePix" maxlength="15" class="form-control" required>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-6">
-                    <div class="stat-card">
-                        <div class="stat-title">
-                            <i class="bi bi-pie-chart-fill"></i> Equilíbrio: Pares versus Ímpares
-                        </div>
-                        <div style="height: 220px; position: relative;">
-                            <canvas id="chartParesImpares"></canvas>
-                        </div>
-                        <div class="text-center small mt-2" style="color: var(--text-muted);" id="resumoParesImpares">
-                            Analisando distribuição histórica...
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-6">
-                    <div class="stat-card">
-                        <div class="stat-title">
-                            <i class="bi bi-calculator-fill"></i> Faixas de Soma das 6 Dezenas
-                        </div>
-                        <div style="height: 220px; position: relative;">
-                            <canvas id="chartSoma"></canvas>
-                        </div>
-                        <div class="text-center small mt-2 fw-semibold" style="color: var(--amber-soft);" id="resumoSoma">
-                            A média ideal histórica situa-se entre 151 e 210.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-6">
-                    <div class="stat-card">
-                        <div class="stat-title">
-                            <i class="bi bi-fire"></i> Dezenas Mais Quentes & Mais Frias
-                        </div>
-                        <div class="row g-3">
-                            <div class="col-6">
-                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #c84b31;"><i class="bi bi-thermometer-high"></i> Top 6 Mais Quentes</h6>
-                                <div id="listaQuentes"></div>
-                            </div>
-                            <div class="col-6">
-                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #2b6cb0;"><i class="bi bi-snow"></i> Top 6 Mais Frias</h6>
-                                <div id="listaFrias"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="stat-card">
-                        <div class="stat-title">
-                            <i class="bi bi-geo-alt-fill"></i> Estados Mais Ganhadores (Sena)
-                        </div>
-                        <div id="listaEstadosGanhadores" class="small"></div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="stat-card">
-                        <div class="stat-title">
-                            <i class="bi bi-building-fill"></i> Cidades Sede dos Sorteios
-                        </div>
-                        <div id="listaCidadesSorteio" class="small"></div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-4">
-                    <div class="stat-card">
-                        <div class="stat-title">
-                            <i class="bi bi-lightning-charge-fill"></i> Raio-X Histórico Extra
-                        </div>
-                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" id="listaExtras">
-                            <li class="dezena-pill">Calculando indicadores...</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="row g-4 mb-5">
-            <div class="col-12 col-lg-5" id="secao-pix">
-                <div class="stat-card">
-                    <div class="stat-title">
-                        <i class="bi bi-shield-check"></i> Pagamento Oficial via PIX
-                    </div>
-                    <p class="small mb-3" style="color: var(--text-muted);">
-                        Escaneie o QR Code ou copie a chave oficial protegida contra adulteração.
-                    </p>
-                    <div id="pix-blindado-host"></div>
-                </div>
-            </div>
-
-            <div class="col-12 col-lg-7" id="secao-comprovante">
-                <div class="stat-card">
-                    <div class="stat-title">
-                        <i class="bi bi-cloud-arrow-up-fill"></i> Envio de Comprovante (Leitura Automática)
-                    </div>
-
-                    <div id="alertaShareTarget" class="alert alert-success d-none small">
-                        <i class="bi bi-check-circle-fill me-1"></i> Comprovante recebido diretamente do aplicativo do seu banco!
-                    </div>
-
-                    <div class="drop-zone mb-3" id="dropZone">
-                        <i class="bi bi-file-earmark-medical fs-1" style="color: var(--emerald-soft);"></i>
-                        <p class="fw-bold mb-1 mt-2">Toque aqui ou arraste o comprovante PIX (PDF ou Imagem)</p>
-                        <p class="small mb-0" style="color: var(--text-muted);">Adicione o site à tela inicial do celular para compartilhar direto do app do banco.</p>
-                        <input type="file" id="inputComprovante" accept="application/pdf,image/*" class="d-none">
-                    </div>
-
-                    <div id="ocrProgressBox" class="d-none mb-3">
-                        <div class="d-flex justify-content-between small mb-1">
-                            <span id="ocrStatusText" class="fw-semibold" style="color: var(--amber-soft);">Lendo dados do comprovante...</span>
-                            <span id="ocrPercent">0%</span>
-                        </div>
-                        <div class="progress" style="height: 8px;">
-                            <div id="ocrProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 0%"></div>
-                        </div>
-                    </div>
-
-                    <form id="formComprovante">
-                        <div class="row g-2">
-                            <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Nome do Pagador</label>
-                                <input type="text" class="form-control form-control-sm" id="compNome" required placeholder="Ex: João da Silva">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Valor Identificado (R$)</label>
-                                <input type="number" step="0.01" class="form-control form-control-sm" id="compValor" required placeholder="0.00">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label small fw-semibold">Banco / Instituição</label>
-                                <input type="text" class="form-control form-control-sm" id="compBanco" placeholder="Ex: Nubank, Itaú...">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label small fw-semibold">Data do PIX</label>
-                                <input type="date" class="form-control form-control-sm" id="compData" required>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label small fw-semibold">Hora</label>
-                                <input type="time" class="form-control form-control-sm" id="compHora" required>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="btn btn-soft-gold w-100 mt-3" id="btnEnviarComprovante" disabled>
-                            <i class="bi bi-send-check-fill me-2"></i>Confirmar e Registrar Comprovante
+                        <button type="submit" class="btn btn-soft-gold w-100">
+                            <i class="bi bi-save2-fill me-2"></i>Save PIX Config
                         </button>
                     </form>
-                    <div id="feedbackEnvio" class="mt-2 small"></div>
+                    <div id="msgPix" class="mt-2 small"></div>
                 </div>
             </div>
-        </section>
-    </main>
 
-    <footer class="text-center py-4 border-top small" style="border-color: var(--border-soft) !important; color: var(--text-muted);">
-        Sistema de Gestão de Bolão & Estatísticas • Conectado ao Supabase
-    </footer>
+            <div class="col-12 col-lg-5">
+                <div class="admin-card">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Atualizar Base de Sorteios</span>
+                    </div>
+                    <p class="small" style="color: var(--muted-soft);">
+                        Selecione o arquivo <code>Mega-Sena.xlsx</code> ou <code>.csv</code> para converter em <strong>JSON</strong> e salvar em <code>Config_Sorteios</code>.
+                    </p>
+                    <input type="file" id="inputPlanilha" accept=".xlsx,.xls,.csv" class="form-control mb-3">
+                    <div id="previewPlanilha" class="small fw-semibold mb-3" style="color: var(--green-soft);"></div>
+                    <button id="btnSalvarSorteios" class="btn btn-success w-100 fw-bold" disabled>
+                        <i class="bi bi-database-fill-up me-2"></i>Save JSON to Supabase
+                    </button>
+                    <div id="msgPlanilha" class="mt-2 small"></div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-7">
+                <div class="admin-card">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-receipt-cutoff me-2"></i>Comprovantes Recebidos</span>
+                        <input type="text" id="filtroComprovante" class="form-control form-control-sm w-50" placeholder="Buscar por nome ou banco...">
+                    </div>
+                    <div class="receipt-scroll" id="listaComprovantesContainer">
+                        <p class="small" style="color: var(--muted-soft);">Carregando comprovantes...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="admin-card">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-cpu-fill me-2"></i>Gerador de Jogos (CSPRNG + Fisher-Yates Unbiased)</span>
+                        <span class="badge" style="background: var(--tint-soft); color: var(--green-soft);">Rejection Sampling</span>
+                    </div>
+
+                    <div class="row g-3 align-items-end mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Quantidade de Jogos (1 a 200)</label>
+                            <input type="number" id="genQtdJogos" min="1" max="200" value="10" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Dezenas por Bilhete (6 a 20)</label>
+                            <input type="number" id="genQtdDezenas" min="6" max="20" value="6" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" id="chkFiltroInteligente" checked>
+                                <label class="form-check-label small fw-bold" style="color: var(--amber-soft);" for="chkFiltroInteligente">
+                                    Filtro Inteligente Ativo
+                                </label>
+                            </div>
+                            <div class="small" style="color: var(--muted-soft); font-size: 0.74rem;">
+                                Equilibra Pares/Ímpares, Soma Ideal e evita 4+ seguidos.
+                            </div>
+                        </div>
+                        <div class="col-md-3 d-flex gap-2">
+                            <button id="btnGerarJogos" class="btn btn-soft-gold w-100 fw-bold">
+                                <i class="bi bi-shuffle me-1"></i>Generate
+                            </button>
+                            <button id="btnExportarJogos" class="btn btn-outline-secondary" title="Export TXT" disabled>
+                                <i class="bi bi-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="resultadoJogos" class="row g-2" style="max-height: 450px; overflow-y: auto;"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
 
     <script>
         const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const adminUser = sessionStorage.getItem('mega_admin_user');
+        const adminToken = sessionStorage.getItem('mega_admin_token');
 
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        if (!adminUser || !adminToken) {
+            window.location.href = 'login.html';
         }
+        document.getElementById('lblAdminUser').textContent = adminUser;
 
-        // Animação em tons suaves adequados ao fundo claro
-        (function initRainAnimation() {
-            const canvas = document.getElementById('rainCanvas');
-            const ctx = canvas.getContext('2d');
-            let width, height, waterLevel;
-            const balls = [];
-            const dollars = [];
-            const ripples = [];
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            sessionStorage.removeItem('mega_admin_user');
+            sessionStorage.removeItem('mega_admin_token');
+            window.location.href = 'login.html';
+        });
 
-            function resize() {
-                width = canvas.width = canvas.offsetWidth;
-                height = canvas.height = canvas.offsetHeight;
-                waterLevel = height * 0.82;
-            }
-            window.addEventListener('resize', resize);
-            resize();
-
-            function spawnBall() {
-                if (balls.length < 24) {
-                    balls.push({
-                        x: Math.random() * (width - 40) + 20,
-                        y: -30,
-                        r: 15 + Math.random() * 4,
-                        vy: 2.0 + Math.random() * 2.2,
-                        num: String(Math.floor(Math.random() * 60) + 1).padStart(2, '0')
-                    });
-                }
-            }
-
-            let wavePhase = 0;
-            function animate() {
-                ctx.clearRect(0, 0, width, height);
-                wavePhase += 0.035;
-
-                ctx.save();
-                ctx.beginPath();
-                ctx.moveTo(0, height);
-                for (let x = 0; x <= width; x += 15) {
-                    const y = waterLevel + Math.sin(x * 0.02 + wavePhase) * 4;
-                    ctx.lineTo(x, y);
-                }
-                ctx.lineTo(width, height);
-                ctx.closePath();
-                const waterGrad = ctx.createLinearGradient(0, waterLevel, 0, height);
-                waterGrad.addColorStop(0, 'rgba(31, 122, 76, 0.22)');
-                waterGrad.addColorStop(1, 'rgba(31, 122, 76, 0.42)');
-                ctx.fillStyle = waterGrad;
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(31, 122, 76, 0.45)';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-                ctx.restore();
-
-                if (Math.random() < 0.07) spawnBall();
-
-                for (let i = balls.length - 1; i >= 0; i--) {
-                    const b = balls[i];
-                    b.y += b.vy;
-
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-                    ctx.fillStyle = '#1f7a4c';
-                    ctx.fill();
-                    ctx.strokeStyle = '#d4a024';
-                    ctx.lineWidth = 1.5;
-                    ctx.stroke();
-
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 11px JetBrains Mono';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(b.num, b.x, b.y);
-                    ctx.restore();
-
-                    if (b.y + b.r >= waterLevel) {
-                        ripples.push({ x: b.x, y: waterLevel, r: 4, alpha: 0.7 });
-                        dollars.push({
-                            x: b.x,
-                            y: waterLevel - 4,
-                            vy: -1.4 - Math.random() * 1.2,
-                            alpha: 1,
-                            scale: 1
-                        });
-                        balls.splice(i, 1);
-                    }
-                }
-
-                for (let i = ripples.length - 1; i >= 0; i--) {
-                    const rp = ripples[i];
-                    rp.r += 1.3;
-                    rp.alpha -= 0.025;
-                    if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.ellipse(rp.x, rp.y, rp.r * 1.7, rp.r * 0.4, 0, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(31, 122, 76, ${rp.alpha})`;
-                    ctx.stroke();
-                    ctx.restore();
-                }
-
-                for (let i = dollars.length - 1; i >= 0; i--) {
-                    const d = dollars[i];
-                    d.y += d.vy;
-                    d.alpha -= 0.015;
-                    d.scale += 0.006;
-                    if (d.alpha <= 0) { dollars.splice(i, 1); continue; }
-                    ctx.save();
-                    ctx.globalAlpha = d.alpha;
-                    ctx.fillStyle = '#9e6708';
-                    ctx.font = `800 ${Math.floor(17 * d.scale)}px Montserrat`;
-                    ctx.textAlign = 'center';
-                    ctx.fillText('R$', d.x, d.y);
-                    ctx.restore();
-                }
-
-                requestAnimationFrame(animate);
-            }
-            animate();
-        })();
-
-        // PIX Blindado (Shadow DOM fechado) com estilo claro
-        function gerarPayloadPixBRCode(chave, nome, cidade) {
-            const formatField = (id, val) => id + String(val.length).padStart(2, '0') + val;
-            const cleanNome = (nome || 'BOLAO MEGA').normalize("NFD").replace(/[\u0300-\u036f]/g, "").substring(0, 25).toUpperCase();
-            const cleanCidade = (cidade || 'SAO PAULO').normalize("NFD").replace(/[\u0300-\u036f]/g, "").substring(0, 15).toUpperCase();
-            const merchantAccount = formatField('00', 'BR.GOV.BCB.PIX') + formatField('01', chave.trim());
-            let payload =
-                formatField('00', '01') +
-                formatField('26', merchantAccount) +
-                formatField('52', '0000') +
-                formatField('53', '986') +
-                formatField('58', 'BR') +
-                formatField('59', cleanNome) +
-                formatField('60', cleanCidade) +
-                formatField('62', formatField('05', '***')) +
-                '6304';
-
-            let crc = 0xFFFF;
-            for (let i = 0; i < payload.length; i++) {
-                crc ^= payload.charCodeAt(i) << 8;
-                for (let j = 0; j < 8; j++) {
-                    crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-                }
-            }
-            return payload + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
-        }
-
-        async function carregarPixBlindado() {
-            const host = document.getElementById('pix-blindado-host');
-            const shadow = host.attachShadow({ mode: 'closed' });
-            const { data } = await sb.from('Config_Pix').select('*').eq('id', 1).single();
-            const pixSeguro = Object.freeze({
-                chave: data?.chave_pix || 'Chave não configurada',
-                nome: data?.nome_recebedor || 'BOLAO MEGA',
-                cidade: data?.cidade_recebedor || 'SAO PAULO'
-            });
-            const brCode = gerarPayloadPixBRCode(pixSeguro.chave, pixSeguro.nome, pixSeguro.cidade);
-
-            const renderizar = () => {
-                shadow.innerHTML = `
-                    <style>
-                        .box { text-align: center; background: #f4f8f5; padding: 16px; border-radius: 14px; border: 1px solid #d6e1da; font-family: 'Montserrat', sans-serif; color: #1d2c23; }
-                        #qr { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 12px; border: 1px solid #e2ebe5; }
-                        .chave-box { background: #ffffff; border: 1px solid #c3d6ca; padding: 10px; border-radius: 10px; font-family: monospace; font-size: 0.88rem; word-break: break-all; color: #1f7a4c; font-weight: 700; margin-bottom: 10px; user-select: none; }
-                        button { width: 100%; background: #1f7a4c; color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
-                        button:hover { background: #17603b; }
-                        .msg { font-size: 0.8rem; color: #1f7a4c; font-weight: 600; margin-top: 8px; height: 18px; }
-                    </style>
-                    <div class="box">
-                        <div id="qr"></div>
-                        <div style="font-size: 0.74rem; color: #5b6d62;">CHAVE PIX OFICIAL (${pixSeguro.nome})</div>
-                        <div class="chave-box">${pixSeguro.chave}</div>
-                        <button id="btnCopiar">Copy PIX Key</button>
-                        <div class="msg" id="copyMsg"></div>
-                    </div>
-                `;
-                new QRCode(shadow.getElementById('qr'), {
-                    text: brCode,
-                    width: 165,
-                    height: 165,
-                    colorDark: "#1d2c23",
-                    colorLight: "#ffffff"
-                });
-                shadow.getElementById('btnCopiar').addEventListener('click', () => {
-                    navigator.clipboard.writeText(pixSeguro.chave);
-                    const msg = shadow.getElementById('copyMsg');
-                    msg.textContent = "✓ Chave PIX oficial copiada!";
-                    setTimeout(() => msg.textContent = "", 3000);
-                });
-            };
-            renderizar();
-
-            const observer = new MutationObserver(() => {
-                if (!document.body.contains(host)) {
-                    document.querySelector('#secao-pix .stat-card').appendChild(host);
-                }
-            });
-            observer.observe(document.body, { childList: true, subtree: true });
-        }
-
-        const TABELA_MEGA = {
-            6:  { valor: 5.00,      sena: 50063860, quina: 154518, quadra: 2332 },
-            7:  { valor: 35.00,     sena: 7151980,  quina: 44981,  quadra: 1038 },
-            8:  { valor: 140.00,    sena: 1787995,  quina: 17192,  quadra: 539 },
-            9:  { valor: 420.00,    sena: 595998,   quina: 7791,   quadra: 312 },
-            10: { valor: 1050.00,   sena: 238399,   quina: 3973,   quadra: 195 },
-            11: { valor: 2310.00,   sena: 108363,   quina: 2211,   quadra: 129 },
-            12: { valor: 4620.00,   sena: 54182,    quina: 1317,   quadra: 90 },
-            13: { valor: 8580.00,   sena: 29175,    quina: 828,    quadra: 65 },
-            14: { valor: 15015.00,  sena: 16671,    quina: 544,    quadra: 48 },
-            15: { valor: 25025.00,  sena: 10003,    quina: 370,    quadra: 37 },
-            16: { valor: 40040.00,  sena: 6252,     quina: 260,    quadra: 29 },
-            17: { valor: 61880.00,  sena: 4045,     quina: 188,    quadra: 23 },
-            18: { valor: 92820.00,  sena: 2697,     quina: 139,    quadra: 19 },
-            19: { valor: 135660.00, sena: 1845,     quina: 105,    quadra: 16 },
-            20: { valor: 193800.00, sena: 1292,     quina: 81,     quadra: 13 }
+        const PRECOS_DEZENA = {
+            6: 5, 7: 35, 8: 140, 9: 420, 10: 1050, 11: 2310, 12: 4620,
+            13: 8580, 14: 15015, 15: 25025, 16: 40040, 17: 61880,
+            18: 92820, 19: 135660, 20: 193800
         };
 
-        document.getElementById('sliderDezenas').addEventListener('input', function () {
-            const n = parseInt(this.value);
-            const info = TABELA_MEGA[n];
-            document.getElementById('lblQtdDezenas').textContent = `${n} dezenas`;
-            document.getElementById('lblValorAposta').textContent = info.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-            document.getElementById('lblChanceSena').textContent = info.sena.toLocaleString('pt-BR');
-            document.getElementById('lblChanceQuina').textContent = info.quina.toLocaleString('pt-BR');
-            document.getElementById('lblChanceQuadra').textContent = info.quadra.toLocaleString('pt-BR');
-        });
+        let totalArrecadadoGlobal = 0;
+        let listaComprovantesGlobal = [];
+        let jsonPlanilhaConvertido = null;
+        let jogosGeradosGlobal = [];
 
-        async function carregarEstatisticasSorteios() {
-            const { data } = await sb.from('Config_Sorteios').select('Sorteios').eq('id', 1).single();
-            let sorteios = data?.Sorteios;
-
-            if (!sorteios || !Array.isArray(sorteios) || sorteios.length === 0) {
-                sorteios = [
-                    { Concurso: 2795, "Data do Sorteio": "09/11/2024", Bola1: 13, Bola2: 16, Bola3: 33, Bola4: 43, Bola5: 46, Bola6: 55, "Ganhadores 6 acertos": 0, "Cidade / UF": "SAO PAULO / SP", UF: "SP" }
-                ];
-            }
-
-            document.getElementById('totalConcursosBadge').textContent = `${sorteios.length.toLocaleString('pt-BR')} concursos analisados`;
-            sorteios.sort((a, b) => Number(a.Concurso || 0) - Number(b.Concurso || 0));
-            const ultimo = sorteios[sorteios.length - 1];
-
-            document.getElementById('ultimoConcursoNum').textContent = `#${ultimo.Concurso}`;
-            document.getElementById('ultimoConcursoData').textContent = `Data: ${ultimo["Data do Sorteio"] || ultimo.Data || '--/--/----'}`;
-            const bolasUltimo = [ultimo.Bola1, ultimo.Bola2, ultimo.Bola3, ultimo.Bola4, ultimo.Bola5, ultimo.Bola6]
-                .map(n => String(n).padStart(2, '0'));
-            document.getElementById('ultimoConcursoBolas').innerHTML = bolasUltimo
-                .map(b => `<span class="mega-ball">${b}</span>`).join('');
-            const ganhadoresUltimo = Number(ultimo["Ganhadores 6 acertos"] || 0);
-            document.getElementById('ultimoConcursoInfo').textContent = ganhadoresUltimo > 0
-                ? `${ganhadoresUltimo} ganhador(es) na Sena (${ultimo["Cidade / UF"] || ''})`
-                : `ACUMULADO! Nenhum acertador das 6 dezenas neste concurso.`;
-
-            const freq = Array(61).fill(0);
-            let totalPares = 0, totalImpares = 0;
-            const faixasSoma = { "Até 120": 0, "121-150": 0, "151-180": 0, "181-210": 0, "211-240": 0, "Acima de 240": 0 };
-            const estadosGanhadores = {};
-            const cidadesSorteio = {};
-            let concursosComSequencia = 0;
-            let concursosAcumulados = 0;
-
-            sorteios.forEach(s => {
-                const nums = [Number(s.Bola1), Number(s.Bola2), Number(s.Bola3), Number(s.Bola4), Number(s.Bola5), Number(s.Bola6)]
-                    .filter(n => n >= 1 && n <= 60)
-                    .sort((a, b) => a - b);
-
-                if (nums.length === 6) {
-                    let soma = 0;
-                    let temSeq = false;
-                    nums.forEach((n, idx) => {
-                        freq[n]++;
-                        soma += n;
-                        if (n % 2 === 0) totalPares++; else totalImpares++;
-                        if (idx > 0 && n === nums[idx - 1] + 1) temSeq = true;
-                    });
-                    if (temSeq) concursosComSequencia++;
-
-                    if (soma <= 120) faixasSoma["Até 120"]++;
-                    else if (soma <= 150) faixasSoma["121-150"]++;
-                    else if (soma <= 180) faixasSoma["151-180"]++;
-                    else if (soma <= 210) faixasSoma["181-210"]++;
-                    else if (soma <= 240) faixasSoma["211-240"]++;
-                    else faixasSoma["Acima de 240"]++;
-                }
-
-                const ganhadores = Number(s["Ganhadores 6 acertos"] || 0);
-                if (ganhadores === 0) {
-                    concursosAcumulados++;
-                } else {
-                    const ufRaw = String(s.UF || s["Cidade / UF"] || "").toUpperCase();
-                    const matchesUF = ufRaw.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/g);
-                    if (matchesUF) matchesUF.forEach(uf => { estadosGanhadores[uf] = (estadosGanhadores[uf] || 0) + 1; });
-                }
-
-                const localSorteio = String(s["Cidade / UF"] || s.Local || "").trim();
-                if (localSorteio && localSorteio !== "undefined") {
-                    cidadesSorteio[localSorteio] = (cidadesSorteio[localSorteio] || 0) + 1;
-                }
-            });
-
-            new Chart(document.getElementById('chartParesImpares'), {
-                type: 'doughnut',
-                data: {
-                    labels: ['Dezenas Pares', 'Dezenas Ímpares'],
-                    datasets: [{
-                        data: [totalPares, totalImpares],
-                        backgroundColor: ['#1f7a4c', '#d49b27'],
-                        borderColor: '#fcfdfb',
-                        borderWidth: 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#1d2c23' } } }
-                }
-            });
-            document.getElementById('resumoParesImpares').textContent =
-                `Total: ${totalPares.toLocaleString('pt-BR')} Pares (${((totalPares/(totalPares+totalImpares||1))*100).toFixed(1)}%) vs ${totalImpares.toLocaleString('pt-BR')} Ímpares`;
-
-            new Chart(document.getElementById('chartSoma'), {
-                type: 'bar',
-                data: {
-                    labels: Object.keys(faixasSoma),
-                    datasets: [{
-                        label: 'Concursos',
-                        data: Object.values(faixasSoma),
-                        backgroundColor: '#2c8a59',
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { ticks: { color: '#374a3f', font: { size: 10 } }, grid: { display: false } },
-                        y: { ticks: { color: '#374a3f' }, grid: { color: '#e2ebe5' } }
-                    }
-                }
-            });
-
-            const rankingDezenas = [];
-            for (let i = 1; i <= 60; i++) rankingDezenas.push({ num: String(i).padStart(2, '0'), qtd: freq[i] });
-            const quentes = [...rankingDezenas].sort((a, b) => b.qtd - a.qtd).slice(0, 6);
-            const frias = [...rankingDezenas].sort((a, b) => a.qtd - b.qtd).slice(0, 6);
-
-            document.getElementById('listaQuentes').innerHTML = quentes.map(d =>
-                `<div class="dezena-pill"><span class="dezena-num-hot">${d.num}</span><span class="fw-semibold">${d.qtd}x</span></div>`
-            ).join('');
-            document.getElementById('listaFrias').innerHTML = frias.map(d =>
-                `<div class="dezena-pill"><span class="dezena-num-cold">${d.num}</span><span class="fw-semibold">${d.qtd}x</span></div>`
-            ).join('');
-
-            const topEstados = Object.entries(estadosGanhadores).sort((a, b) => b[1] - a[1]).slice(0, 6);
-            document.getElementById('listaEstadosGanhadores').innerHTML = topEstados.length
-                ? topEstados.map(([uf, qtd], idx) =>
-                    `<div class="dezena-pill"><span><strong>${idx + 1}º</strong> ${uf}</span><span class="badge bg-success">${qtd}x</span></div>`
-                ).join('')
-                : '<p style="color: var(--text-muted);">Aguardando base com coluna UF preenchida.</p>';
-
-            const topCidades = Object.entries(cidadesSorteio).sort((a, b) => b[1] - a[1]).slice(0, 6);
-            document.getElementById('listaCidadesSorteio').innerHTML = topCidades.length
-                ? topCidades.map(([cid, qtd], idx) =>
-                    `<div class="dezena-pill"><span class="text-truncate me-2"><strong>${idx + 1}º</strong> ${cid}</span><span class="badge bg-secondary">${qtd}x</span></div>`
-                ).join('')
-                : '<p style="color: var(--text-muted);">Aguardando base com coluna Cidade/UF.</p>';
-
-            const pctAcumulo = ((concursosAcumulados / sorteios.length) * 100).toFixed(1);
-            const pctSeq = ((concursosComSequencia / sorteios.length) * 100).toFixed(1);
-            document.getElementById('listaExtras').innerHTML = `
-                <li class="dezena-pill"><span>Taxa de Acumulação:</span><strong>${pctAcumulo}%</strong></li>
-                <li class="dezena-pill"><span>Números Consecutivos:</span><strong>${pctSeq}% dos jogos</strong></li>
-                <li class="dezena-pill"><span>Dezena + Sorteada:</span><strong>Nº ${quentes[0]?.num} (${quentes[0]?.qtd}x)</strong></li>
-                <li class="dezena-pill"><span>Dezena + Menos Sorteada:</span><strong>Nº ${frias[0]?.num} (${frias[0]?.qtd}x)</strong></li>
-            `;
-        }
-
-        let arquivoSelecionado = null;
-
-        function detectarDispositivo() {
-            const ua = navigator.userAgent;
-            if (/android/i.test(ua)) return "Android";
-            if (/iPad|iPhone|iPod/.test(ua)) return "iOS (iPhone/iPad)";
-            return "Desktop / Navegador Web";
-        }
-
-        function extrairDadosTextoComprovante(texto) {
-            const limpo = texto.replace(/\s+/g, ' ');
-            const matchValor = limpo.match(/R\$\s*([\d\.]+,\d{2})/i) || limpo.match(/Valor\D*([\d\.]+,\d{2})/i);
-            if (matchValor) {
-                const valNum = parseFloat(matchValor[1].replace(/\./g, '').replace(',', '.'));
-                if (!isNaN(valNum)) document.getElementById('compValor').value = valNum.toFixed(2);
-            }
-
-            const bancosConhecidos = ['Nubank', 'Nu Pagamentos', 'Itaú', 'Bradesco', 'Banco do Brasil', 'Caixa', 'Santander', 'Inter', 'C6 Bank', 'PicPay', 'Mercado Pago', 'Sicredi', 'Sicoob', 'BTG'];
-            const bancoEncontrado = bancosConhecidos.find(b => new RegExp(b, 'i').test(limpo));
-            document.getElementById('compBanco').value = bancoEncontrado || 'Banco Identificado via PIX';
-
-            const matchData = limpo.match(/(\d{2})\/(\d{2})\/(\d{4})/);
-            if (matchData) {
-                document.getElementById('compData').value = `${matchData[3]}-${matchData[2]}-${matchData[1]}`;
-            } else {
-                document.getElementById('compData').value = new Date().toISOString().split('T')[0];
-            }
-
-            const matchHora = limpo.match(/(\d{2}):(\d{2})(?::\d{2})?/);
-            if (matchHora) {
-                document.getElementById('compHora').value = `${matchHora[1]}:${matchHora[2]}`;
-            } else {
-                document.getElementById('compHora').value = new Date().toTimeString().slice(0, 5);
-            }
-
-            const matchNome = texto.match(/(?:Pagador|De|Origem|Nome)[:\s\n]+([A-ZÀ-Ú][a-zà-ú]+(?:\s+[A-ZÀ-Úa-zà-ú]+){1,4})/);
-            if (matchNome && matchNome[1]) {
-                document.getElementById('compNome').value = matchNome[1].trim();
+        async function carregarPixAtual() {
+            const { data } = await sb.from('Config_Pix').select('*').eq('id', 1).single();
+            if (data) {
+                document.getElementById('adminChavePix').value = data.chave_pix;
+                document.getElementById('adminNomePix').value = data.nome_recebedor || '';
+                document.getElementById('adminCidadePix').value = data.cidade_recebedor || '';
             }
         }
 
-        async function processarArquivoComprovante(file) {
-            arquivoSelecionado = file;
-            const progressBox = document.getElementById('ocrProgressBox');
-            const progressBar = document.getElementById('ocrProgressBar');
-            const progressText = document.getElementById('ocrStatusText');
-            const progressPct = document.getElementById('ocrPercent');
-
-            progressBox.classList.remove('d-none');
-            progressBar.style.width = '15%';
-            progressPct.textContent = '15%';
-            progressText.textContent = 'Iniciando raspagem inteligente...';
-
-            try {
-                let textoExtraido = '';
-                if (file.type === 'application/pdf') {
-                    progressText.textContent = 'Extraindo texto do PDF...';
-                    const arrayBuffer = await file.arrayBuffer();
-                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-                    for (let i = 1; i <= pdf.numPages; i++) {
-                        const page = await pdf.getPage(i);
-                        const content = await page.getTextContent();
-                        textoExtraido += content.items.map(item => item.str).join(' ') + '\n';
-                    }
-                    progressBar.style.width = '100%';
-                    progressPct.textContent = '100%';
-                } else if (file.type.startsWith('image/')) {
-                    progressText.textContent = 'Executando OCR na imagem (Português)...';
-                    const worker = await Tesseract.createWorker('por', 1, {
-                        logger: m => {
-                            if (m.status === 'recognizing text') {
-                                const pct = Math.round(m.progress * 100);
-                                progressBar.style.width = `${pct}%`;
-                                progressPct.textContent = `${pct}%`;
-                            }
-                        }
-                    });
-                    const { data: { text } } = await worker.recognize(file);
-                    textoExtraido = text;
-                    await worker.terminate();
-                }
-
-                extrairDadosTextoComprovante(textoExtraido);
-                progressText.textContent = '✓ Raspagem concluída! Confira os campos abaixo.';
-                document.getElementById('btnEnviarComprovante').disabled = false;
-            } catch (err) {
-                progressText.textContent = 'Preencha os campos manualmente se necessário.';
-                document.getElementById('btnEnviarComprovante').disabled = false;
-            }
-        }
-
-        const dropZone = document.getElementById('dropZone');
-        const inputComp = document.getElementById('inputComprovante');
-        dropZone.addEventListener('click', () => inputComp.click());
-        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
-        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
-        dropZone.addEventListener('drop', e => {
+        document.getElementById('formConfigPix').addEventListener('submit', async (e) => {
             e.preventDefault();
-            dropZone.classList.remove('dragover');
-            if (e.dataTransfer.files[0]) processarArquivoComprovante(e.dataTransfer.files[0]);
-        });
-        inputComp.addEventListener('change', e => {
-            if (e.target.files[0]) processarArquivoComprovante(e.target.files[0]);
+            const msg = document.getElementById('msgPix');
+            const { error } = await sb.rpc('admin_atualizar_pix', {
+                p_usuario: adminUser,
+                p_token: adminToken,
+                p_chave: document.getElementById('adminChavePix').value.trim(),
+                p_nome: document.getElementById('adminNomePix').value.trim(),
+                p_cidade: document.getElementById('adminCidadePix').value.trim()
+            });
+            msg.innerHTML = error
+                ? `<span class="text-danger">Erro: ${error.message}</span>`
+                : `<span class="text-success fw-bold">✓ PIX atualizado com sucesso!</span>`;
         });
 
-        async function verificarShareTarget() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get('received') === '1' && 'caches' in window) {
-                const cache = await caches.open('shared-receipt-cache');
-                const res = await cache.match('/shared-file');
-                if (res) {
-                    const blob = await res.blob();
-                    const fileName = decodeURIComponent(res.headers.get('X-File-Name') || 'comprovante_pix.pdf');
-                    const file = new File([blob], fileName, { type: res.headers.get('Content-Type') });
-                    await cache.delete('/shared-file');
-                    document.getElementById('alertaShareTarget').classList.remove('d-none');
-                    processarArquivoComprovante(file);
+        document.getElementById('inputPlanilha').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const arrayBuffer = await file.arrayBuffer();
+            const workbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rawJson = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+            jsonPlanilhaConvertido = rawJson.map(row => {
+                const novo = { ...row };
+                if (novo["Data do Sorteio"] instanceof Date) {
+                    novo["Data do Sorteio"] = novo["Data do Sorteio"].toLocaleDateString('pt-BR');
                 }
-            }
-        }
+                return novo;
+            });
 
-        document.getElementById('formComprovante').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!arquivoSelecionado) return;
+            document.getElementById('previewPlanilha').textContent =
+                `Arquivo lido: ${jsonPlanilhaConvertido.length} concursos prontos para envio em JSON.`;
+            document.getElementById('btnSalvarSorteios').disabled = false;
+        });
 
-            const btn = document.getElementById('btnEnviarComprovante');
-            const feedback = document.getElementById('feedbackEnvio');
+        document.getElementById('btnSalvarSorteios').addEventListener('click', async () => {
+            if (!jsonPlanilhaConvertido) return;
+            const btn = document.getElementById('btnSalvarSorteios');
+            const msg = document.getElementById('msgPlanilha');
             btn.disabled = true;
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando...';
+            btn.textContent = 'Gravando JSON...';
 
-            try {
-                const ext = arquivoSelecionado.name.split('.').pop();
-                const filePath = `comp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${ext}`;
-                const { error: uploadErr } = await sb.storage.from('comprovantes').upload(filePath, arquivoSelecionado);
-                if (uploadErr) throw uploadErr;
+            const { error } = await sb.rpc('admin_salvar_sorteios', {
+                p_usuario: adminUser,
+                p_token: adminToken,
+                p_json: jsonPlanilhaConvertido
+            });
 
-                const { data: urlData } = sb.storage.from('comprovantes').getPublicUrl(filePath);
-                const tipoArq = arquivoSelecionado.type === 'application/pdf' ? 'PDF' : 'IMAGEM';
+            msg.innerHTML = error
+                ? `<span class="text-danger">Erro: ${error.message}</span>`
+                : `<span class="text-success fw-bold">✓ ${jsonPlanilhaConvertido.length} sorteios salvos em JSON!</span>`;
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-database-fill-up me-2"></i>Save JSON to Supabase';
+        });
 
-                const { error: dbErr } = await sb.from('comprovante').insert([{
-                    nome: document.getElementById('compNome').value.trim(),
-                    valor: parseFloat(document.getElementById('compValor').value),
-                    dispositivo: detectarDispositivo(),
-                    banco: document.getElementById('compBanco').value.trim(),
-                    data: document.getElementById('compData').value,
-                    hora: document.getElementById('compHora').value,
-                    arquivo_url: urlData.publicUrl,
-                    tipo_arquivo: tipoArq
-                }]);
-                if (dbErr) throw dbErr;
+        function atualizarSimuladorApostas() {
+            const dez = parseInt(document.getElementById('selectDezenasArrecadacao').value);
+            const preco = PRECOS_DEZENA[dez];
+            const qtdJogos = Math.floor(totalArrecadadoGlobal / preco);
+            const resto = totalArrecadadoGlobal % preco;
+            document.getElementById('lblJogosPossiveis').textContent = qtdJogos.toLocaleString('pt-BR');
+            document.getElementById('lblSaldoRestante').textContent = resto.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+        document.getElementById('selectDezenasArrecadacao').addEventListener('change', atualizarSimuladorApostas);
 
-                feedback.innerHTML = '<span class="text-success fw-bold"><i class="bi bi-check-circle-fill"></i> Comprovante registrado com sucesso!</span>';
-                document.getElementById('formComprovante').reset();
-                arquivoSelecionado = null;
-            } catch (err) {
-                feedback.innerHTML = `<span class="text-danger">Erro ao registrar: ${err.message}</span>`;
-                btn.disabled = false;
-            } finally {
-                btn.innerHTML = '<i class="bi bi-send-check-fill me-2"></i>Confirmar e Registrar Comprovante';
+        function renderizarListaComprovantes(lista) {
+            const container = document.getElementById('listaComprovantesContainer');
+            if (!lista.length) {
+                container.innerHTML = '<p class="small" style="color: var(--muted-soft);">Nenhum comprovante encontrado.</p>';
+                return;
             }
+            container.innerHTML = lista.map(c => `
+                <div class="p-3 mb-2 rounded-3 d-flex justify-content-between align-items-center flex-wrap gap-2" style="background: var(--tint-soft); border: 1px solid var(--border-soft);">
+                    <div>
+                        <div class="fw-bold">${c.nome || 'Sem nome'} <span class="badge bg-success ms-1">${Number(c.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span></div>
+                        <div class="small" style="color: var(--muted-soft);">
+                            <i class="bi bi-bank"></i> ${c.banco || '-'} •
+                            <i class="bi bi-phone"></i> ${c.dispositivo || '-'} •
+                            ${c.data} às ${c.hora}
+                        </div>
+                    </div>
+                    <a href="${c.arquivo_url}" target="_blank" class="btn btn-outline-success btn-sm fw-semibold">
+                        <i class="bi bi-file-earmark-text me-1"></i>Open ${c.tipo_arquivo}
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('filtroComprovante').addEventListener('input', (e) => {
+            const termo = e.target.value.toLowerCase();
+            const filtrados = listaComprovantesGlobal.filter(c =>
+                (c.nome || '').toLowerCase().includes(termo) ||
+                (c.banco || '').toLowerCase().includes(termo)
+            );
+            renderizarListaComprovantes(filtrados);
+        });
+
+        async function carregarComprovantes() {
+            const { data, error } = await sb.rpc('admin_listar_comprovantes', {
+                p_usuario: adminUser,
+                p_token: adminToken
+            });
+
+            if (error) {
+                alert('Sessão expirada ou inválida. Faça login novamente.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            listaComprovantesGlobal = data || [];
+            totalArrecadadoGlobal = listaComprovantesGlobal.reduce((acc, item) => acc + Number(item.valor || 0), 0);
+            document.getElementById('qtdComprovantesBadge').textContent = `${listaComprovantesGlobal.length} recibos`;
+            document.getElementById('lblTotalArrecadado').textContent = totalArrecadadoGlobal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            atualizarSimuladorApostas();
+            renderizarListaComprovantes(listaComprovantesGlobal);
+        }
+
+        function secureRandomInt(max) {
+            const array = new Uint32Array(1);
+            const limit = Math.floor(0x100000000 / max) * max;
+            let rand;
+            do {
+                window.crypto.getRandomValues(array);
+                rand = array[0];
+            } while (rand >= limit);
+            return rand % max;
+        }
+
+        function gerarCombinacaoCSPRNG(qtdDezenas) {
+            const pool = Array.from({ length: 60 }, (_, i) => i + 1);
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = secureRandomInt(i + 1);
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            return pool.slice(0, qtdDezenas).sort((a, b) => a - b);
+        }
+
+        function passaFiltroInteligente(dezenas) {
+            const n = dezenas.length;
+            const pares = dezenas.filter(d => d % 2 === 0).length;
+            const ratioPares = pares / n;
+            if (ratioPares < 0.25 || ratioPares > 0.75) return false;
+
+            let seq = 1;
+            for (let i = 1; i < n; i++) {
+                if (dezenas[i] === dezenas[i - 1] + 1) {
+                    seq++;
+                    if (seq >= 4) return false;
+                } else {
+                    seq = 1;
+                }
+            }
+
+            if (n === 6) {
+                const soma = dezenas.reduce((a, b) => a + b, 0);
+                if (soma < 120 || soma > 245) return false;
+            }
+            return true;
+        }
+
+        document.getElementById('btnGerarJogos').addEventListener('click', () => {
+            const qtdJogos = Math.min(200, Math.max(1, parseInt(document.getElementById('genQtdJogos').value) || 1));
+            const qtdDezenas = Math.min(20, Math.max(6, parseInt(document.getElementById('genQtdDezenas').value) || 6));
+            const usarFiltro = document.getElementById('chkFiltroInteligente').checked;
+
+            jogosGeradosGlobal = [];
+            const assinaturas = new Set();
+            let tentativas = 0;
+
+            while (jogosGeradosGlobal.length < qtdJogos && tentativas < qtdJogos * 500) {
+                tentativas++;
+                const jogo = gerarCombinacaoCSPRNG(qtdDezenas);
+                const chave = jogo.join('-');
+                if (assinaturas.has(chave)) continue;
+                if (usarFiltro && !passaFiltroInteligente(jogo)) continue;
+
+                assinaturas.add(chave);
+                jogosGeradosGlobal.push(jogo);
+            }
+
+            document.getElementById('resultadoJogos').innerHTML = jogosGeradosGlobal.map((jogo, idx) => `
+                <div class="col-12 col-md-6">
+                    <div class="ticket-box d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <span class="small fw-bold" style="color: var(--amber-soft);">JOGO #${String(idx + 1).padStart(3, '0')}</span>
+                        <div>${jogo.map(d => `<span class="ball-mini">${String(d).padStart(2, '0')}</span>`).join('')}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('btnExportarJogos').disabled = jogosGeradosGlobal.length === 0;
+        });
+
+        document.getElementById('btnExportarJogos').addEventListener('click', () => {
+            const conteudo = jogosGeradosGlobal
+                .map((j, i) => `Jogo ${String(i + 1).padStart(3, '0')}: ${j.map(d => String(d).padStart(2, '0')).join(' - ')}`)
+                .join('\n');
+            const blob = new Blob([conteudo], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `jogos_mega_virada_${jogosGeradosGlobal.length}_bilhetes.txt`;
+            a.click();
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            carregarPixBlindado();
-            carregarEstatisticasSorteios();
-            verificarShareTarget();
+            carregarPixAtual();
+            carregarComprovantes();
         });
     </script>
 </body>

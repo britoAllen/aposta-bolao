@@ -1,0 +1,31 @@
+{
+  "name": "Bolão Mega da Virada",
+  "short_name": "Mega Virada",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#051910",
+  "theme_color": "#00a859",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2489/2489756.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "share_target": {
+    "action": "./index.html?share-target=1",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "comprovante_file",
+          "accept": ["application/pdf", "image/*"]
+        }
+      ]
+    }
+  }
+}

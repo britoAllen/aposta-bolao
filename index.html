@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega da Virada - R$ 1 Bilhão | Bolão Oficial</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#041e12">
+
+    <!-- Bootstrap 5.3 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+
+    <!-- Bibliotecas: Supabase, Chart.js, QRCode, PDF.js, Tesseract.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="config.js"></script>
+
+    <style>
+        :root {
+            --mega-dark: #03150d;
+            --mega-green: #009e4d;
+            --mega-emerald: #00d46a;
+            --mega-gold: #ffd700;
+            --mega-gold-dark: #b8860b;
+            --glass-bg: rgba(10, 38, 25, 0.72);
+            --glass-border: rgba(0, 212, 106, 0.25);
+        }
+
+        body {
+            background-color: var(--mega-dark);
+            color: #f0fdf4;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, #093822 0%, #03150d 75%);
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(3, 21, 13, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .brand-logo {
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #00d46a, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.4rem;
+        }
+
+        /* Hero Section com Animação Canvas */
+        .hero-box {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 60px rgba(0, 212, 106, 0.15);
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #02120a 0%, #062b1a 75%, #0a4228 100%);
+        }
+
+        #rainCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem 1rem;
+            max-width: 850px;
+        }
+
+        .prize-badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid var(--mega-gold);
+            color: var(--mega-gold);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .prize-value {
+            font-size: clamp(2.1rem, 6vw, 4.3rem);
+            font-weight: 900;
+            line-height: 1.05;
+            background: linear-gradient(180deg, #ffffff 10%, #ffd700 55%, #d99b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(255, 215, 0, 0.35));
+            margin: 0.5rem 0;
+        }
+
+        /* Janela Último Concurso dentro do Hero */
+        .last-draw-card {
+            background: rgba(3, 22, 14, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 18px;
+            padding: 1.25rem;
+            margin-top: 1.8rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .mega-ball {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #26ff8d, #008f45 70%, #004d24 100%);
+            color: #fff;
+            font-weight: 900;
+            font-size: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+            border: 2px solid #ffd700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Cards Glassmorphism */
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            height: 100%;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--mega-gold);
+        }
+
+        .stat-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--mega-gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.6rem;
+        }
+
+        /* Badges de Dezenas Quentes e Frias */
+        .dezena-pill {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 6px 12px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        .dezena-num-hot {
+            background: linear-gradient(135deg, #ff512f, #dd2476);
+            color: #fff;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .dezena-num-cold {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: #fff;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 50px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Range Slider Customizado */
+        .form-range::-webkit-slider-thumb {
+            background: var(--mega-gold);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700, #e6ac00);
+            color: #03150d;
+            font-weight: 800;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #ffe44d, #ffd700);
+            color: #03150d;
+            transform: scale(1.02);
+        }
+
+        .drop-zone {
+            border: 2px dashed rgba(0, 212, 106, 0.5);
+            border-radius: 16px;
+            padding: 2rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.25);
+            transition: all 0.25s;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--mega-gold);
+            background: rgba(255, 215, 0, 0.08);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU SUPERIOR: Botão Admin à Esquerda / Logo à Direita -->
+    <nav class="navbar navbar-custom sticky-top py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="login.html" class="btn btn-outline-warning btn-sm fw-bold rounded-pill px-3">
+                <i class="bi bi-shield-lock-fill me-1"></i> Área do Admin
+            </a>
+            <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="index.html">
+                <span>MEGA DA VIRADA</span>
+                <i class="bi bi-clover-fill text-warning"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+
+        <!-- JANELA HERO: Chamada 1 Bilhão + Chuva de Bolas/Cifrões + Último Concurso -->
+        <section class="hero-box mb-5">
+            <canvas id="rainCanvas"></canvas>
+            <div class="hero-content">
+                <span class="prize-badge"><i class="bi bi-stars me-1"></i> Edição Especial Histórica</span>
+                <h1 class="fw-black text-uppercase fs-3 mb-1">Aposte agora na Mega-Sena da Virada!</h1>
+                <div class="prize-value">R$ 1.000.000.000,00</div>
+                <p class="fs-5 fw-bold text-warning text-uppercase tracking-wide mb-3">
+                    UM BILHÃO DE REAIS EM PRÊMIO!
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                    <a href="#secao-pix" class="btn btn-gold btn-lg rounded-pill px-4 shadow">
+                        <i class="bi bi-qr-code-scan me-2"></i>Participar via PIX
+                    </a>
+                    <a href="#secao-comprovante" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                        <i class="bi bi-receipt me-2"></i>Enviar Comprovante
+                    </a>
+                </div>
+
+                <!-- JANELA INTERNA: ÚLTIMO CONCURSO -->
+                <div class="last-draw-card mx-auto" style="max-width: 620px;">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <span class="badge bg-success text-uppercase px-3 py-2">
+                            <i class="bi bi-trophy-fill text-warning me-1"></i> Último Concurso: <strong id="ultimoConcursoNum">---</strong>
+                        </span>
+                        <span class="small text-light opacity-75" id="ultimoConcursoData">Data: --/--/----</span>
+                    </div>
+                    <div class="d-flex justify-content-center flex-wrap gap-2 gap-md-3 my-2" id="ultimoConcursoBolas">
+                        <span class="mega-ball">--</span>
+                        <span class="mega-ball">--</span>
+                        <span class="mega-ball">--</span>
+                        <span class="mega-ball">--</span>
+                        <span class="mega-ball">--</span>
+                        <span class="mega-ball">--</span>
+                    </div>
+                    <div class="mt-3 small text-warning fw-semibold" id="ultimoConcursoInfo">
+                        Carregando histórico oficial dos sorteios...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE ESTATÍSTICAS DOS JOGOS -->
+        <section class="mb-5">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <h2 class="fw-bold fs-4 m-0"><i class="bi bi-bar-chart-line-fill text-warning me-2"></i>Inteligência & Estatísticas Oficiais</h2>
+                <span class="badge bg-dark border border-success text-success" id="totalConcursosBadge">0 concursos analisados</span>
+            </div>
+
+            <div class="row g-4">
+                <!-- 1. PROBABILIDADE & VALORES (6 a 20 dezenas com Slider) -->
+                <div class="col-12 col-lg-6">
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <i class="bi bi-sliders"></i> Probabilidade & Valor da Aposta (6 a 20 Dezenas)
+                        </div>
+                        <label for="sliderDezenas" class="form-label d-flex justify-content-between align-items-center">
+                            <span>Quantidade de dezenas marcadas:</span>
+                            <span class="badge bg-warning text-dark fs-6 fw-bold" id="lblQtdDezenas">6 dezenas</span>
+                        </label>
+                        <input type="range" class="form-range my-2" min="6" max="20" step="1" value="6" id="sliderDezenas">
+                        <div class="d-flex justify-content-between small text-secondary mb-3">
+                            <span>6 (Mín)</span>
+                            <span>10</span>
+                            <span>15</span>
+                            <span>20 (Máx)</span>
+                        </div>
+
+                        <div class="row g-2 text-center mt-2">
+                            <div class="col-6">
+                                <div class="p-3 rounded-3 bg-dark bg-opacity-50 border border-secondary">
+                                    <div class="small text-secondary">Valor do Jogo (R$)</div>
+                                    <div class="fs-5 fw-bold text-warning" id="lblValorAposta">R$ 5,00</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3 rounded-3 bg-dark bg-opacity-50 border border-secondary">
+                                    <div class="small text-secondary">Chance na Sena (1 em)</div>
+                                    <div class="fs-5 fw-bold text-info" id="lblChanceSena">50.063.860</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-2 rounded-3 bg-dark bg-opacity-25">
+                                    <div class="small text-secondary">Chance na Quina (1 em)</div>
+                                    <div class="fw-bold text-light" id="lblChanceQuina">154.518</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-2 rounded-3 bg-dark bg-opacity-25">
+                                    <div class="small text-secondary">Chance na Quadra (1 em)</div>
+                                    <div class="fw-bold text-light" id="lblChanceQuadra">2.332</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. PARES VERSUS ÍMPARES -->
+                <div class="col-12 col-lg-6">
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <i class="bi bi-pie-chart-fill"></i> Equilíbrio: Pares versus Ímpares
+                        </div>
+                        <div style="height: 220px; position: relative;">
+                            <canvas id="chartParesImpares"></canvas>
+                        </div>
+                        <div class="text-center small text-light opacity-75 mt-2" id="resumoParesImpares">
+                            Analisando distribuição histórica...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SOMA DAS DEZENAS -->
+                <div class="col-12 col-lg-6">
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <i class="bi bi-calculator-fill"></i> Faixas de Soma das 6 Dezenas
+                        </div>
+                        <div style="height: 220px; position: relative;">
+                            <canvas id="chartSoma"></canvas>
+                        </div>
+                        <div class="text-center small text-warning mt-2" id="resumoSoma">
+                            A média ideal histórica situa-se entre 151 e 210.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. DEZENAS MAIS QUENTES vs MAIS FRIAS -->
+                <div class="col-12 col-lg-6">
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <i class="bi bi-fire"></i> Dezenas Mais Quentes & Mais Frias
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <h6 class="small fw-bold text-danger text-uppercase mb-2"><i class="bi bi-thermometer-high"></i> Top 6 Mais Quentes</h6>
+                                <div id="listaQuentes"></div>
+                            </div>
+                            <div class="col-6">
+                                <h6 class="small fw-bold text-info text-uppercase mb-2"><i class="bi bi-snow"></i> Top 6 Mais Frias</h6>
+                                <div id="listaFrias"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. ESTADOS COM MAIS GANHADORES -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <i class="bi bi-geo-alt-fill"></i> Estados Mais Ganhadores (Sena)
+                        </div>
+                        <div id="listaEstadosGanhadores" class="small"></div>
+                    </div>
+                </div>
+
+                <!-- 6. CIDADES QUE MAIS REALIZARAM SORTEIOS -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <i class="bi bi-building-fill"></i> Cidades Sede dos Sorteios
+                        </div>
+                        <div id="listaCidadesSorteio" class="small"></div>
+                    </div>
+                </div>
+
+                <!-- 7. CURIOSIDADES EXTRAS (Sequências, Finais e Acumulações) -->
+                <div class="col-12 col-lg-4">
+                    <div class="stat-card">
+                        <div class="stat-title">
+                            <i class="bi bi-lightning-charge-fill"></i> Raio-X Histórico Extra
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" id="listaExtras">
+                            <li class="p-2 rounded bg-dark bg-opacity-40">Calculando indicadores...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PIX BLINDADO E ENVIO DE COMPROVANTE -->
+        <section class="row g-4 mb-5">
+            <!-- JANELA PIX COM PROTEÇÃO CONTRA INJEÇÃO (SHADOW DOM FECHADO) -->
+            <div class="col-12 col-lg-5" id="secao-pix">
+                <div class="stat-card border-warning">
+                    <div class="stat-title">
+                        <i class="bi bi-shield-check text-success"></i> Pagamento Oficial via PIX
+                    </div>
+                    <p class="small text-light opacity-75">
+                        Escaneie o QR Code ou utilize o botão abaixo para copiar a chave oficial protegida contra adulteração.
+                    </p>
+                    <!-- Container isolado via Shadow DOM fechado -->
+                    <div id="pix-blindado-host"></div>
+                </div>
+            </div>
+
+            <!-- JANELA ENVIO DE COMPROVANTE COM OCR E PDF PARSER -->
+            <div class="col-12 col-lg-7" id="secao-comprovante">
+                <div class="stat-card">
+                    <div class="stat-title">
+                        <i class="bi bi-cloud-arrow-up-fill"></i> Envio de Comprovante (Leitura Automática)
+                    </div>
+
+                    <div id="alertaShareTarget" class="alert alert-success d-none small">
+                        <i class="bi bi-check-circle-fill me-1"></i> Comprovante recebido diretamente do aplicativo do seu banco! Confira os dados extraídos abaixo.
+                    </div>
+
+                    <div class="drop-zone mb-3" id="dropZone">
+                        <i class="bi bi-file-earmark-medical fs-1 text-warning"></i>
+                        <p class="fw-bold mb-1 mt-2">Toque aqui ou arraste o comprovante PIX (PDF ou Imagem)</p>
+                        <p class="small text-secondary mb-0">Dica: No celular, adicione este site à tela inicial para compartilhar direto do app do seu banco!</p>
+                        <input type="file" id="inputComprovante" accept="application/pdf,image/*" class="d-none">
+                    </div>
+
+                    <!-- Barra de Progresso OCR -->
+                    <div id="ocrProgressBox" class="d-none mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span id="ocrStatusText" class="text-warning">Lendo dados do comprovante...</span>
+                            <span id="ocrPercent">0%</span>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div id="ocrProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-warning" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Formulário Preenchido Automaticamente pelo OCR/PDF -->
+                    <form id="formComprovante">
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label class="form-label small">Nome do Pagador</label>
+                                <input type="text" class="form-control form-control-sm bg-dark text-light border-secondary" id="compNome" required placeholder="Ex: João da Silva">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small">Valor Identificado (R$)</label>
+                                <input type="number" step="0.01" class="form-control form-control-sm bg-dark text-light border-secondary" id="compValor" required placeholder="0.00">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Banco / Instituição</label>
+                                <input type="text" class="form-control form-control-sm bg-dark text-light border-secondary" id="compBanco" placeholder="Ex: Nubank, Itaú...">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Data do PIX</label>
+                                <input type="date" class="form-control form-control-sm bg-dark text-light border-secondary" id="compData" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small">Hora</label>
+                                <input type="time" class="form-control form-control-sm bg-dark text-light border-secondary" id="compHora" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-gold w-100 mt-3 fw-bold" id="btnEnviarComprovante" disabled>
+                            <i class="bi bi-send-check-fill me-2"></i>Confirmar e Registrar Comprovante
+                        </button>
+                    </form>
+                    <div id="feedbackEnvio" class="mt-2 small"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-4 border-top border-secondary border-opacity-25 small text-secondary">
+        Sistema de Gestão de Bolão & Estatísticas • Conectado ao Supabase
+    </footer>
+
+    <script>
+        // Inicializar Supabase e PDF.js
+        const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        // Registrar Service Worker para Web Share Target (Compartilhamento direto do app do banco)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+
+        // =========================================================================
+        // 1. ANIMAÇÃO DE CHUVA DE BOLAS (01-60) -> LÂMINA D'ÁGUA -> CIFRÕES R$
+        // =========================================================================
+        (function initRainAnimation() {
+            const canvas = document.getElementById('rainCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, waterLevel;
+            const balls = [];
+            const dollars = [];
+            const ripples = [];
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+                waterLevel = height * 0.80;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function spawnBall() {
+                if (balls.length < 28) {
+                    balls.push({
+                        x: Math.random() * (width - 40) + 20,
+                        y: -30,
+                        r: 15 + Math.random() * 5,
+                        vy: 2.2 + Math.random() * 2.5,
+                        num: String(Math.floor(Math.random() * 60) + 1).padStart(2, '0')
+                    });
+                }
+            }
+
+            let wavePhase = 0;
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                wavePhase += 0.04;
+
+                // Desenhar Lâmina d'Água ondulante
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(0, height);
+                for (let x = 0; x <= width; x += 15) {
+                    const y = waterLevel + Math.sin(x * 0.02 + wavePhase) * 5;
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(width, height);
+                ctx.closePath();
+                const waterGrad = ctx.createLinearGradient(0, waterLevel, 0, height);
+                waterGrad.addColorStop(0, 'rgba(0, 212, 106, 0.32)');
+                waterGrad.addColorStop(1, 'rgba(0, 80, 40, 0.65)');
+                ctx.fillStyle = waterGrad;
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255, 215, 0, 0.55)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.restore();
+
+                // Gerar novas bolas
+                if (Math.random() < 0.08) spawnBall();
+
+                // Atualizar e desenhar bolas caindo
+                for (let i = balls.length - 1; i >= 0; i--) {
+                    const b = balls[i];
+                    b.y += b.vy;
+
+                    // Desenho da bola
+                    ctx.save();
+                    const grad = ctx.createRadialGradient(b.x - 4, b.y - 4, 2, b.x, b.y, b.r);
+                    grad.addColorStop(0, '#4dff9e');
+                    grad.addColorStop(0.7, '#009e4d');
+                    grad.addColorStop(1, '#004d25');
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffd700';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 11px JetBrains Mono';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(b.num, b.x, b.y);
+                    ctx.restore();
+
+                    // Ao tocar a lâmina d'água: transforma em R$ e cria ondulação
+                    if (b.y + b.r >= waterLevel) {
+                        ripples.push({ x: b.x, y: waterLevel, r: 4, alpha: 0.9 });
+                        dollars.push({
+                            x: b.x,
+                            y: waterLevel - 5,
+                            vy: -1.6 - Math.random() * 1.4,
+                            alpha: 1,
+                            scale: 1
+                        });
+                        balls.splice(i, 1);
+                    }
+                }
+
+                // Ondulações na água
+                for (let i = ripples.length - 1; i >= 0; i--) {
+                    const rp = ripples[i];
+                    rp.r += 1.4;
+                    rp.alpha -= 0.025;
+                    if (rp.alpha <= 0) {
+                        ripples.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.ellipse(rp.x, rp.y, rp.r * 1.8, rp.r * 0.45, 0, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(255, 215, 0, ${rp.alpha})`;
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Cifrões R$ subindo e desaparecendo
+                for (let i = dollars.length - 1; i >= 0; i--) {
+                    const d = dollars[i];
+                    d.y += d.vy;
+                    d.alpha -= 0.014;
+                    d.scale += 0.008;
+                    if (d.alpha <= 0) {
+                        dollars.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = d.alpha;
+                    ctx.fillStyle = '#ffd700';
+                    ctx.font = `900 ${Math.floor(18 * d.scale)}px Montserrat`;
+                    ctx.textAlign = 'center';
+                    ctx.shadowColor = 'rgba(255, 215, 0, 0.8)';
+                    ctx.shadowBlur = 10;
+                    ctx.fillText('R$', d.x, d.y);
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // =========================================================================
+        // 2. PROTEÇÃO CONTRA ADULTERAÇÃO DO PIX (SHADOW DOM FECHADO + FREEZE)
+        // =========================================================================
+        function gerarPayloadPixBRCode(chave, nome, cidade) {
+            const formatField = (id, val) => id + String(val.length).padStart(2, '0') + val;
+            const cleanNome = (nome || 'BOLAO MEGA').normalize("NFD").replace(/[\u0300-\u036f]/g, "").substring(0, 25).toUpperCase();
+            const cleanCidade = (cidade || 'SAO PAULO').normalize("NFD").replace(/[\u0300-\u036f]/g, "").substring(0, 15).toUpperCase();
+
+            const merchantAccount = formatField('00', 'BR.GOV.BCB.PIX') + formatField('01', chave.trim());
+            let payload =
+                formatField('00', '01') +
+                formatField('26', merchantAccount) +
+                formatField('52', '0000') +
+                formatField('53', '986') +
+                formatField('58', 'BR') +
+                formatField('59', cleanNome) +
+                formatField('60', cleanCidade) +
+                formatField('62', formatField('05', '***')) +
+                '6304';
+
+            // Cálculo CRC16-CCITT
+            let crc = 0xFFFF;
+            for (let i = 0; i < payload.length; i++) {
+                crc ^= payload.charCodeAt(i) << 8;
+                for (let j = 0; j < 8; j++) {
+                    crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+                }
+            }
+            return payload + (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+        }
+
+        async function carregarPixBlindado() {
+            const host = document.getElementById('pix-blindado-host');
+            // Shadow DOM em modo 'closed' impede acesso via document.querySelector ou element.shadowRoot
+            const shadow = host.attachShadow({ mode: 'closed' });
+
+            const { data } = await sb.from('Config_Pix').select('*').eq('id', 1).single();
+            const pixSeguro = Object.freeze({
+                chave: data?.chave_pix || 'Chave não configurada',
+                nome: data?.nome_recebedor || 'BOLAO MEGA',
+                cidade: data?.cidade_recebedor || 'SAO PAULO'
+            });
+
+            const brCode = gerarPayloadPixBRCode(pixSeguro.chave, pixSeguro.nome, pixSeguro.cidade);
+
+            const renderizar = () => {
+                shadow.innerHTML = `
+                    <style>
+                        .box { text-align: center; background: rgba(0,0,0,0.35); padding: 16px; border-radius: 16px; border: 1px solid rgba(255,215,0,0.3); font-family: 'Montserrat', sans-serif; color: #fff; }
+                        #qr { background: #fff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 12px; }
+                        .chave-box { background: #02120a; border: 1px solid #00d46a; padding: 10px; border-radius: 10px; font-family: monospace; font-size: 0.9rem; word-break: break-all; color: #ffd700; margin-bottom: 10px; user-select: none; }
+                        button { width: 100%; background: linear-gradient(135deg, #00d46a, #009e4d); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.95rem; }
+                        button:active { transform: scale(0.98); }
+                        .msg { font-size: 0.8rem; color: #00d46a; margin-top: 8px; height: 18px; }
+                    </style>
+                    <div class="box">
+                        <div id="qr"></div>
+                        <div style="font-size: 0.75rem; opacity: 0.8;">CHAVE PIX OFICIAL (${pixSeguro.nome})</div>
+                        <div class="chave-box">${pixSeguro.chave}</div>
+                        <button id="btnCopiar">COPIAR CHAVE PIX</button>
+                        <div class="msg" id="copyMsg"></div>
+                    </div>
+                `;
+                new QRCode(shadow.getElementById('qr'), {
+                    text: brCode,
+                    width: 170,
+                    height: 170,
+                    colorDark: "#03150d",
+                    colorLight: "#ffffff"
+                });
+
+                shadow.getElementById('btnCopiar').addEventListener('click', () => {
+                    navigator.clipboard.writeText(pixSeguro.chave);
+                    const msg = shadow.getElementById('copyMsg');
+                    msg.textContent = "✓ Chave PIX oficial copiada com segurança!";
+                    setTimeout(() => msg.textContent = "", 3000);
+                });
+            };
+
+            renderizar();
+
+            // MutationObserver: se algum script tentar remover ou substituir o host, restaura imediatamente
+            const observer = new MutationObserver(() => {
+                if (!document.body.contains(host)) {
+                    document.querySelector('#secao-pix .stat-card').appendChild(host);
+                }
+            });
+            observer.observe(document.body, { childList: true, subtree: true });
+        }
+
+        // =========================================================================
+        // 3. TABELA DE PROBABILIDADES & SLIDER (6 A 20 DEZENAS)
+        // =========================================================================
+        const TABELA_MEGA = {
+            6:  { valor: 5.00,      sena: 50063860, quina: 154518, quadra: 2332 },
+            7:  { valor: 35.00,     sena: 7151980,  quina: 44981,  quadra: 1038 },
+            8:  { valor: 140.00,    sena: 1787995,  quina: 17192,  quadra: 539 },
+            9:  { valor: 420.00,    sena: 595998,   quina: 7791,   quadra: 312 },
+            10: { valor: 1050.00,   sena: 238399,   quina: 3973,   quadra: 195 },
+            11: { valor: 2310.00,   sena: 108363,   quina: 2211,   quadra: 129 },
+            12: { valor: 4620.00,   sena: 54182,    quina: 1317,   quadra: 90 },
+            13: { valor: 8580.00,   sena: 29175,    quina: 828,    quadra: 65 },
+            14: { valor: 15015.00,  sena: 16671,    quina: 544,    quadra: 48 },
+            15: { valor: 25025.00,  sena: 10003,    quina: 370,    quadra: 37 },
+            16: { valor: 40040.00,  sena: 6252,     quina: 260,    quadra: 29 },
+            17: { valor: 61880.00,  sena: 4045,     quina: 188,    quadra: 23 },
+            18: { valor: 92820.00,  sena: 2697,     quina: 139,    quadra: 19 },
+            19: { valor: 135660.00, sena: 1845,     quina: 105,    quadra: 16 },
+            20: { valor: 193800.00, sena: 1292,     quina: 81,     quadra: 13 }
+        };
+
+        const slider = document.getElementById('sliderDezenas');
+        slider.addEventListener('input', () => {
+            const n = parseInt(slider.value);
+            const info = TABELA_MEGA[n];
+            document.getElementById('lblQtdDezenas').textContent = `${n} dezenas`;
+            document.getElementById('lblValorAposta').textContent = info.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            document.getElementById('lblChanceSena').textContent = info.sena.toLocaleString('pt-BR');
+            document.getElementById('lblChanceQuina').textContent = info.quina.toLocaleString('pt-BR');
+            document.getElementById('lblChanceQuadra').textContent = info.quadra.toLocaleString('pt-BR');
+        });
+
+        // =========================================================================
+        // 4. CARREGAR JSON DOS SORTEIOS DO SUPABASE E GERAR ESTATÍSTICAS
+        // =========================================================================
+        async function carregarEstatisticasSorteios() {
+            const { data } = await sb.from('Config_Sorteios').select('Sorteios').eq('id', 1).single();
+            let sorteios = data?.Sorteios;
+
+            // Dados de fallback caso o admin ainda não tenha feito o primeiro upload
+            if (!sorteios || !Array.isArray(sorteios) || sorteios.length === 0) {
+                sorteios = [
+                    { Concurso: 2795, "Data do Sorteio": "09/11/2024", Bola1: 13, Bola2: 16, Bola3: 33, Bola4: 43, Bola5: 46, Bola6: 55, "Ganhadores 6 acertos": 0, "Cidade / UF": "SAO PAULO / SP", UF: "SP" }
+                ];
+            }
+
+            document.getElementById('totalConcursosBadge').textContent = `${sorteios.length.toLocaleString('pt-BR')} concursos analisados`;
+
+            // Ordenar pelo número do concurso
+            sorteios.sort((a, b) => Number(a.Concurso || 0) - Number(b.Concurso || 0));
+            const ultimo = sorteios[sorteios.length - 1];
+
+            // Exibir Último Concurso na janela Hero
+            document.getElementById('ultimoConcursoNum').textContent = `#${ultimo.Concurso}`;
+            document.getElementById('ultimoConcursoData').textContent = `Data: ${ultimo["Data do Sorteio"] || ultimo.Data || '--/--/----'}`;
+            const bolasUltimo = [ultimo.Bola1, ultimo.Bola2, ultimo.Bola3, ultimo.Bola4, ultimo.Bola5, ultimo.Bola6]
+                .map(n => String(n).padStart(2, '0'));
+            document.getElementById('ultimoConcursoBolas').innerHTML = bolasUltimo
+                .map(b => `<span class="mega-ball">${b}</span>`).join('');
+            const ganhadoresUltimo = Number(ultimo["Ganhadores 6 acertos"] || 0);
+            document.getElementById('ultimoConcursoInfo').textContent = ganhadoresUltimo > 0
+                ? `${ganhadoresUltimo} ganhador(es) na Sena (${ultimo["Cidade / UF"] || ''})`
+                : `ACUMULADO! Nenhum acertador das 6 dezenas neste concurso.`;
+
+            // Processamento Estatístico Completo
+            const freq = Array(61).fill(0);
+            let totalPares = 0, totalImpares = 0;
+            const faixasSoma = { "Até 120": 0, "121-150": 0, "151-180": 0, "181-210": 0, "211-240": 0, "Acima de 240": 0 };
+            const estadosGanhadores = {};
+            const cidadesSorteio = {};
+            let concursosComSequencia = 0;
+            let concursosAcumulados = 0;
+
+            sorteios.forEach(s => {
+                const nums = [Number(s.Bola1), Number(s.Bola2), Number(s.Bola3), Number(s.Bola4), Number(s.Bola5), Number(s.Bola6)]
+                    .filter(n => n >= 1 && n <= 60)
+                    .sort((a, b) => a - b);
+
+                if (nums.length === 6) {
+                    let soma = 0;
+                    let temSeq = false;
+                    nums.forEach((n, idx) => {
+                        freq[n]++;
+                        soma += n;
+                        if (n % 2 === 0) totalPares++; else totalImpares++;
+                        if (idx > 0 && n === nums[idx - 1] + 1) temSeq = true;
+                    });
+                    if (temSeq) concursosComSequencia++;
+
+                    if (soma <= 120) faixasSoma["Até 120"]++;
+                    else if (soma <= 150) faixasSoma["121-150"]++;
+                    else if (soma <= 180) faixasSoma["151-180"]++;
+                    else if (soma <= 210) faixasSoma["181-210"]++;
+                    else if (soma <= 240) faixasSoma["211-240"]++;
+                    else faixasSoma["Acima de 240"]++;
+                }
+
+                // Estados com Ganhadores (trata múltiplos estados separados por ';' ou '/')
+                const ganhadores = Number(s["Ganhadores 6 acertos"] || 0);
+                if (ganhadores === 0) {
+                    concursosAcumulados++;
+                } else {
+                    const ufRaw = String(s.UF || s["Cidade / UF"] || "").toUpperCase();
+                    const matchesUF = ufRaw.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/g);
+                    if (matchesUF) {
+                        matchesUF.forEach(uf => {
+                            estadosGanhadores[uf] = (estadosGanhadores[uf] || 0) + 1;
+                        });
+                    }
+                }
+
+                // Cidade que realizou o sorteio
+                const localSorteio = String(s["Cidade / UF"] || s.Local || "").trim();
+                if (localSorteio && localSorteio !== "undefined") {
+                    cidadesSorteio[localSorteio] = (cidadesSorteio[localSorteio] || 0) + 1;
+                }
+            });
+
+            // Gráfico Pares vs Ímpares
+            new Chart(document.getElementById('chartParesImpares'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Dezenas Pares', 'Dezenas Ímpares'],
+                    datasets: [{
+                        data: [totalPares, totalImpares],
+                        backgroundColor: ['#00d46a', '#ffd700'],
+                        borderColor: '#03150d',
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#fff' } } }
+                }
+            });
+            document.getElementById('resumoParesImpares').textContent =
+                `Total: ${totalPares.toLocaleString('pt-BR')} Pares (${((totalPares/(totalPares+totalImpares||1))*100).toFixed(1)}%) vs ${totalImpares.toLocaleString('pt-BR')} Ímpares`;
+
+            // Gráfico de Soma
+            new Chart(document.getElementById('chartSoma'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(faixasSoma),
+                    datasets: [{
+                        label: 'Concursos',
+                        data: Object.values(faixasSoma),
+                        backgroundColor: '#00d46a',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { color: '#ccc', font: { size: 10 } }, grid: { display: false } },
+                        y: { ticks: { color: '#ccc' }, grid: { color: 'rgba(255,255,255,0.08)' } }
+                    }
+                }
+            });
+
+            // Dezenas Mais Quentes & Mais Frias
+            const rankingDezenas = [];
+            for (let i = 1; i <= 60; i++) rankingDezenas.push({ num: String(i).padStart(2, '0'), qtd: freq[i] });
+            const quentes = [...rankingDezenas].sort((a, b) => b.qtd - a.qtd).slice(0, 6);
+            const frias = [...rankingDezenas].sort((a, b) => a.qtd - b.qtd).slice(0, 6);
+
+            document.getElementById('listaQuentes').innerHTML = quentes.map(d =>
+                `<div class="dezena-pill"><span class="dezena-num-hot">${d.num}</span><span>${d.qtd}x</span></div>`
+            ).join('');
+            document.getElementById('listaFrias').innerHTML = frias.map(d =>
+                `<div class="dezena-pill"><span class="dezena-num-cold">${d.num}</span><span>${d.qtd}x</span></div>`
+            ).join('');
+
+            // Top Estados Ganhadores
+            const topEstados = Object.entries(estadosGanhadores).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            document.getElementById('listaEstadosGanhadores').innerHTML = topEstados.length
+                ? topEstados.map(([uf, qtd], idx) =>
+                    `<div class="dezena-pill"><span><strong>${idx + 1}º</strong> ${uf}</span><span class="badge bg-warning text-dark">${qtd}x</span></div>`
+                ).join('')
+                : '<p class="text-secondary">Aguardando base com coluna UF preenchida.</p>';
+
+            // Top Cidades Realizadoras
+            const topCidades = Object.entries(cidadesSorteio).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            document.getElementById('listaCidadesSorteio').innerHTML = topCidades.length
+                ? topCidades.map(([cid, qtd], idx) =>
+                    `<div class="dezena-pill"><span class="text-truncate me-2"><strong>${idx + 1}º</strong> ${cid}</span><span class="badge bg-success">${qtd}x</span></div>`
+                ).join('')
+                : '<p class="text-secondary">Aguardando base com coluna Cidade/UF.</p>';
+
+            // Curiosidades Extras
+            const pctAcumulo = ((concursosAcumulados / sorteios.length) * 100).toFixed(1);
+            const pctSeq = ((concursosComSequencia / sorteios.length) * 100).toFixed(1);
+            document.getElementById('listaExtras').innerHTML = `
+                <li class="p-2 rounded bg-dark bg-opacity-40 d-flex justify-content-between">
+                    <span>Taxa de Acumulação:</span><strong class="text-warning">${pctAcumulo}%</strong>
+                </li>
+                <li class="p-2 rounded bg-dark bg-opacity-40 d-flex justify-content-between">
+                    <span>Números Consecutivos:</span><strong class="text-info">${pctSeq}% dos jogos</strong>
+                </li>
+                <li class="p-2 rounded bg-dark bg-opacity-40 d-flex justify-content-between">
+                    <span>Dezena + Sorteada:</span><strong class="text-success">Nº ${quentes[0]?.num} (${quentes[0]?.qtd}x)</strong>
+                </li>
+                <li class="p-2 rounded bg-dark bg-opacity-40 d-flex justify-content-between">
+                    <span>Dezena + Atrasada/Fria:</span><strong class="text-danger">Nº ${frias[0]?.num} (${frias[0]?.qtd}x)</strong>
+                </li>
+            `;
+        }
+
+        // =========================================================================
+        // 5. RASPAGEM DE COMPROVANTE (PDF.JS + TESSERACT OCR) E SHARE TARGET
+        // =========================================================================
+        let arquivoSelecionado = null;
+
+        function detectarDispositivo() {
+            const ua = navigator.userAgent;
+            if (/android/i.test(ua)) return "Android";
+            if (/iPad|iPhone|iPod/.test(ua)) return "iOS (iPhone/iPad)";
+            return "Desktop / Navegador Web";
+        }
+
+        function extrairDadosTextoComprovante(texto) {
+            const limpo = texto.replace(/\s+/g, ' ');
+
+            // 1. Extrair Valor (R$ 50,00 ou R$ 1.250,00)
+            const matchValor = limpo.match(/R\$\s*([\d\.]+,\d{2})/i) || limpo.match(/Valor\D*([\d\.]+,\d{2})/i);
+            if (matchValor) {
+                const valNum = parseFloat(matchValor[1].replace(/\./g, '').replace(',', '.'));
+                if (!isNaN(valNum)) document.getElementById('compValor').value = valNum.toFixed(2);
+            }
+
+            // 2. Extrair Banco
+            const bancosConhecidos = ['Nubank', 'Nu Pagamentos', 'Itaú', 'Bradesco', 'Banco do Brasil', 'Caixa', 'Santander', 'Inter', 'C6 Bank', 'PicPay', 'Mercado Pago', 'Sicredi', 'Sicoob', 'BTG'];
+            const bancoEncontrado = bancosConhecidos.find(b => new RegExp(b, 'i').test(limpo));
+            document.getElementById('compBanco').value = bancoEncontrado || 'Banco Identificado via PIX';
+
+            // 3. Extrair Data (DD/MM/AAAA)
+            const matchData = limpo.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+            if (matchData) {
+                document.getElementById('compData').value = `${matchData[3]}-${matchData[2]}-${matchData[1]}`;
+            } else {
+                document.getElementById('compData').value = new Date().toISOString().split('T')[0];
+            }
+
+            // 4. Extrair Hora (HH:MM)
+            const matchHora = limpo.match(/(\d{2}):(\d{2})(?::\d{2})?/);
+            if (matchHora) {
+                document.getElementById('compHora').value = `${matchHora[1]}:${matchHora[2]}`;
+            } else {
+                document.getElementById('compHora').value = new Date().toTimeString().slice(0, 5);
+            }
+
+            // 5. Extrair Nome do Pagador (Procura após "De", "Pagador", "Origem" ou "Nome")
+            const matchNome = texto.match(/(?:Pagador|De|Origem|Nome)[:\s\n]+([A-ZÀ-Ú][a-zà-ú]+(?:\s+[A-ZÀ-Úa-zà-ú]+){1,4})/);
+            if (matchNome && matchNome[1]) {
+                document.getElementById('compNome').value = matchNome[1].trim();
+            }
+        }
+
+        async function processarArquivoComprovante(file) {
+            arquivoSelecionado = file;
+            const progressBox = document.getElementById('ocrProgressBox');
+            const progressBar = document.getElementById('ocrProgressBar');
+            const progressText = document.getElementById('ocrStatusText');
+            const progressPct = document.getElementById('ocrPercent');
+
+            progressBox.classList.remove('d-none');
+            progressBar.style.width = '15%';
+            progressPct.textContent = '15%';
+            progressText.textContent = 'Iniciando raspagem inteligente...';
+
+            try {
+                let textoExtraido = '';
+                if (file.type === 'application/pdf') {
+                    progressText.textContent = 'Extraindo texto do PDF...';
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                    for (let i = 1; i <= pdf.numPages; i++) {
+                        const page = await pdf.getPage(i);
+                        const content = await page.getTextContent();
+                        textoExtraido += content.items.map(item => item.str).join(' ') + '\n';
+                    }
+                    progressBar.style.width = '100%';
+                    progressPct.textContent = '100%';
+                } else if (file.type.startsWith('image/')) {
+                    progressText.textContent = 'Executando OCR na imagem (Português)...';
+                    const worker = await Tesseract.createWorker('por', 1, {
+                        logger: m => {
+                            if (m.status === 'recognizing text') {
+                                const pct = Math.round(m.progress * 100);
+                                progressBar.style.width = `${pct}%`;
+                                progressPct.textContent = `${pct}%`;
+                            }
+                        }
+                    });
+                    const { data: { text } } = await worker.recognize(file);
+                    textoExtraido = text;
+                    await worker.terminate();
+                }
+
+                extrairDadosTextoComprovante(textoExtraido);
+                progressText.textContent = '✓ Raspagem concluída! Verifique os campos abaixo.';
+                document.getElementById('btnEnviarComprovante').disabled = false;
+            } catch (err) {
+                progressText.textContent = 'Preencha os campos manualmente se necessário.';
+                document.getElementById('btnEnviarComprovante').disabled = false;
+            }
+        }
+
+        // Eventos DropZone & Input
+        const dropZone = document.getElementById('dropZone');
+        const inputComp = document.getElementById('inputComprovante');
+        dropZone.addEventListener('click', () => inputComp.click());
+        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', e => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files[0]) processarArquivoComprovante(e.dataTransfer.files[0]);
+        });
+        inputComp.addEventListener('change', e => {
+            if (e.target.files[0]) processarArquivoComprovante(e.target.files[0]);
+        });
+
+        // Verificar se veio via Web Share Target (Compartilhamento do App do Banco)
+        async function verificarShareTarget() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('received') === '1' && 'caches' in window) {
+                const cache = await caches.open('shared-receipt-cache');
+                const res = await cache.match('/shared-file');
+                if (res) {
+                    const blob = await res.blob();
+                    const fileName = decodeURIComponent(res.headers.get('X-File-Name') || 'comprovante_pix.pdf');
+                    const file = new File([blob], fileName, { type: res.headers.get('Content-Type') });
+                    await cache.delete('/shared-file');
+                    document.getElementById('alertaShareTarget').classList.remove('d-none');
+                    processarArquivoComprovante(file);
+                }
+            }
+        }
+
+        // Gravar no Supabase Storage + Tabela `comprovante`
+        document.getElementById('formComprovante').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!arquivoSelecionado) return;
+
+            const btn = document.getElementById('btnEnviarComprovante');
+            const feedback = document.getElementById('feedbackEnvio');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando...';
+
+            try {
+                const ext = arquivoSelecionado.name.split('.').pop();
+                const filePath = `comp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${ext}`;
+
+                const { error: uploadErr } = await sb.storage
+                    .from('comprovantes')
+                    .upload(filePath, arquivoSelecionado);
+                if (uploadErr) throw uploadErr;
+
+                const { data: urlData } = sb.storage.from('comprovantes').getPublicUrl(filePath);
+                const tipoArq = arquivoSelecionado.type === 'application/pdf' ? 'PDF' : 'IMAGEM';
+
+                const { error: dbErr } = await sb.from('comprovante').insert([{
+                    nome: document.getElementById('compNome').value.trim(),
+                    valor: parseFloat(document.getElementById('compValor').value),
+                    dispositivo: detectarDispositivo(),
+                    banco: document.getElementById('compBanco').value.trim(),
+                    data: document.getElementById('compData').value,
+                    hora: document.getElementById('compHora').value,
+                    arquivo_url: urlData.publicUrl,
+                    tipo_arquivo: tipoArq
+                }]);
+                if (dbErr) throw dbErr;
+
+                feedback.innerHTML = '<span class="text-success fw-bold"><i class="bi bi-check-circle-fill"></i> Comprovante registrado com sucesso! Boa sorte!</span>';
+                document.getElementById('formComprovante').reset();
+                arquivoSelecionado = null;
+            } catch (err) {
+                feedback.innerHTML = `<span class="text-danger">Erro ao registrar: ${err.message}</span>`;
+                btn.disabled = false;
+            } finally {
+                btn.innerHTML = '<i class="bi bi-send-check-fill me-2"></i>Confirmar e Registrar Comprovante';
+            }
+        });
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            carregarPixBlindado();
+            carregarEstatisticasSorteios();
+            verificarShareTarget();
+        });
+    </script>
+</body>
+</html>

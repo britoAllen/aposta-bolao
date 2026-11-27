@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo | Mega da Virada</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+    
+    <!-- Supabase & SheetJS (Leitura de XLSX/CSV) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="config.js"></script>
+
+    <style>
+        body {
+            background-color: #03150d;
+            color: #f0fdf4;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .navbar-admin {
+            background: rgba(5, 28, 17, 0.95);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        .admin-card {
+            background: rgba(10, 38, 25, 0.78);
+            border: 1px solid rgba(0, 212, 106, 0.25);
+            border-radius: 18px;
+            padding: 1.5rem;
+            height: 100%;
+        }
+        .card-header-custom {
+            font-weight: 800;
+            color: #ffd700;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd700, #d4a000);
+            color: #03150d;
+            font-weight: 800;
+            border: none;
+        }
+        .ticket-box {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(0, 212, 106, 0.3);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .ball-mini {
+            display: inline-block;
+            background: #009e4d;
+            color: #fff;
+            border: 1px solid #ffd700;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            line-height: 28px;
+            text-align: center;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin: 2px;
+        }
+        .receipt-scroll {
+            max-height: 430px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR SUPERIOR COM ENCERRAMENTO DE SESSÃO -->
+    <nav class="navbar navbar-admin sticky-top py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-speedometer2 text-warning fs-4"></i>
+                <span class="fw-bold">Painel Admin • <span id="lblAdminUser" class="text-warning">---</span></span>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="index.html" target="_blank" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-box-arrow-up-right me-1"></i>Ver Site
+                </a>
+                <button id="btnLogout" class="btn btn-danger btn-sm fw-bold">
+                    <i class="bi bi-power me-1"></i>Encerrar Sessão
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <div class="row g-4">
+
+            <!-- JANELA 1: TOTAL ARRECADADO & SIMULADOR DE CAPACIDADE DE JOGOS -->
+            <div class="col-12 col-lg-6">
+                <div class="admin-card border-warning">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-cash-coin me-2"></i>Arrecadação & Capacidade de Apostas</span>
+                        <span class="badge bg-success" id="qtdComprovantesBadge">0 recibos</span>
+                    </div>
+
+                    <div class="p-3 rounded-4 bg-dark bg-opacity-50 border border-warning mb-3 text-center">
+                        <div class="small text-uppercase text-secondary">Valor Total Arrecadado</div>
+                        <div class="display-6 fw-bold text-warning" id="lblTotalArrecadado">R$ 0,00</div>
+                    </div>
+
+                    <label class="form-label small fw-semibold">Simular quantos jogos podem ser feitos com:</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text bg-dark text-warning border-secondary">Dezenas por bilhete</span>
+                        <select id="selectDezenasArrecadacao" class="form-select bg-dark text-light border-secondary">
+                            <option value="6">6 dezenas (R$ 5,00 / jogo)</option>
+                            <option value="7">7 dezenas (R$ 35,00 / jogo)</option>
+                            <option value="8">8 dezenas (R$ 140,00 / jogo)</option>
+                            <option value="9">9 dezenas (R$ 420,00 / jogo)</option>
+                            <option value="10">10 dezenas (R$ 1.050,00 / jogo)</option>
+                            <option value="11">11 dezenas (R$ 2.310,00 / jogo)</option>
+                            <option value="12">12 dezenas (R$ 4.620,00 / jogo)</option>
+                            <option value="13">13 dezenas (R$ 8.580,00 / jogo)</option>
+                            <option value="14">14 dezenas (R$ 15.015,00 / jogo)</option>
+                            <option value="15">15 dezenas (R$ 25.025,00 / jogo)</option>
+                            <option value="16">16 dezenas (R$ 40.040,00 / jogo)</option>
+                            <option value="17">17 dezenas (R$ 61.880,00 / jogo)</option>
+                            <option value="18">18 dezenas (R$ 92.820,00 / jogo)</option>
+                            <option value="19">19 dezenas (R$ 135.660,00 / jogo)</option>
+                            <option value="20">20 dezenas (R$ 193.800,00 / jogo)</option>
+                        </select>
+                    </div>
+
+                    <div class="row g-2 text-center">
+                        <div class="col-6">
+                            <div class="p-3 rounded-3 bg-success bg-opacity-25 border border-success">
+                                <div class="small">Jogos Possíveis</div>
+                                <div class="fs-3 fw-bold text-white" id="lblJogosPossiveis">0</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-3 bg-dark bg-opacity-50 border border-secondary">
+                                <div class="small">Troco / Saldo Restante</div>
+                                <div class="fs-4 fw-bold text-info" id="lblSaldoRestante">R$ 0,00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JANELA 2: CONFIGURAR PIX DA PÁGINA INDEX -->
+            <div class="col-12 col-lg-6">
+                <div class="admin-card">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-qr-code me-2"></i>Configurar Chave PIX Oficial</span>
+                    </div>
+                    <form id="formConfigPix">
+                        <div class="mb-3">
+                            <label class="form-label small">Chave PIX (CPF, E-mail, Celular ou Aleatória)</label>
+                            <input type="text" id="adminChavePix" class="form-control bg-dark text-warning fw-bold border-secondary" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-7">
+                                <label class="form-label small">Nome do Recebedor (máx. 25 letras)</label>
+                                <input type="text" id="adminNomePix" maxlength="25" class="form-control bg-dark text-light border-secondary" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label small">Cidade (máx. 15 letras)</label>
+                                <input type="text" id="adminCidadePix" maxlength="15" class="form-control bg-dark text-light border-secondary" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-gold w-100">
+                            <i class="bi bi-save2-fill me-2"></i>Atualizar PIX no Banco de Dados
+                        </button>
+                    </form>
+                    <div id="msgPix" class="mt-2 small"></div>
+                </div>
+            </div>
+
+            <!-- JANELA 3: IMPORTAR .XLSX OU .CSV -> CONVERTER JSON -> GRAVAR NO BANCO -->
+            <div class="col-12 col-lg-5">
+                <div class="admin-card">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Atualizar Base de Sorteios</span>
+                    </div>
+                    <p class="small text-secondary">
+                        Selecione o arquivo <code>Mega-Sena.xlsx</code> ou <code>.csv</code>. O sistema converterá automaticamente para <strong>JSON</strong> e salvará na tabela <code>Config_Sorteios</code>.
+                    </p>
+                    <input type="file" id="inputPlanilha" accept=".xlsx,.xls,.csv" class="form-control bg-dark text-light border-secondary mb-3">
+                    <div id="previewPlanilha" class="small text-info mb-3"></div>
+                    <button id="btnSalvarSorteios" class="btn btn-success w-100 fw-bold" disabled>
+                        <i class="bi bi-database-fill-up me-2"></i>Converter para JSON e Gravar no Supabase
+                    </button>
+                    <div id="msgPlanilha" class="mt-2 small"></div>
+                </div>
+            </div>
+
+            <!-- JANELA 4: LISTA PERCORRÍVEL DE COMPROVANTES -->
+            <div class="col-12 col-lg-7">
+                <div class="admin-card">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-receipt-cutoff me-2"></i>Comprovantes Recebidos</span>
+                        <input type="text" id="filtroComprovante" class="form-control form-control-sm bg-dark text-light border-secondary w-50" placeholder="Buscar por nome ou banco...">
+                    </div>
+                    <div class="receipt-scroll" id="listaComprovantesContainer">
+                        <p class="text-secondary small">Carregando comprovantes...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JANELA 5: GERADOR DE JOGOS (CSPRNG + FISHER-YATES UNBIASED + FILTRO INTELIGENTE) -->
+            <div class="col-12">
+                <div class="admin-card border-success">
+                    <div class="card-header-custom">
+                        <span><i class="bi bi-cpu-fill me-2"></i>Gerador de Jogos (Aleatoriedade Criptográfica Pura CSPRNG)</span>
+                        <span class="badge bg-dark border border-info text-info">Fisher-Yates + Rejection Sampling</span>
+                    </div>
+
+                    <div class="row g-3 align-items-end mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label small">Quantidade de Jogos (1 a 200)</label>
+                            <input type="number" id="genQtdJogos" min="1" max="200" value="10" class="form-control bg-dark text-light border-secondary">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small">Dezenas por Bilhete (6 a 20)</label>
+                            <input type="number" id="genQtdDezenas" min="6" max="20" value="6" class="form-control bg-dark text-light border-secondary">
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" id="chkFiltroInteligente" checked>
+                                <label class="form-check-label small fw-bold text-warning" for="chkFiltroInteligente">
+                                    Filtro Inteligente Ativo
+                                </label>
+                            </div>
+                            <div class="small text-secondary" style="font-size: 0.72rem;">
+                                Equilibra Pares/Ímpares, Soma Ideal e evita 4+ seguidos.
+                            </div>
+                        </div>
+                        <div class="col-md-3 d-flex gap-2">
+                            <button id="btnGerarJogos" class="btn btn-gold w-100 fw-bold">
+                                <i class="bi bi-shuffle me-1"></i>Gerar Jogos
+                            </button>
+                            <button id="btnExportarJogos" class="btn btn-outline-light" title="Baixar TXT" disabled>
+                                <i class="bi bi-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="resultadoJogos" class="row g-2" style="max-height: 450px; overflow-y: auto;"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
+        const adminUser = sessionStorage.getItem('mega_admin_user');
+        const adminToken = sessionStorage.getItem('mega_admin_token');
+
+        // Proteção de Rota: Redireciona se não houver sessão válida
+        if (!adminUser || !adminToken) {
+            window.location.href = 'login.html';
+        }
+        document.getElementById('lblAdminUser').textContent = adminUser;
+
+        // Encerrar Sessão
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            sessionStorage.removeItem('mega_admin_user');
+            sessionStorage.removeItem('mega_admin_token');
+            window.location.href = 'login.html';
+        });
+
+        // Preços Oficiais por Dezena
+        const PRECOS_DEZENA = {
+            6: 5, 7: 35, 8: 140, 9: 420, 10: 1050, 11: 2310, 12: 4620,
+            13: 8580, 14: 15015, 15: 25025, 16: 40040, 17: 61880,
+            18: 92820, 19: 135660, 20: 193800
+        };
+
+        let totalArrecadadoGlobal = 0;
+        let listaComprovantesGlobal = [];
+        let jsonPlanilhaConvertido = null;
+        let jogosGeradosGlobal = [];
+
+        // =========================================================================
+        // 1. CARREGAR PIX ATUAL E SALVAR NOVO PIX
+        // =========================================================================
+        async function carregarPixAtual() {
+            const { data } = await sb.from('Config_Pix').select('*').eq('id', 1).single();
+            if (data) {
+                document.getElementById('adminChavePix').value = data.chave_pix;
+                document.getElementById('adminNomePix').value = data.nome_recebedor || '';
+                document.getElementById('adminCidadePix').value = data.cidade_recebedor || '';
+            }
+        }
+
+        document.getElementById('formConfigPix').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('msgPix');
+            const { error } = await sb.rpc('admin_atualizar_pix', {
+                p_usuario: adminUser,
+                p_token: adminToken,
+                p_chave: document.getElementById('adminChavePix').value.trim(),
+                p_nome: document.getElementById('adminNomePix').value.trim(),
+                p_cidade: document.getElementById('adminCidadePix').value.trim()
+            });
+            msg.innerHTML = error
+                ? `<span class="text-danger">Erro: ${error.message}</span>`
+                : `<span class="text-success fw-bold">✓ PIX atualizado com sucesso na página principal!</span>`;
+        });
+
+        // =========================================================================
+        // 2. CONVERSOR XLSX / CSV -> JSON -> SUPABASE
+        // =========================================================================
+        document.getElementById('inputPlanilha').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const arrayBuffer = await file.arrayBuffer();
+            const workbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
+            const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+            const rawJson = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+            // Formatar datas caso venham como objeto Date do Excel
+            jsonPlanilhaConvertido = rawJson.map(row => {
+                const novo = { ...row };
+                if (novo["Data do Sorteio"] instanceof Date) {
+                    novo["Data do Sorteio"] = novo["Data do Sorteio"].toLocaleDateString('pt-BR');
+                }
+                return novo;
+            });
+
+            document.getElementById('previewPlanilha').textContent =
+                `Arquivo lido: ${jsonPlanilhaConvertido.length} concursos prontos para envio em JSON.`;
+            document.getElementById('btnSalvarSorteios').disabled = false;
+        });
+
+        document.getElementById('btnSalvarSorteios').addEventListener('click', async () => {
+            if (!jsonPlanilhaConvertido) return;
+            const btn = document.getElementById('btnSalvarSorteios');
+            const msg = document.getElementById('msgPlanilha');
+            btn.disabled = true;
+            btn.textContent = 'Gravando JSON no Supabase...';
+
+            const { error } = await sb.rpc('admin_salvar_sorteios', {
+                p_usuario: adminUser,
+                p_token: adminToken,
+                p_json: jsonPlanilhaConvertido
+            });
+
+            if (error) {
+                msg.innerHTML = `<span class="text-danger">Erro: ${error.message}</span>`;
+                btn.disabled = false;
+            } else {
+                msg.innerHTML = `<span class="text-success fw-bold">✓ ${jsonPlanilhaConvertido.length} sorteios salvos em JSON! O index.html já está atualizado.</span>`;
+            }
+            btn.innerHTML = '<i class="bi bi-database-fill-up me-2"></i>Converter para JSON e Gravar no Supabase';
+        });
+
+        // =========================================================================
+        // 3. CARREGAR COMPROVANTES E CALCULAR ARRECADAÇÃO
+        // =========================================================================
+        function atualizarSimuladorApostas() {
+            const dez = parseInt(document.getElementById('selectDezenasArrecadacao').value);
+            const preco = PRECOS_DEZENA[dez];
+            const qtdJogos = Math.floor(totalArrecadadoGlobal / preco);
+            const resto = totalArrecadadoGlobal % preco;
+
+            document.getElementById('lblJogosPossiveis').textContent = qtdJogos.toLocaleString('pt-BR');
+            document.getElementById('lblSaldoRestante').textContent = resto.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+        document.getElementById('selectDezenasArrecadacao').addEventListener('change', atualizarSimuladorApostas);
+
+        function renderizarListaComprovantes(lista) {
+            const container = document.getElementById('listaComprovantesContainer');
+            if (!lista.length) {
+                container.innerHTML = '<p class="text-secondary small">Nenhum comprovante encontrado.</p>';
+                return;
+            }
+            container.innerHTML = lista.map(c => `
+                <div class="p-3 mb-2 rounded-3 bg-dark bg-opacity-50 border border-secondary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <div class="fw-bold text-white">${c.nome || 'Sem nome'} <span class="badge bg-success ms-1">${Number(c.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span></div>
+                        <div class="small text-secondary">
+                            <i class="bi bi-bank"></i> ${c.banco || '-'} • 
+                            <i class="bi bi-phone"></i> ${c.dispositivo || '-'} • 
+                            ${c.data} às ${c.hora}
+                        </div>
+                    </div>
+                    <a href="${c.arquivo_url}" target="_blank" class="btn btn-outline-warning btn-sm">
+                        <i class="bi bi-file-earmark-text me-1"></i>Ver ${c.tipo_arquivo}
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('filtroComprovante').addEventListener('input', (e) => {
+            const termo = e.target.value.toLowerCase();
+            const filtrados = listaComprovantesGlobal.filter(c =>
+                (c.nome || '').toLowerCase().includes(termo) ||
+                (c.banco || '').toLowerCase().includes(termo)
+            );
+            renderizarListaComprovantes(filtrados);
+        });
+
+        async function carregarComprovantes() {
+            const { data, error } = await sb.rpc('admin_listar_comprovantes', {
+                p_usuario: adminUser,
+                p_token: adminToken
+            });
+
+            if (error) {
+                alert('Sessão expirada ou inválida. Faça login novamente.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            listaComprovantesGlobal = data || [];
+            totalArrecadadoGlobal = listaComprovantesGlobal.reduce((acc, item) => acc + Number(item.valor || 0), 0);
+
+            document.getElementById('qtdComprovantesBadge').textContent = `${listaComprovantesGlobal.length} recibos`;
+            document.getElementById('lblTotalArrecadado').textContent = totalArrecadadoGlobal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            atualizarSimuladorApostas();
+            renderizarListaComprovantes(listaComprovantesGlobal);
+        }
+
+        // =========================================================================
+        // 4. GERADOR CRIPTOGRÁFICO PURO (CSPRNG + FISHER-YATES UNBIASED)
+        // =========================================================================
+        // Gera inteiro uniforme no intervalo [0, max) usando Rejection Sampling (zero viés de módulo)
+        function secureRandomInt(max) {
+            const array = new Uint32Array(1);
+            const limit = Math.floor(0x100000000 / max) * max;
+            let rand;
+            do {
+                window.crypto.getRandomValues(array);
+                rand = array[0];
+            } while (rand >= limit);
+            return rand % max;
+        }
+
+        // Embaralhamento Fisher-Yates imparcial sobre o universo [1..60]
+        function gerarCombinacaoCSPRNG(qtdDezenas) {
+            const pool = Array.from({ length: 60 }, (_, i) => i + 1);
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = secureRandomInt(i + 1);
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            return pool.slice(0, qtdDezenas).sort((a, b) => a - b);
+        }
+
+        // Filtro Inteligente Opcional (aplica critérios estatísticos sem viciar a fonte CSPRNG)
+        function passaFiltroInteligente(dezenas) {
+            const n = dezenas.length;
+            const pares = dezenas.filter(d => d % 2 === 0).length;
+            const ratioPares = pares / n;
+
+            // 1. Equilíbrio Pares/Ímpares (entre 25% e 75%)
+            if (ratioPares < 0.25 || ratioPares > 0.75) return false;
+
+            // 2. Evitar 4 ou mais números consecutivos
+            let seq = 1;
+            for (let i = 1; i < n; i++) {
+                if (dezenas[i] === dezenas[i - 1] + 1) {
+                    seq++;
+                    if (seq >= 4) return false;
+                } else {
+                    seq = 1;
+                }
+            }
+
+            // 3. Faixa de Soma proporcional para 6 dezenas (120 a 245)
+            if (n === 6) {
+                const soma = dezenas.reduce((a, b) => a + b, 0);
+                if (soma < 120 || soma > 245) return false;
+            }
+            return true;
+        }
+
+        document.getElementById('btnGerarJogos').addEventListener('click', () => {
+            const qtdJogos = Math.min(200, Math.max(1, parseInt(document.getElementById('genQtdJogos').value) || 1));
+            const qtdDezenas = Math.min(20, Math.max(6, parseInt(document.getElementById('genQtdDezenas').value) || 6));
+            const usarFiltro = document.getElementById('chkFiltroInteligente').checked;
+
+            jogosGeradosGlobal = [];
+            const assinaturas = new Set();
+            let tentativas = 0;
+
+            while (jogosGeradosGlobal.length < qtdJogos && tentativas < qtdJogos * 500) {
+                tentativas++;
+                const jogo = gerarCombinacaoCSPRNG(qtdDezenas);
+                const chave = jogo.join('-');
+                if (assinaturas.has(chave)) continue;
+                if (usarFiltro && !passaFiltroInteligente(jogo)) continue;
+
+                assinaturas.add(chave);
+                jogosGeradosGlobal.push(jogo);
+            }
+
+            const container = document.getElementById('resultadoJogos');
+            container.innerHTML = jogosGeradosGlobal.map((jogo, idx) => `
+                <div class="col-12 col-md-6">
+                    <div class="ticket-box d-flex align-items-center justify-content-between flex-wrap gap-2">
+                        <span class="small text-warning fw-bold">JOGO #${String(idx + 1).padStart(3, '0')}</span>
+                        <div>${jogo.map(d => `<span class="ball-mini">${String(d).padStart(2, '0')}</span>`).join('')}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('btnExportarJogos').disabled = jogosGeradosGlobal.length === 0;
+        });
+
+        document.getElementById('btnExportarJogos').addEventListener('click', () => {
+            const conteudo = jogosGeradosGlobal
+                .map((j, i) => `Jogo ${String(i + 1).padStart(3, '0')}: ${j.map(d => String(d).padStart(2, '0')).join(' - ')}`)
+                .join('\n');
+            const blob = new Blob([conteudo], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `jogos_mega_virada_${jogosGeradosGlobal.length}_bilhetes.txt`;
+            a.click();
+        });
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            carregarPixAtual();
+            carregarComprovantes();
+        });
+    </script>
+</body>
+</html>

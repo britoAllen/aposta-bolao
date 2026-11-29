@@ -158,6 +158,32 @@
             padding-bottom: 0.6rem;
         }
 
+        .participation-banner {
+            background: var(--surface-card);
+            border: 1px solid var(--border-soft);
+            border-left: 5px solid var(--emerald-soft);
+            border-radius: 18px;
+            padding: 1.5rem;
+            box-shadow: 0 6px 20px rgba(29, 44, 35, 0.04);
+        }
+
+        .quota-highlight {
+            background: var(--amber-light);
+            border: 1px solid #e6c582;
+            color: var(--amber-soft);
+            border-radius: 14px;
+            padding: 0.9rem 1.2rem;
+            text-align: center;
+        }
+
+        .step-pill {
+            background: var(--surface-tint);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            height: 100%;
+        }
+
         .dezena-pill {
             display: flex;
             align-items: center;
@@ -244,7 +270,7 @@
 
     <main class="container my-4">
 
-        <section class="hero-box mb-5">
+        <section class="hero-box mb-4">
             <canvas id="rainCanvas"></canvas>
             <div class="hero-content">
                 <span class="prize-badge"><i class="bi bi-stars me-1"></i> Edição Especial Histórica</span>
@@ -254,8 +280,8 @@
                     UM BILHÃO DE REAIS EM PRÊMIO!
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-                    <a href="#secao-pix" class="btn btn-soft-gold btn-lg rounded-pill px-4 shadow-sm">
-                        <i class="bi bi-qr-code-scan me-2"></i>Participar via PIX
+                    <a href="#secao-participacao" class="btn btn-soft-gold btn-lg rounded-pill px-4 shadow-sm">
+                        <i class="bi bi-cash-stack me-2"></i>Participar por R$ 50,00
                     </a>
                     <a href="#secao-comprovante" class="btn btn-outline-dark btn-lg rounded-pill px-4 bg-white bg-opacity-75">
                         <i class="bi bi-receipt me-2"></i>Enviar Comprovante
@@ -279,6 +305,55 @@
                     </div>
                     <div class="mt-3 small fw-semibold" style="color: var(--amber-soft);" id="ultimoConcursoInfo">
                         Carregando histórico oficial dos sorteios...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMAÇÕES SOBRE A PARTICIPAÇÃO (R$ 50,00 / CINQUENTA REAIS) -->
+        <section class="participation-banner mb-5" id="secao-participacao">
+            <div class="row g-4 align-items-center">
+                <div class="col-12 col-lg-8">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="badge rounded-pill px-3 py-2" style="background: var(--emerald-light); color: var(--emerald-soft);">
+                            <i class="bi bi-info-circle-fill me-1"></i> Como Funciona a Participação
+                        </span>
+                    </div>
+                    <h2 class="fw-bold fs-4 mb-2">Entre no Bolão da Mega-Sena da Virada</h2>
+                    <p class="small mb-3" style="color: var(--text-muted);">
+                        Cada participação individual do bolão tem o valor padrão de <strong>R$ 50,00 (cinquenta reais)</strong>. Todo o montante arrecadado é destinado à composição dos jogos registrados no bolão, com transparência e conferência de comprovantes na área administrativa.
+                    </p>
+                    <div class="row g-2 small">
+                        <div class="col-12 col-md-4">
+                            <div class="step-pill">
+                                <div class="fw-bold mb-1" style="color: var(--emerald-soft);"><i class="bi bi-1-circle-fill me-1"></i> Faça o PIX de R$ 50,00</div>
+                                <span style="color: var(--text-muted);">Utilize o QR Code ou a chave PIX oficial de cinquenta reais ao lado.</span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="step-pill">
+                                <div class="fw-bold mb-1" style="color: var(--emerald-soft);"><i class="bi bi-2-circle-fill me-1"></i> Envie o Comprovante</div>
+                                <span style="color: var(--text-muted);">Anexe o PDF ou imagem do comprovante para leitura automática dos dados.</span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="step-pill">
+                                <div class="fw-bold mb-1" style="color: var(--emerald-soft);"><i class="bi bi-3-circle-fill me-1"></i> Validação & Jogos</div>
+                                <span style="color: var(--text-muted);">Seu recibo entra na contabilidade do bolão para geração e registro das apostas.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-4">
+                    <div class="quota-highlight">
+                        <div class="small text-uppercase fw-bold">Valor da Participação</div>
+                        <div class="display-6 fw-black my-1">R$ 50,00</div>
+                        <div class="small fw-semibold">(cinquenta reais)</div>
+                        <hr class="my-2" style="border-color: rgba(181, 121, 16, 0.25);">
+                        <div class="small" style="color: var(--text-main);">
+                            Deseja mais de uma cota? Basta realizar transferências múltiplas de <strong>R$ 50,00</strong> e enviar cada comprovante.
+                        </div>
                     </div>
                 </div>
             </div>
@@ -418,10 +493,10 @@
             <div class="col-12 col-lg-5" id="secao-pix">
                 <div class="stat-card">
                     <div class="stat-title">
-                        <i class="bi bi-shield-check"></i> Pagamento Oficial via PIX
+                        <i class="bi bi-shield-check"></i> Pagamento PIX — R$ 50,00 (cinquenta reais)
                     </div>
                     <p class="small mb-3" style="color: var(--text-muted);">
-                        Escaneie o QR Code ou copie a chave oficial protegida contra adulteração.
+                        QR Code e chave PIX oficiais configurados para o valor de <strong>R$ 50,00 (cinquenta reais)</strong>, blindados contra adulteração.
                     </p>
                     <div id="pix-blindado-host"></div>
                 </div>
@@ -439,7 +514,7 @@
 
                     <div class="drop-zone mb-3" id="dropZone">
                         <i class="bi bi-file-earmark-medical fs-1" style="color: var(--emerald-soft);"></i>
-                        <p class="fw-bold mb-1 mt-2">Toque aqui ou arraste o comprovante PIX (PDF ou Imagem)</p>
+                        <p class="fw-bold mb-1 mt-2">Toque aqui ou arraste o comprovante PIX de R$ 50,00 (PDF ou Imagem)</p>
                         <p class="small mb-0" style="color: var(--text-muted);">Adicione o site à tela inicial do celular para compartilhar direto do app do banco.</p>
                         <input type="file" id="inputComprovante" accept="application/pdf,image/*" class="d-none">
                     </div>
@@ -462,7 +537,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold">Valor Identificado (R$)</label>
-                                <input type="number" step="0.01" class="form-control form-control-sm" id="compValor" required placeholder="0.00">
+                                <input type="number" step="0.01" class="form-control form-control-sm" id="compValor" value="50.00" required placeholder="50.00">
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label small fw-semibold">Banco / Instituição</label>
@@ -621,17 +696,21 @@
             animate();
         })();
 
-        // PIX Blindado (Shadow DOM fechado) com estilo claro
-        function gerarPayloadPixBRCode(chave, nome, cidade) {
+        // PIX Blindado (Shadow DOM fechado) com valor fixo de R$ 50,00 (cinquenta reais)
+        const VALOR_COTA_PIX = "50.00";
+
+        function gerarPayloadPixBRCode(chave, nome, cidade, valor) {
             const formatField = (id, val) => id + String(val.length).padStart(2, '0') + val;
             const cleanNome = (nome || 'BOLAO MEGA').normalize("NFD").replace(/[\u0300-\u036f]/g, "").substring(0, 25).toUpperCase();
             const cleanCidade = (cidade || 'SAO PAULO').normalize("NFD").replace(/[\u0300-\u036f]/g, "").substring(0, 15).toUpperCase();
             const merchantAccount = formatField('00', 'BR.GOV.BCB.PIX') + formatField('01', chave.trim());
+            const amountField = valor ? formatField('54', Number(valor).toFixed(2)) : '';
             let payload =
                 formatField('00', '01') +
                 formatField('26', merchantAccount) +
                 formatField('52', '0000') +
                 formatField('53', '986') +
+                amountField +
                 formatField('58', 'BR') +
                 formatField('59', cleanNome) +
                 formatField('60', cleanCidade) +
@@ -655,14 +734,20 @@
             const pixSeguro = Object.freeze({
                 chave: data?.chave_pix || 'Chave não configurada',
                 nome: data?.nome_recebedor || 'BOLAO MEGA',
-                cidade: data?.cidade_recebedor || 'SAO PAULO'
+                cidade: data?.cidade_recebedor || 'SAO PAULO',
+                valorTexto: 'R$ 50,00 (cinquenta reais)',
+                valorNumerico: VALOR_COTA_PIX
             });
-            const brCode = gerarPayloadPixBRCode(pixSeguro.chave, pixSeguro.nome, pixSeguro.cidade);
+            const brCode = gerarPayloadPixBRCode(pixSeguro.chave, pixSeguro.nome, pixSeguro.cidade, pixSeguro.valorNumerico);
 
             const renderizar = () => {
                 shadow.innerHTML = `
                     <style>
                         .box { text-align: center; background: #f4f8f5; padding: 16px; border-radius: 14px; border: 1px solid #d6e1da; font-family: 'Montserrat', sans-serif; color: #1d2c23; }
+                        .valor-pix-badge { display: inline-block; background: #fdf4e2; border: 1px solid #e6c582; color: #b57910; font-weight: 800; font-size: 0.9rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; }
+                        .campo-valor-box { text-align: left; margin-bottom: 10px; }
+                        .campo-valor-label { display: block; font-size: 0.72rem; font-weight: 700; color: #5b6d62; margin-bottom: 4px; text-transform: uppercase; }
+                        .campo-valor-input { width: 100%; box-sizing: border-box; background: #ffffff; border: 1px solid #c3d6ca; border-radius: 10px; padding: 9px 12px; font-family: 'Montserrat', sans-serif; font-size: 0.92rem; font-weight: 800; color: #1f7a4c; }
                         #qr { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 12px; border: 1px solid #e2ebe5; }
                         .chave-box { background: #ffffff; border: 1px solid #c3d6ca; padding: 10px; border-radius: 10px; font-family: monospace; font-size: 0.88rem; word-break: break-all; color: #1f7a4c; font-weight: 700; margin-bottom: 10px; user-select: none; }
                         button { width: 100%; background: #1f7a4c; color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
@@ -670,6 +755,11 @@
                         .msg { font-size: 0.8rem; color: #1f7a4c; font-weight: 600; margin-top: 8px; height: 18px; }
                     </style>
                     <div class="box">
+                        <div class="valor-pix-badge">Valor da Participação: R$ 50,00 (cinquenta reais)</div>
+                        <div class="campo-valor-box">
+                            <label class="campo-valor-label" for="valorPixCinquenta">Valor PIX (R$)</label>
+                            <input id="valorPixCinquenta" class="campo-valor-input" type="text" readonly value="${pixSeguro.valorTexto}">
+                        </div>
                         <div id="qr"></div>
                         <div style="font-size: 0.74rem; color: #5b6d62;">CHAVE PIX OFICIAL (${pixSeguro.nome})</div>
                         <div class="chave-box">${pixSeguro.chave}</div>
@@ -687,7 +777,7 @@
                 shadow.getElementById('btnCopiar').addEventListener('click', () => {
                     navigator.clipboard.writeText(pixSeguro.chave);
                     const msg = shadow.getElementById('copyMsg');
-                    msg.textContent = "✓ Chave PIX oficial copiada!";
+                    msg.textContent = "✓ Chave PIX oficial (R$ 50,00) copiada!";
                     setTimeout(() => msg.textContent = "", 3000);
                 });
             };
@@ -1032,6 +1122,7 @@
 
                 feedback.innerHTML = '<span class="text-success fw-bold"><i class="bi bi-check-circle-fill"></i> Comprovante registrado com sucesso!</span>';
                 document.getElementById('formComprovante').reset();
+                document.getElementById('compValor').value = '50.00';
                 arquivoSelecionado = null;
             } catch (err) {
                 feedback.innerHTML = `<span class="text-danger">Erro ao registrar: ${err.message}</span>`;

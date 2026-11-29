@@ -66,6 +66,19 @@
             background-color: #97640b;
             color: #ffffff;
         }
+        .pix-item {
+            background: var(--tint-soft);
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .pix-item.selected {
+            border-color: var(--amber-soft);
+            background: #fdf4e2;
+        }
         .ticket-box {
             background: var(--tint-soft);
             border: 1px solid var(--border-soft);
@@ -89,7 +102,7 @@
             margin: 2px;
         }
         .receipt-scroll {
-            max-height: 430px;
+            max-height: 380px;
             overflow-y: auto;
         }
     </style>
@@ -116,6 +129,7 @@
     <main class="container my-4">
         <div class="row g-4">
 
+            <!-- 1. ARRECADAÇÃO & CAPACIDADE DE APOSTAS -->
             <div class="col-12 col-lg-6">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -167,51 +181,58 @@
                 </div>
             </div>
 
+            <!-- 2. CONFIGURAR CHAVE PIX OFICIAL (APENAS CHAVE PIX + LISTA + TORNAR VISÍVEL) -->
             <div class="col-12 col-lg-6">
                 <div class="admin-card">
                     <div class="card-header-custom">
                         <span><i class="bi bi-qr-code me-2"></i>Configurar Chave PIX Oficial</span>
+                        <span class="badge bg-success" id="badgePixAtivo">Sem PIX visível</span>
                     </div>
-                    <form id="formConfigPix">
-                        <div class="mb-3">
-                            <label class="form-label small fw-semibold">Chave PIX (CPF, E-mail, Celular ou Aleatória)</label>
-                            <input type="text" id="adminChavePix" class="form-control fw-bold" required>
+
+                    <form id="formConfigPix" class="mb-3">
+                        <label class="form-label small fw-semibold">Chave PIX</label>
+                        <div class="input-group">
+                            <input type="text" id="adminChavePix" class="form-control fw-bold" placeholder="Digite ou selecione uma chave PIX..." required>
+                            <button type="submit" class="btn btn-soft-gold px-3">
+                                <i class="bi bi-save2-fill me-1"></i>Salvar PIX
+                            </button>
                         </div>
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-7">
-                                <label class="form-label small fw-semibold">Nome do Recebedor (máx. 25 letras)</label>
-                                <input type="text" id="adminNomePix" maxlength="25" class="form-control" required>
-                            </div>
-                            <div class="col-md-5">
-                                <label class="form-label small fw-semibold">Cidade (máx. 15 letras)</label>
-                                <input type="text" id="adminCidadePix" maxlength="15" class="form-control" required>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-soft-gold w-100">
-                            <i class="bi bi-save2-fill me-2"></i>Save PIX Config
-                        </button>
                     </form>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold" style="color: var(--muted-soft);">Chaves PIX cadastradas no banco:</span>
+                        <button type="button" id="btnTornarVisivelPix" class="btn btn-success btn-sm fw-bold" disabled>
+                            <i class="bi bi-eye-fill me-1"></i>Tornar visível Chave PIX
+                        </button>
+                    </div>
+
+                    <div id="listaChavesPix" class="receipt-scroll" style="max-height: 180px;">
+                        <p class="small" style="color: var(--muted-soft);">Carregando chaves...</p>
+                    </div>
+
                     <div id="msgPix" class="mt-2 small"></div>
                 </div>
             </div>
 
+            <!-- 3. ATUALIZAR BASE SORTEIOS (.XLSX / .CSV -> .JSON -> SUPABASE) -->
             <div class="col-12 col-lg-5">
                 <div class="admin-card">
                     <div class="card-header-custom">
-                        <span><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Atualizar Base de Sorteios</span>
+                        <span><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Atualizar Base Sorteios</span>
                     </div>
                     <p class="small" style="color: var(--muted-soft);">
-                        Selecione o arquivo <code>Mega-Sena.xlsx</code> ou <code>.csv</code> para converter em <strong>JSON</strong> e salvar em <code>Config_Sorteios</code>.
+                        Selecione o arquivo <code>.xlsx</code> ou <code>.csv</code>. A coluna <code>Cidade / UF</code> será convertida em vetor (<code>cidades_uf</code>) e salva em <strong>JSON</strong> no Supabase.
                     </p>
                     <input type="file" id="inputPlanilha" accept=".xlsx,.xls,.csv" class="form-control mb-3">
                     <div id="previewPlanilha" class="small fw-semibold mb-3" style="color: var(--green-soft);"></div>
                     <button id="btnSalvarSorteios" class="btn btn-success w-100 fw-bold" disabled>
-                        <i class="bi bi-database-fill-up me-2"></i>Save JSON to Supabase
+                        <i class="bi bi-database-fill-up me-2"></i>Converter para JSON e Salvar no Banco
                     </button>
                     <div id="msgPlanilha" class="mt-2 small"></div>
                 </div>
             </div>
 
+            <!-- 4. LISTA PERCORRÍVEL DE COMPROVANTES -->
             <div class="col-12 col-lg-7">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -224,6 +245,7 @@
                 </div>
             </div>
 
+            <!-- 5. GERADOR DE JOGOS (CSPRNG + FISHER-YATES + ESTRATÉGIAS) -->
             <div class="col-12">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -231,7 +253,7 @@
                         <span class="badge" style="background: var(--tint-soft); color: var(--green-soft);">Rejection Sampling</span>
                     </div>
 
-                    <div class="row g-3 align-items-end mb-4">
+                    <div class="row g-3 align-items-end mb-3">
                         <div class="col-md-3">
                             <label class="form-label small fw-semibold">Quantidade de Jogos (1 a 200)</label>
                             <input type="number" id="genQtdJogos" min="1" max="200" value="10" class="form-control">
@@ -241,15 +263,11 @@
                             <input type="number" id="genQtdDezenas" min="6" max="20" value="6" class="form-control">
                         </div>
                         <div class="col-md-3">
-                            <div class="form-check form-switch mb-2">
-                                <input class="form-check-input" type="checkbox" id="chkFiltroInteligente" checked>
-                                <label class="form-check-label small fw-bold" style="color: var(--amber-soft);" for="chkFiltroInteligente">
-                                    Filtro Inteligente Ativo
-                                </label>
-                            </div>
-                            <div class="small" style="color: var(--muted-soft); font-size: 0.74rem;">
-                                Equilibra Pares/Ímpares, Soma Ideal e evita 4+ seguidos.
-                            </div>
+                            <label class="form-label small fw-semibold">Estratégia Base</label>
+                            <select id="selectEstrategiaJogo" class="form-select">
+                                <option value="csprng">Aleatoriedade Criptográfica Pura (CSPRNG)</option>
+                                <option value="montecarlo">Algoritmo de Monte Carlo (Pesos Históricos)</option>
+                            </select>
                         </div>
                         <div class="col-md-3 d-flex gap-2">
                             <button id="btnGerarJogos" class="btn btn-soft-gold w-100 fw-bold">
@@ -258,6 +276,27 @@
                             <button id="btnExportarJogos" class="btn btn-outline-secondary" title="Export TXT" disabled>
                                 <i class="bi bi-download"></i>
                             </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-4 small">
+                        <div class="col-12 col-md-4">
+                            <div class="form-check form-switch p-2 rounded-3" style="background: var(--tint-soft);">
+                                <input class="form-check-input ms-0 me-2" type="checkbox" id="chkFiltroInteligente" checked>
+                                <label class="form-check-label fw-bold" for="chkFiltroInteligente">Filtro Inteligente Ativo (Soma & Proporção)</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="form-check form-switch p-2 rounded-3" style="background: var(--tint-soft);">
+                                <input class="form-check-input ms-0 me-2" type="checkbox" id="chkEquilibrioParImpar" checked>
+                                <label class="form-check-label fw-bold" for="chkEquilibrioParImpar">Equilíbrio Pares / Ímpares</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="form-check form-switch p-2 rounded-3" style="background: var(--tint-soft);">
+                                <input class="form-check-input ms-0 me-2" type="checkbox" id="chkSemSequenciaLonga" checked>
+                                <label class="form-check-label fw-bold" for="chkSemSequenciaLonga">Evitar 4+ Dezenas Consecutivas</label>
+                            </div>
                         </div>
                     </div>
 
@@ -292,51 +331,149 @@
 
         let totalArrecadadoGlobal = 0;
         let listaComprovantesGlobal = [];
+        let listaChavesPixGlobal = [];
+        let chavePixSelecionadaId = null;
         let jsonPlanilhaConvertido = null;
         let jogosGeradosGlobal = [];
+        let pesosHistoricosMonteCarlo = Array(61).fill(1);
 
-        async function carregarPixAtual() {
-            const { data } = await sb.from('Config_Pix').select('*').eq('id', 1).single();
-            if (data) {
-                document.getElementById('adminChavePix').value = data.chave_pix;
-                document.getElementById('adminNomePix').value = data.nome_recebedor || '';
-                document.getElementById('adminCidadePix').value = data.cidade_recebedor || '';
+        // =====================================================================
+        // 1. CHAVES PIX: SALVAR, LISTAR, SELECIONAR E TORNAR VISÍVEL
+        // =====================================================================
+        function renderizarListaChavesPix() {
+            const container = document.getElementById('listaChavesPix');
+            const btnVisivel = document.getElementById('btnTornarVisivelPix');
+            const badgeAtivo = document.getElementById('badgePixAtivo');
+
+            const ativa = listaChavesPixGlobal.find(k => k.visivel === true);
+            badgeAtivo.textContent = ativa ? `Ativa: ${ativa.chave_pix}` : 'Sem PIX visível';
+
+            if (!listaChavesPixGlobal.length) {
+                container.innerHTML = '<p class="small" style="color: var(--muted-soft);">Nenhuma chave PIX cadastrada.</p>';
+                btnVisivel.disabled = true;
+                return;
+            }
+
+            if (!chavePixSelecionadaId && ativa) {
+                chavePixSelecionadaId = ativa.id;
+            }
+
+            btnVisivel.disabled = !chavePixSelecionadaId;
+
+            container.innerHTML = listaChavesPixGlobal.map(item => {
+                const isSelected = Number(item.id) === Number(chavePixSelecionadaId);
+                return `
+                    <div class="pix-item d-flex justify-content-between align-items-center ${isSelected ? 'selected' : ''}" data-pix-id="${item.id}">
+                        <div class="text-truncate me-2">
+                            <div class="fw-bold small text-truncate">${item.chave_pix}</div>
+                            <div style="font-size: 0.72rem; color: var(--muted-soft);">ID #${item.id}</div>
+                        </div>
+                        <div>
+                            ${item.visivel
+                                ? '<span class="badge bg-success"><i class="bi bi-eye-fill me-1"></i>Visível na Index</span>'
+                                : '<span class="badge bg-secondary">Oculta</span>'}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.querySelectorAll('.pix-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    chavePixSelecionadaId = Number(el.dataset.pixId);
+                    const obj = listaChavesPixGlobal.find(k => Number(k.id) === chavePixSelecionadaId);
+                    if (obj) document.getElementById('adminChavePix').value = obj.chave_pix;
+                    renderizarListaChavesPix();
+                });
+            });
+        }
+
+        async function carregarChavesPix() {
+            const { data, error } = await sb.rpc('admin_listar_chaves_pix', {
+                p_usuario: adminUser,
+                p_token: adminToken
+            });
+            if (!error && Array.isArray(data)) {
+                listaChavesPixGlobal = data;
+                renderizarListaChavesPix();
             }
         }
 
         document.getElementById('formConfigPix').addEventListener('submit', async (e) => {
             e.preventDefault();
             const msg = document.getElementById('msgPix');
-            const { error } = await sb.rpc('admin_atualizar_pix', {
+            const chave = document.getElementById('adminChavePix').value.trim();
+            if (!chave) return;
+
+            const { data: novoId, error } = await sb.rpc('admin_salvar_chave_pix', {
                 p_usuario: adminUser,
                 p_token: adminToken,
-                p_chave: document.getElementById('adminChavePix').value.trim(),
-                p_nome: document.getElementById('adminNomePix').value.trim(),
-                p_cidade: document.getElementById('adminCidadePix').value.trim()
+                p_chave: chave
             });
-            msg.innerHTML = error
-                ? `<span class="text-danger">Erro: ${error.message}</span>`
-                : `<span class="text-success fw-bold">✓ PIX atualizado com sucesso!</span>`;
+
+            if (error) {
+                msg.innerHTML = `<span class="text-danger">Erro ao salvar: ${error.message}</span>`;
+            } else {
+                chavePixSelecionadaId = Number(novoId);
+                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX salva no banco! Clique em "Tornar visível Chave PIX" para exibir na Index.</span>`;
+                await carregarChavesPix();
+            }
         });
+
+        document.getElementById('btnTornarVisivelPix').addEventListener('click', async () => {
+            if (!chavePixSelecionadaId) return;
+            const msg = document.getElementById('msgPix');
+            const { error } = await sb.rpc('admin_tornar_pix_visivel', {
+                p_usuario: adminUser,
+                p_token: adminToken,
+                p_id: chavePixSelecionadaId
+            });
+
+            if (error) {
+                msg.innerHTML = `<span class="text-danger">Erro ao ativar PIX: ${error.message}</span>`;
+            } else {
+                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX definida como visível para toda instância da página index.html!</span>`;
+                await carregarChavesPix();
+            }
+        });
+
+        // =====================================================================
+        // 2. CONVERSOR .XLSX / .CSV -> .JSON (COM VETOR CIDADE/UF) -> SUPABASE
+        // =====================================================================
+        function desmembrarCidadesUF(valorBruto) {
+            if (!valorBruto) return [];
+            const texto = String(valorBruto).trim();
+            if (!texto) return [];
+            // Separa múltiplas cidades/UFs por ponto-e-vírgula, quebra de linha, barra dupla ou vírgula fora de "Cidade/UF"
+            return texto
+                .split(/;|\r?\n|\s+\|\s+|,\s*(?=[A-ZÀ-Ú]{2,})/)
+                .map(parte => parte.trim())
+                .filter(parte => parte.length > 0);
+        }
 
         document.getElementById('inputPlanilha').addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file) return;
+
             const arrayBuffer = await file.arrayBuffer();
             const workbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
             const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-            const rawJson = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+            const rawJson = XLSX.utils.sheet_to_json(firstSheet, { defval: null });
 
             jsonPlanilhaConvertido = rawJson.map(row => {
                 const novo = { ...row };
                 if (novo["Data do Sorteio"] instanceof Date) {
                     novo["Data do Sorteio"] = novo["Data do Sorteio"].toLocaleDateString('pt-BR');
                 }
+                // Normaliza chave "Cidade/uf" / "Cidade / UF" e cria vetor cidades_uf
+                const cidadeRaw = novo["Cidade / UF"] ?? novo["Cidade/uf"] ?? novo["Cidade/UF"] ?? "";
+                novo["cidades_uf"] = desmembrarCidadesUF(cidadeRaw);
                 return novo;
             });
 
+            atualizarPesosMonteCarlo(jsonPlanilhaConvertido);
+
             document.getElementById('previewPlanilha').textContent =
-                `Arquivo lido: ${jsonPlanilhaConvertido.length} concursos prontos para envio em JSON.`;
+                `Pronto: ${jsonPlanilhaConvertido.length} sorteios convertidos em JSON com vetor "cidades_uf".`;
             document.getElementById('btnSalvarSorteios').disabled = false;
         });
 
@@ -345,21 +482,48 @@
             const btn = document.getElementById('btnSalvarSorteios');
             const msg = document.getElementById('msgPlanilha');
             btn.disabled = true;
-            btn.textContent = 'Gravando JSON...';
+            btn.textContent = 'Salvando JSON no Supabase...';
+
+            // Envia em formato JSON explícito (string parseada para JSONB)
+            const jsonPayload = JSON.parse(JSON.stringify(jsonPlanilhaConvertido));
 
             const { error } = await sb.rpc('admin_salvar_sorteios', {
                 p_usuario: adminUser,
                 p_token: adminToken,
-                p_json: jsonPlanilhaConvertido
+                p_json: jsonPayload
             });
 
-            msg.innerHTML = error
-                ? `<span class="text-danger">Erro: ${error.message}</span>`
-                : `<span class="text-success fw-bold">✓ ${jsonPlanilhaConvertido.length} sorteios salvos em JSON!</span>`;
+            if (error) {
+                msg.innerHTML = `<span class="text-danger">Erro ao salvar JSON: ${error.message}</span>`;
+            } else {
+                msg.innerHTML = `<span class="text-success fw-bold">✓ JSON salvo com sucesso na tabela Config_Sorteios (${jsonPayload.length} registros)!</span>`;
+            }
             btn.disabled = false;
-            btn.innerHTML = '<i class="bi bi-database-fill-up me-2"></i>Save JSON to Supabase';
+            btn.innerHTML = '<i class="bi bi-database-fill-up me-2"></i>Converter para JSON e Salvar no Banco';
         });
 
+        function atualizarPesosMonteCarlo(sorteios) {
+            if (!Array.isArray(sorteios) || !sorteios.length) return;
+            const freq = Array(61).fill(1);
+            sorteios.forEach(s => {
+                [s.Bola1, s.Bola2, s.Bola3, s.Bola4, s.Bola5, s.Bola6].forEach(b => {
+                    const n = Number(b);
+                    if (n >= 1 && n <= 60) freq[n] += 1;
+                });
+            });
+            pesosHistoricosMonteCarlo = freq;
+        }
+
+        async function carregarPesosIniciaisDoBanco() {
+            const { data } = await sb.from('Config_Sorteios').select('Sorteios').eq('id', 1).single();
+            if (Array.isArray(data?.Sorteios) && data.Sorteios.length) {
+                atualizarPesosMonteCarlo(data.Sorteios);
+            }
+        }
+
+        // =====================================================================
+        // 3. COMPROVANTES & ARRECADAÇÃO
+        // =====================================================================
         function atualizarSimuladorApostas() {
             const dez = parseInt(document.getElementById('selectDezenasArrecadacao').value);
             const preco = PRECOS_DEZENA[dez];
@@ -423,6 +587,9 @@
             renderizarListaComprovantes(listaComprovantesGlobal);
         }
 
+        // =====================================================================
+        // 4. GERADOR DE JOGOS (CSPRNG + FISHER-YATES + MONTE CARLO + FILTROS)
+        // =====================================================================
         function secureRandomInt(max) {
             const array = new Uint32Array(1);
             const limit = Math.floor(0x100000000 / max) * max;
@@ -434,6 +601,10 @@
             return rand % max;
         }
 
+        function secureRandomFloat() {
+            return secureRandomInt(1000000) / 1000000;
+        }
+
         function gerarCombinacaoCSPRNG(qtdDezenas) {
             const pool = Array.from({ length: 60 }, (_, i) => i + 1);
             for (let i = pool.length - 1; i > 0; i--) {
@@ -443,44 +614,84 @@
             return pool.slice(0, qtdDezenas).sort((a, b) => a - b);
         }
 
-        function passaFiltroInteligente(dezenas) {
+        // Simulação de Monte Carlo com amostragem ponderada por frequência histórica + ruído criptográfico
+        function gerarCombinacaoMonteCarlo(qtdDezenas) {
+            const escolhidos = new Set();
+            const simulacoes = 250;
+
+            while (escolhidos.size < qtdDezenas) {
+                let melhorCandidato = 1;
+                let melhorScore = -1;
+
+                for (let k = 0; k < simulacoes; k++) {
+                    const idx = secureRandomInt(60) + 1;
+                    if (escolhidos.has(idx)) continue;
+                    const peso = pesosHistoricosMonteCarlo[idx] || 1;
+                    const score = peso * (0.4 + secureRandomFloat() * 1.2);
+                    if (score > melhorScore) {
+                        melhorScore = score;
+                        melhorCandidato = idx;
+                    }
+                }
+                escolhidos.add(melhorCandidato);
+            }
+
+            return Array.from(escolhidos).sort((a, b) => a - b);
+        }
+
+        function passaFiltrosSelecionados(dezenas, opcoes) {
             const n = dezenas.length;
             const pares = dezenas.filter(d => d % 2 === 0).length;
             const ratioPares = pares / n;
-            if (ratioPares < 0.25 || ratioPares > 0.75) return false;
 
-            let seq = 1;
-            for (let i = 1; i < n; i++) {
-                if (dezenas[i] === dezenas[i - 1] + 1) {
-                    seq++;
-                    if (seq >= 4) return false;
-                } else {
-                    seq = 1;
+            if (opcoes.equilibrioParImpar) {
+                if (ratioPares < 0.25 || ratioPares > 0.75) return false;
+            }
+
+            if (opcoes.semSequenciaLonga) {
+                let seq = 1;
+                for (let i = 1; i < n; i++) {
+                    if (dezenas[i] === dezenas[i - 1] + 1) {
+                        seq++;
+                        if (seq >= 4) return false;
+                    } else {
+                        seq = 1;
+                    }
                 }
             }
 
-            if (n === 6) {
+            if (opcoes.filtroInteligente && n === 6) {
                 const soma = dezenas.reduce((a, b) => a + b, 0);
                 if (soma < 120 || soma > 245) return false;
             }
+
             return true;
         }
 
         document.getElementById('btnGerarJogos').addEventListener('click', () => {
             const qtdJogos = Math.min(200, Math.max(1, parseInt(document.getElementById('genQtdJogos').value) || 1));
             const qtdDezenas = Math.min(20, Math.max(6, parseInt(document.getElementById('genQtdDezenas').value) || 6));
-            const usarFiltro = document.getElementById('chkFiltroInteligente').checked;
+            const estrategia = document.getElementById('selectEstrategiaJogo').value;
+
+            const opcoes = {
+                filtroInteligente: document.getElementById('chkFiltroInteligente').checked,
+                equilibrioParImpar: document.getElementById('chkEquilibrioParImpar').checked,
+                semSequenciaLonga: document.getElementById('chkSemSequenciaLonga').checked
+            };
 
             jogosGeradosGlobal = [];
             const assinaturas = new Set();
             let tentativas = 0;
 
-            while (jogosGeradosGlobal.length < qtdJogos && tentativas < qtdJogos * 500) {
+            while (jogosGeradosGlobal.length < qtdJogos && tentativas < qtdJogos * 800) {
                 tentativas++;
-                const jogo = gerarCombinacaoCSPRNG(qtdDezenas);
+                const jogo = estrategia === 'montecarlo'
+                    ? gerarCombinacaoMonteCarlo(qtdDezenas)
+                    : gerarCombinacaoCSPRNG(qtdDezenas);
+
                 const chave = jogo.join('-');
                 if (assinaturas.has(chave)) continue;
-                if (usarFiltro && !passaFiltroInteligente(jogo)) continue;
+                if (!passaFiltrosSelecionados(jogo, opcoes)) continue;
 
                 assinaturas.add(chave);
                 jogosGeradosGlobal.push(jogo);
@@ -511,8 +722,9 @@
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            carregarPixAtual();
+            carregarChavesPix();
             carregarComprovantes();
+            carregarPesosIniciaisDoBanco();
         });
     </script>
 </body>

@@ -323,7 +323,6 @@
             window.location.href = 'login.html';
         });
 
-        // Preços atualizados para R$ 6,00 por jogo simples (6 dezenas) até 20 dezenas
         const PRECOS_DEZENA = {
             6: 6, 7: 42, 8: 168, 9: 504, 10: 1260, 11: 2772, 12: 5544,
             13: 10296, 14: 18018, 15: 30030, 16: 48048, 17: 74256,
@@ -429,7 +428,7 @@
             if (error) {
                 msg.innerHTML = `<span class="text-danger">Erro ao ativar PIX: ${error.message}</span>`;
             } else {
-                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX definida como visível para toda instância da página pg_index.html!</span>`;
+                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX definida como visível para toda instância da página index.html!</span>`;
                 await carregarChavesPix();
             }
         });

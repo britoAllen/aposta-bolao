@@ -116,7 +116,7 @@
                 <span class="fw-bold">Admin Panel • <span id="lblAdminUser" style="color: var(--amber-soft);">---</span></span>
             </div>
             <div class="d-flex gap-2">
-                <a href="index.html" target="_blank" class="btn btn-outline-success btn-sm fw-semibold">
+                <a href="pg_index.html" target="_blank" class="btn btn-outline-success btn-sm fw-semibold">
                     <i class="bi bi-box-arrow-up-right me-1"></i>Home
                 </a>
                 <button id="btnLogout" class="btn btn-outline-danger btn-sm fw-bold">
@@ -129,7 +129,7 @@
     <main class="container my-4">
         <div class="row g-4">
 
-            <!-- 1. ARRECADAÇÃO & CAPACIDADE DE APOSTAS -->
+            <!-- 1. ARRECADAÇÃO & CAPACIDADE DE APOSTAS (BASE R$ 6,00) -->
             <div class="col-12 col-lg-6">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -146,21 +146,21 @@
                     <div class="input-group mb-3">
                         <span class="input-group-text bg-light" style="border-color: var(--border-soft);">Dezenas por bilhete</span>
                         <select id="selectDezenasArrecadacao" class="form-select">
-                            <option value="6">6 dezenas (R$ 5,00 / jogo)</option>
-                            <option value="7">7 dezenas (R$ 35,00 / jogo)</option>
-                            <option value="8">8 dezenas (R$ 140,00 / jogo)</option>
-                            <option value="9">9 dezenas (R$ 420,00 / jogo)</option>
-                            <option value="10">10 dezenas (R$ 1.050,00 / jogo)</option>
-                            <option value="11">11 dezenas (R$ 2.310,00 / jogo)</option>
-                            <option value="12">12 dezenas (R$ 4.620,00 / jogo)</option>
-                            <option value="13">13 dezenas (R$ 8.580,00 / jogo)</option>
-                            <option value="14">14 dezenas (R$ 15.015,00 / jogo)</option>
-                            <option value="15">15 dezenas (R$ 25.025,00 / jogo)</option>
-                            <option value="16">16 dezenas (R$ 40.040,00 / jogo)</option>
-                            <option value="17">17 dezenas (R$ 61.880,00 / jogo)</option>
-                            <option value="18">18 dezenas (R$ 92.820,00 / jogo)</option>
-                            <option value="19">19 dezenas (R$ 135.660,00 / jogo)</option>
-                            <option value="20">20 dezenas (R$ 193.800,00 / jogo)</option>
+                            <option value="6">6 dezenas (R$ 6,00 / jogo)</option>
+                            <option value="7">7 dezenas (R$ 42,00 / jogo)</option>
+                            <option value="8">8 dezenas (R$ 168,00 / jogo)</option>
+                            <option value="9">9 dezenas (R$ 504,00 / jogo)</option>
+                            <option value="10">10 dezenas (R$ 1.260,00 / jogo)</option>
+                            <option value="11">11 dezenas (R$ 2.772,00 / jogo)</option>
+                            <option value="12">12 dezenas (R$ 5.544,00 / jogo)</option>
+                            <option value="13">13 dezenas (R$ 10.296,00 / jogo)</option>
+                            <option value="14">14 dezenas (R$ 18.018,00 / jogo)</option>
+                            <option value="15">15 dezenas (R$ 30.030,00 / jogo)</option>
+                            <option value="16">16 dezenas (R$ 48.048,00 / jogo)</option>
+                            <option value="17">17 dezenas (R$ 74.256,00 / jogo)</option>
+                            <option value="18">18 dezenas (R$ 111.384,00 / jogo)</option>
+                            <option value="19">19 dezenas (R$ 162.792,00 / jogo)</option>
+                            <option value="20">20 dezenas (R$ 232.560,00 / jogo)</option>
                         </select>
                     </div>
 
@@ -181,7 +181,7 @@
                 </div>
             </div>
 
-            <!-- 2. CONFIGURAR CHAVE PIX OFICIAL (APENAS CHAVE PIX + LISTA + TORNAR VISÍVEL) -->
+            <!-- 2. CONFIGURAR CHAVE PIX OFICIAL -->
             <div class="col-12 col-lg-6">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -323,10 +323,11 @@
             window.location.href = 'login.html';
         });
 
+        // Preços atualizados para R$ 6,00 por jogo simples (6 dezenas) até 20 dezenas
         const PRECOS_DEZENA = {
-            6: 5, 7: 35, 8: 140, 9: 420, 10: 1050, 11: 2310, 12: 4620,
-            13: 8580, 14: 15015, 15: 25025, 16: 40040, 17: 61880,
-            18: 92820, 19: 135660, 20: 193800
+            6: 6, 7: 42, 8: 168, 9: 504, 10: 1260, 11: 2772, 12: 5544,
+            13: 10296, 14: 18018, 15: 30030, 16: 48048, 17: 74256,
+            18: 111384, 19: 162792, 20: 232560
         };
 
         let totalArrecadadoGlobal = 0;
@@ -337,9 +338,6 @@
         let jogosGeradosGlobal = [];
         let pesosHistoricosMonteCarlo = Array(61).fill(1);
 
-        // =====================================================================
-        // 1. CHAVES PIX: SALVAR, LISTAR, SELECIONAR E TORNAR VISÍVEL
-        // =====================================================================
         function renderizarListaChavesPix() {
             const container = document.getElementById('listaChavesPix');
             const btnVisivel = document.getElementById('btnTornarVisivelPix');
@@ -431,19 +429,15 @@
             if (error) {
                 msg.innerHTML = `<span class="text-danger">Erro ao ativar PIX: ${error.message}</span>`;
             } else {
-                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX definida como visível para toda instância da página index.html!</span>`;
+                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX definida como visível para toda instância da página pg_index.html!</span>`;
                 await carregarChavesPix();
             }
         });
 
-        // =====================================================================
-        // 2. CONVERSOR .XLSX / .CSV -> .JSON (COM VETOR CIDADE/UF) -> SUPABASE
-        // =====================================================================
         function desmembrarCidadesUF(valorBruto) {
             if (!valorBruto) return [];
             const texto = String(valorBruto).trim();
             if (!texto) return [];
-            // Separa múltiplas cidades/UFs por ponto-e-vírgula, quebra de linha, barra dupla ou vírgula fora de "Cidade/UF"
             return texto
                 .split(/;|\r?\n|\s+\|\s+|,\s*(?=[A-ZÀ-Ú]{2,})/)
                 .map(parte => parte.trim())
@@ -464,7 +458,6 @@
                 if (novo["Data do Sorteio"] instanceof Date) {
                     novo["Data do Sorteio"] = novo["Data do Sorteio"].toLocaleDateString('pt-BR');
                 }
-                // Normaliza chave "Cidade/uf" / "Cidade / UF" e cria vetor cidades_uf
                 const cidadeRaw = novo["Cidade / UF"] ?? novo["Cidade/uf"] ?? novo["Cidade/UF"] ?? "";
                 novo["cidades_uf"] = desmembrarCidadesUF(cidadeRaw);
                 return novo;
@@ -484,7 +477,6 @@
             btn.disabled = true;
             btn.textContent = 'Salvando JSON no Supabase...';
 
-            // Envia em formato JSON explícito (string parseada para JSONB)
             const jsonPayload = JSON.parse(JSON.stringify(jsonPlanilhaConvertido));
 
             const { error } = await sb.rpc('admin_salvar_sorteios', {
@@ -521,9 +513,6 @@
             }
         }
 
-        // =====================================================================
-        // 3. COMPROVANTES & ARRECADAÇÃO
-        // =====================================================================
         function atualizarSimuladorApostas() {
             const dez = parseInt(document.getElementById('selectDezenasArrecadacao').value);
             const preco = PRECOS_DEZENA[dez];
@@ -587,9 +576,6 @@
             renderizarListaComprovantes(listaComprovantesGlobal);
         }
 
-        // =====================================================================
-        // 4. GERADOR DE JOGOS (CSPRNG + FISHER-YATES + MONTE CARLO + FILTROS)
-        // =====================================================================
         function secureRandomInt(max) {
             const array = new Uint32Array(1);
             const limit = Math.floor(0x100000000 / max) * max;
@@ -614,7 +600,6 @@
             return pool.slice(0, qtdDezenas).sort((a, b) => a - b);
         }
 
-        // Simulação de Monte Carlo com amostragem ponderada por frequência histórica + ruído criptográfico
         function gerarCombinacaoMonteCarlo(qtdDezenas) {
             const escolhidos = new Set();
             const simulacoes = 250;

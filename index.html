@@ -236,7 +236,7 @@
             <a href="login.html" class="btn btn-outline-success btn-sm fw-bold rounded-pill px-3">
                 <i class="bi bi-shield-lock-fill me-1"></i> Admin Area
             </a>
-            <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="index.html">
+            <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="pg_index.html">
                 <span>MEGA DA VIRADA</span>
                 <i class="bi bi-clover-fill" style="color: var(--amber-soft);"></i>
             </a>
@@ -362,13 +362,13 @@
                             <div class="col-6">
                                 <div class="metric-box">
                                     <div class="small" style="color: var(--text-muted);">Chance na Quina (1 em)</div>
-                                    <div class="fw-bold" id="lblChanceQuina">154.518</div>
+                                    <div class="fw-bold" id="lblChanceQuina">910.252</div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="metric-box">
                                     <div class="small" style="color: var(--text-muted);">Chance na Quadra (1 em)</div>
-                                    <div class="fw-bold" id="lblChanceQuadra">2.332</div>
+                                    <div class="fw-bold" id="lblChanceQuadra">32.509</div>
                                 </div>
                             </div>
                         </div>
@@ -453,7 +453,7 @@
                         </button>
                     </div>
                     <p class="small mb-3" style="color: var(--text-muted);">
-                       Garanta sua participação com <strong>R$ 50,00 (cinquenta reais)</strong>.
+                        Chave PIX gerenciada exclusivamente pela área administrativa para participação de <strong>R$ 50,00 (cinquenta reais)</strong>.
                     </p>
                     <div id="pix-blindado-host"></div>
                 </div>
@@ -462,7 +462,7 @@
     </main>
 
     <footer class="text-center py-4 border-top small" style="border-color: var(--border-soft) !important; color: var(--text-muted);">
-        Sistema de Gestão de Bolão & Estatísticas • ACB DESIGN todos os direitos reservados
+        Sistema de Gestão de Bolão & Estatísticas • Conectado ao Supabase
     </footer>
 
     <script>
@@ -719,22 +719,23 @@
         });
         observerPix.observe(document.body, { childList: true, subtree: true });
 
+        // Tabela atualizada para R$ 6,00 por jogo simples (6 dezenas) até 20 dezenas
         const TABELA_MEGA = {
-            6:  { valor: 5.00,      sena: 50063860, quina: 154518, quadra: 2332 },
-            7:  { valor: 35.00,     sena: 7151980,  quina: 44981,  quadra: 1038 },
-            8:  { valor: 140.00,    sena: 1787995,  quina: 17192,  quadra: 539 },
-            9:  { valor: 420.00,    sena: 595998,   quina: 7791,   quadra: 312 },
-            10: { valor: 1050.00,   sena: 238399,   quina: 3973,   quadra: 195 },
-            11: { valor: 2310.00,   sena: 108363,   quina: 2211,   quadra: 129 },
-            12: { valor: 4620.00,   sena: 54182,    quina: 1317,   quadra: 90 },
-            13: { valor: 8580.00,   sena: 29175,    quina: 828,    quadra: 65 },
-            14: { valor: 15015.00,  sena: 16671,    quina: 544,    quadra: 48 },
-            15: { valor: 25025.00,  sena: 10003,    quina: 370,    quadra: 37 },
-            16: { valor: 40040.00,  sena: 6252,     quina: 260,    quadra: 29 },
-            17: { valor: 61880.00,  sena: 4045,     quina: 188,    quadra: 23 },
-            18: { valor: 92820.00,  sena: 2697,     quina: 139,    quadra: 19 },
-            19: { valor: 135660.00, sena: 1845,     quina: 105,    quadra: 16 },
-            20: { valor: 193800.00, sena: 1292,     quina: 81,     quadra: 13 }
+            6:  { valor: 6.00,      sena: 50063860, quina: 910252, quadra: 32509 },
+            7:  { valor: 42.00,     sena: 7151980,  quina: 260072, quadra: 13932 },
+            8:  { valor: 168.00,    sena: 1787995,  quina: 97527,  quadra: 6966 },
+            9:  { valor: 504.00,    sena: 595998,   quina: 43345,  quadra: 3870 },
+            10: { valor: 1260.00,   sena: 238399,   quina: 21672,  quadra: 2322 },
+            11: { valor: 2772.00,   sena: 108363,   quina: 11821,  quadra: 1477 },
+            12: { valor: 5544.00,   sena: 54181,    quina: 6895,   quadra: 985 },
+            13: { valor: 10296.00,  sena: 29174,    quina: 4243,   quadra: 682 },
+            14: { valor: 18018.00,  sena: 16671,    quina: 2728,   quadra: 487 },
+            15: { valor: 30030.00,  sena: 10002,    quina: 1818,   quadra: 357 },
+            16: { valor: 48048.00,  sena: 6251,     quina: 1250,   quadra: 267 },
+            17: { valor: 74256.00,  sena: 4045,     quina: 882,    quadra: 204 },
+            18: { valor: 111384.00, sena: 2696,     quina: 637,    quadra: 159 },
+            19: { valor: 162792.00, sena: 1845,     quina: 469,    quadra: 125 },
+            20: { valor: 232560.00, sena: 1291,     quina: 352,    quadra: 100 }
         };
 
         document.getElementById('sliderDezenas').addEventListener('input', function () {

@@ -280,7 +280,6 @@
             </div>
         </section>
 
-        <!-- INFORMAÇÕES SOBRE A PARTICIPAÇÃO -->
         <section class="participation-banner mb-5">
             <div class="row g-4 align-items-center">
                 <div class="col-12 col-lg-8">
@@ -323,7 +322,6 @@
             </div>
         </section>
 
-        <!-- ESTATÍSTICAS (FONTE: JSON EM Config_Sorteios) -->
         <section class="mb-5">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
                 <h2 class="fw-bold fs-4 m-0"><i class="bi bi-bar-chart-line-fill me-2" style="color: var(--emerald-soft);"></i>Inteligência & Estatísticas Oficiais</h2>
@@ -445,7 +443,6 @@
             </div>
         </section>
 
-        <!-- PAGAMENTO PIX (CONTROLADO PELA PG_ADMIN) -->
         <section class="row justify-content-center mb-5" id="secao-pix">
             <div class="col-12 col-lg-6">
                 <div class="stat-card">
@@ -591,9 +588,6 @@
             animate();
         })();
 
-        // =====================================================================
-        // PAGAMENTO PIX (SOMENTE LEITURA DO PIX CONFIGURADO NA PG_ADMIN)
-        // =====================================================================
         function gerarPayloadPixBRCode(chave, valor) {
             const formatField = (id, val) => id + String(val.length).padStart(2, '0') + val;
             const merchantAccount = formatField('00', 'BR.GOV.BCB.PIX') + formatField('01', chave.trim());
@@ -682,30 +676,36 @@
         }
 
         async function buscarPixConfiguradoNaAdmin(forcarVisivel = false) {
-            // Prioriza a chave marcada como visível na pg_admin; se não houver nenhuma marcada, pega a mais recente
-            let { data } = await sb
-                .from('Config_Pix')
-                .select('id, chave_pix, visivel')
-                .eq('visivel', true)
-                .order('id', { ascending: false })
-                .limit(1);
-
-            if (!data || !data.length) {
-                const res = await sb
+            try {
+                let { data, error } = await sb
                     .from('Config_Pix')
                     .select('id, chave_pix, visivel')
+                    .eq('visivel', true)
                     .order('id', { ascending: false })
                     .limit(1);
-                data = res.data;
-            }
 
-            pixDadosAtuais = data?.[0] || null;
-            if (forcarVisivel) {
-                pixVisivelAtual = true;
-            } else if (pixDadosAtuais) {
-                pixVisivelAtual = Boolean(pixDadosAtuais.visivel);
+                if (error) throw error;
+
+                if (!data || !data.length) {
+                    const res = await sb
+                        .from('Config_Pix')
+                        .select('id, chave_pix, visivel')
+                        .order('id', { ascending: false })
+                        .limit(1);
+                    if (res.error) throw res.error;
+                    data = res.data;
+                }
+
+                pixDadosAtuais = data?.[0] || null;
+                if (forcarVisivel) {
+                    pixVisivelAtual = true;
+                } else if (pixDadosAtuais) {
+                    pixVisivelAtual = Boolean(pixDadosAtuais.visivel);
+                }
+                renderizarShadowPix();
+            } catch (err) {
+                console.error('Erro ao carregar Config_Pix:', err);
             }
-            renderizarShadowPix();
         }
 
         document.getElementById('btnTornarVisivelPix').addEventListener('click', () => {
@@ -719,9 +719,6 @@
         });
         observerPix.observe(document.body, { childList: true, subtree: true });
 
-        // =====================================================================
-        // PROBABILIDADES & ESTATÍSTICAS (100% BASEADAS NO JSON DA PG_ADMIN)
-        // =====================================================================
         const TABELA_MEGA = {
             6:  { valor: 5.00,      sena: 50063860, quina: 154518, quadra: 2332 },
             7:  { valor: 35.00,     sena: 7151980,  quina: 44981,  quadra: 1038 },
@@ -753,153 +750,176 @@
         let chartParesRef = null;
         let chartSomaRef = null;
 
-        async function carregarEstatisticasDoJSON() {
-            const { data } = await sb.from('Config_Sorteios').select('Sorteios').eq('id', 1).single();
-            const sorteios = Array.isArray(data?.Sorteios) ? [...data.Sorteios] : [];
-
-            document.getElementById('totalConcursosBadge').textContent = `${sorteios.length.toLocaleString('pt-BR')} concursos analisados`;
-
-            if (!sorteios.length) {
-                document.getElementById('ultimoConcursoInfo').textContent = 'Nenhum JSON de sorteios carregado na pg_admin ainda.';
-                return;
+        function normalizarArraySorteios(raw) {
+            if (!raw) return [];
+            if (typeof raw === 'string') {
+                try {
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed : [];
+                } catch {
+                    return [];
+                }
             }
-
-            sorteios.sort((a, b) => Number(a.Concurso || 0) - Number(b.Concurso || 0));
-            const ultimo = sorteios[sorteios.length - 1];
-
-            document.getElementById('ultimoConcursoNum').textContent = `#${ultimo.Concurso}`;
-            document.getElementById('ultimoConcursoData').textContent = `Data: ${ultimo["Data do Sorteio"] || ultimo.Data || '--/--/----'}`;
-            const bolasUltimo = [ultimo.Bola1, ultimo.Bola2, ultimo.Bola3, ultimo.Bola4, ultimo.Bola5, ultimo.Bola6]
-                .map(n => String(n).padStart(2, '0'));
-            document.getElementById('ultimoConcursoBolas').innerHTML = bolasUltimo
-                .map(b => `<span class="mega-ball">${b}</span>`).join('');
-
-            const ganhadoresUltimo = Number(ultimo["Ganhadores 6 acertos"] || 0);
-            const cidadesUltimo = Array.isArray(ultimo.cidades_uf) ? ultimo.cidades_uf.join(' | ') : (ultimo["Cidade / UF"] || '');
-            document.getElementById('ultimoConcursoInfo').textContent = ganhadoresUltimo > 0
-                ? `${ganhadoresUltimo} ganhador(es) na Sena ${cidadesUltimo ? '(' + cidadesUltimo + ')' : ''}`
-                : `ACUMULADO! Nenhum acertador das 6 dezenas neste concurso.`;
-
-            const freq = Array(61).fill(0);
-            let totalPares = 0, totalImpares = 0;
-            const faixasSoma = { "Até 120": 0, "121-150": 0, "151-180": 0, "181-210": 0, "211-240": 0, "Acima de 240": 0 };
-            const estadosGanhadores = {};
-            let concursosComSequencia = 0;
-            let concursosAcumulados = 0;
-
-            sorteios.forEach(s => {
-                const nums = [Number(s.Bola1), Number(s.Bola2), Number(s.Bola3), Number(s.Bola4), Number(s.Bola5), Number(s.Bola6)]
-                    .filter(n => n >= 1 && n <= 60)
-                    .sort((a, b) => a - b);
-
-                if (nums.length === 6) {
-                    let soma = 0;
-                    let temSeq = false;
-                    nums.forEach((n, idx) => {
-                        freq[n]++;
-                        soma += n;
-                        if (n % 2 === 0) totalPares++; else totalImpares++;
-                        if (idx > 0 && n === nums[idx - 1] + 1) temSeq = true;
-                    });
-                    if (temSeq) concursosComSequencia++;
-
-                    if (soma <= 120) faixasSoma["Até 120"]++;
-                    else if (soma <= 150) faixasSoma["121-150"]++;
-                    else if (soma <= 180) faixasSoma["151-180"]++;
-                    else if (soma <= 210) faixasSoma["181-210"]++;
-                    else if (soma <= 240) faixasSoma["211-240"]++;
-                    else faixasSoma["Acima de 240"]++;
-                }
-
-                const ganhadores = Number(s["Ganhadores 6 acertos"] || 0);
-                if (ganhadores === 0) {
-                    concursosAcumulados++;
-                } else {
-                    const vetorCidades = Array.isArray(s.cidades_uf) ? s.cidades_uf : [];
-                    const fonteTexto = vetorCidades.length ? vetorCidades.join(' ') : String(s["Cidade / UF"] || s.UF || "");
-                    const matchesUF = fonteTexto.toUpperCase().match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/g);
-                    if (matchesUF) {
-                        matchesUF.forEach(uf => {
-                            estadosGanhadores[uf] = (estadosGanhadores[uf] || 0) + 1;
-                        });
-                    }
-                }
-            });
-
-            if (chartParesRef) chartParesRef.destroy();
-            chartParesRef = new Chart(document.getElementById('chartParesImpares'), {
-                type: 'doughnut',
-                data: {
-                    labels: ['Dezenas Pares', 'Dezenas Ímpares'],
-                    datasets: [{
-                        data: [totalPares, totalImpares],
-                        backgroundColor: ['#1f7a4c', '#d49b27'],
-                        borderColor: '#fcfdfb',
-                        borderWidth: 3
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#1d2c23' } } }
-                }
-            });
-            document.getElementById('resumoParesImpares').textContent =
-                `Total: ${totalPares.toLocaleString('pt-BR')} Pares (${((totalPares/(totalPares+totalImpares||1))*100).toFixed(1)}%) vs ${totalImpares.toLocaleString('pt-BR')} Ímpares`;
-
-            if (chartSomaRef) chartSomaRef.destroy();
-            chartSomaRef = new Chart(document.getElementById('chartSoma'), {
-                type: 'bar',
-                data: {
-                    labels: Object.keys(faixasSoma),
-                    datasets: [{
-                        label: 'Concursos',
-                        data: Object.values(faixasSoma),
-                        backgroundColor: '#2c8a59',
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { ticks: { color: '#374a3f', font: { size: 10 } }, grid: { display: false } },
-                        y: { ticks: { color: '#374a3f' }, grid: { color: '#e2ebe5' } }
-                    }
-                }
-            });
-
-            const rankingDezenas = [];
-            for (let i = 1; i <= 60; i++) rankingDezenas.push({ num: String(i).padStart(2, '0'), qtd: freq[i] });
-            const quentes = [...rankingDezenas].sort((a, b) => b.qtd - a.qtd).slice(0, 6);
-            const frias = [...rankingDezenas].sort((a, b) => a.qtd - b.qtd).slice(0, 6);
-
-            document.getElementById('listaQuentes').innerHTML = quentes.map(d =>
-                `<div class="dezena-pill"><span class="dezena-num-hot">${d.num}</span><span class="fw-semibold">${d.qtd}x</span></div>`
-            ).join('');
-            document.getElementById('listaFrias').innerHTML = frias.map(d =>
-                `<div class="dezena-pill"><span class="dezena-num-cold">${d.num}</span><span class="fw-semibold">${d.qtd}x</span></div>`
-            ).join('');
-
-            const topEstados = Object.entries(estadosGanhadores).sort((a, b) => b[1] - a[1]).slice(0, 6);
-            document.getElementById('listaEstadosGanhadores').innerHTML = topEstados.length
-                ? topEstados.map(([uf, qtd], idx) =>
-                    `<div class="dezena-pill"><span><strong>${idx + 1}º</strong> ${uf}</span><span class="badge bg-success">${qtd}x</span></div>`
-                ).join('')
-                : '<p style="color: var(--text-muted);">Sem registros estaduais de ganhadores no JSON.</p>';
-
-            const pctAcumulo = ((concursosAcumulados / sorteios.length) * 100).toFixed(1);
-            const pctSeq = ((concursosComSequencia / sorteios.length) * 100).toFixed(1);
-            document.getElementById('listaExtras').innerHTML = `
-                <li class="dezena-pill"><span>Taxa de Acumulação:</span><strong>${pctAcumulo}%</strong></li>
-                <li class="dezena-pill"><span>Números Consecutivos:</span><strong>${pctSeq}% dos jogos</strong></li>
-                <li class="dezena-pill"><span>Dezena + Sorteada:</span><strong>Nº ${quentes[0]?.num} (${quentes[0]?.qtd}x)</strong></li>
-                <li class="dezena-pill"><span>Dezena + Menos Sorteada:</span><strong>Nº ${frias[0]?.num} (${frias[0]?.qtd}x)</strong></li>
-            `;
+            return Array.isArray(raw) ? raw : [];
         }
 
-        // Assinatura Realtime para refletir alterações do JSON e do PIX em todas as instâncias da index.html
+        async function carregarEstatisticasDoJSON() {
+            try {
+                const { data, error } = await sb
+                    .from('Config_Sorteios')
+                    .select('Sorteios')
+                    .eq('id', 1)
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                const sorteios = normalizarArraySorteios(data?.Sorteios);
+                document.getElementById('totalConcursosBadge').textContent = `${sorteios.length.toLocaleString('pt-BR')} concursos analisados`;
+
+                if (!sorteios.length) {
+                    document.getElementById('ultimoConcursoInfo').textContent = 'Nenhum JSON de sorteios encontrado em Config_Sorteios (id=1).';
+                    return;
+                }
+
+                sorteios.sort((a, b) => Number(a.Concurso || 0) - Number(b.Concurso || 0));
+                const ultimo = sorteios[sorteios.length - 1];
+
+                document.getElementById('ultimoConcursoNum').textContent = `#${ultimo.Concurso}`;
+                document.getElementById('ultimoConcursoData').textContent = `Data: ${ultimo["Data do Sorteio"] || ultimo.Data || '--/--/----'}`;
+                const bolasUltimo = [ultimo.Bola1, ultimo.Bola2, ultimo.Bola3, ultimo.Bola4, ultimo.Bola5, ultimo.Bola6]
+                    .map(n => String(n).padStart(2, '0'));
+                document.getElementById('ultimoConcursoBolas').innerHTML = bolasUltimo
+                    .map(b => `<span class="mega-ball">${b}</span>`).join('');
+
+                const ganhadoresUltimo = Number(ultimo["Ganhadores 6 acertos"] || 0);
+                const cidadesUltimo = Array.isArray(ultimo.cidades_uf) ? ultimo.cidades_uf.join(' | ') : (ultimo["Cidade / UF"] || '');
+                document.getElementById('ultimoConcursoInfo').textContent = ganhadoresUltimo > 0
+                    ? `${ganhadoresUltimo} ganhador(es) na Sena ${cidadesUltimo ? '(' + cidadesUltimo + ')' : ''}`
+                    : `ACUMULADO! Nenhum acertador das 6 dezenas neste concurso.`;
+
+                const freq = Array(61).fill(0);
+                let totalPares = 0, totalImpares = 0;
+                const faixasSoma = { "Até 120": 0, "121-150": 0, "151-180": 0, "181-210": 0, "211-240": 0, "Acima de 240": 0 };
+                const estadosGanhadores = {};
+                let concursosComSequencia = 0;
+                let concursosAcumulados = 0;
+
+                sorteios.forEach(s => {
+                    const nums = [Number(s.Bola1), Number(s.Bola2), Number(s.Bola3), Number(s.Bola4), Number(s.Bola5), Number(s.Bola6)]
+                        .filter(n => n >= 1 && n <= 60)
+                        .sort((a, b) => a - b);
+
+                    if (nums.length === 6) {
+                        let soma = 0;
+                        let temSeq = false;
+                        nums.forEach((n, idx) => {
+                            freq[n]++;
+                            soma += n;
+                            if (n % 2 === 0) totalPares++; else totalImpares++;
+                            if (idx > 0 && n === nums[idx - 1] + 1) temSeq = true;
+                        });
+                        if (temSeq) concursosComSequencia++;
+
+                        if (soma <= 120) faixasSoma["Até 120"]++;
+                        else if (soma <= 150) faixasSoma["121-150"]++;
+                        else if (soma <= 180) faixasSoma["151-180"]++;
+                        else if (soma <= 210) faixasSoma["181-210"]++;
+                        else if (soma <= 240) faixasSoma["211-240"]++;
+                        else faixasSoma["Acima de 240"]++;
+                    }
+
+                    const ganhadores = Number(s["Ganhadores 6 acertos"] || 0);
+                    if (ganhadores === 0) {
+                        concursosAcumulados++;
+                    } else {
+                        const vetorCidades = Array.isArray(s.cidades_uf) ? s.cidades_uf : [];
+                        const fonteTexto = vetorCidades.length ? vetorCidades.join(' ') : String(s["Cidade / UF"] || s.UF || "");
+                        const matchesUF = fonteTexto.toUpperCase().match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/g);
+                        if (matchesUF) {
+                            matchesUF.forEach(uf => {
+                                estadosGanhadores[uf] = (estadosGanhadores[uf] || 0) + 1;
+                            });
+                        }
+                    }
+                });
+
+                if (chartParesRef) chartParesRef.destroy();
+                chartParesRef = new Chart(document.getElementById('chartParesImpares'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Dezenas Pares', 'Dezenas Ímpares'],
+                        datasets: [{
+                            data: [totalPares, totalImpares],
+                            backgroundColor: ['#1f7a4c', '#d49b27'],
+                            borderColor: '#fcfdfb',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { labels: { color: '#1d2c23' } } }
+                    }
+                });
+                document.getElementById('resumoParesImpares').textContent =
+                    `Total: ${totalPares.toLocaleString('pt-BR')} Pares (${((totalPares/(totalPares+totalImpares||1))*100).toFixed(1)}%) vs ${totalImpares.toLocaleString('pt-BR')} Ímpares`;
+
+                if (chartSomaRef) chartSomaRef.destroy();
+                chartSomaRef = new Chart(document.getElementById('chartSoma'), {
+                    type: 'bar',
+                    data: {
+                        labels: Object.keys(faixasSoma),
+                        datasets: [{
+                            label: 'Concursos',
+                            data: Object.values(faixasSoma),
+                            backgroundColor: '#2c8a59',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { ticks: { color: '#374a3f', font: { size: 10 } }, grid: { display: false } },
+                            y: { ticks: { color: '#374a3f' }, grid: { color: '#e2ebe5' } }
+                        }
+                    }
+                });
+
+                const rankingDezenas = [];
+                for (let i = 1; i <= 60; i++) rankingDezenas.push({ num: String(i).padStart(2, '0'), qtd: freq[i] });
+                const quentes = [...rankingDezenas].sort((a, b) => b.qtd - a.qtd).slice(0, 6);
+                const frias = [...rankingDezenas].sort((a, b) => a.qtd - b.qtd).slice(0, 6);
+
+                document.getElementById('listaQuentes').innerHTML = quentes.map(d =>
+                    `<div class="dezena-pill"><span class="dezena-num-hot">${d.num}</span><span class="fw-semibold">${d.qtd}x</span></div>`
+                ).join('');
+                document.getElementById('listaFrias').innerHTML = frias.map(d =>
+                    `<div class="dezena-pill"><span class="dezena-num-cold">${d.num}</span><span class="fw-semibold">${d.qtd}x</span></div>`
+                ).join('');
+
+                const topEstados = Object.entries(estadosGanhadores).sort((a, b) => b[1] - a[1]).slice(0, 6);
+                document.getElementById('listaEstadosGanhadores').innerHTML = topEstados.length
+                    ? topEstados.map(([uf, qtd], idx) =>
+                        `<div class="dezena-pill"><span><strong>${idx + 1}º</strong> ${uf}</span><span class="badge bg-success">${qtd}x</span></div>`
+                    ).join('')
+                    : '<p style="color: var(--text-muted);">Sem registros estaduais de ganhadores no JSON.</p>';
+
+                const pctAcumulo = ((concursosAcumulados / sorteios.length) * 100).toFixed(1);
+                const pctSeq = ((concursosComSequencia / sorteios.length) * 100).toFixed(1);
+                document.getElementById('listaExtras').innerHTML = `
+                    <li class="dezena-pill"><span>Taxa de Acumulação:</span><strong>${pctAcumulo}%</strong></li>
+                    <li class="dezena-pill"><span>Números Consecutivos:</span><strong>${pctSeq}% dos jogos</strong></li>
+                    <li class="dezena-pill"><span>Dezena + Sorteada:</span><strong>Nº ${quentes[0]?.num} (${quentes[0]?.qtd}x)</strong></li>
+                    <li class="dezena-pill"><span>Dezena + Menos Sorteada:</span><strong>Nº ${frias[0]?.num} (${frias[0]?.qtd}x)</strong></li>
+                `;
+            } catch (err) {
+                console.error('Erro ao carregar Config_Sorteios:', err);
+                document.getElementById('ultimoConcursoInfo').textContent = `Erro ao carregar dados: ${err.message}`;
+            }
+        }
+
         sb.channel('mega-realtime')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'Config_Sorteios' }, () => {
                 carregarEstatisticasDoJSON();

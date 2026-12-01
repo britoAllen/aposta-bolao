@@ -236,7 +236,7 @@
             <a href="login.html" class="btn btn-outline-success btn-sm fw-bold rounded-pill px-3">
                 <i class="bi bi-shield-lock-fill me-1"></i> Admin Area
             </a>
-            <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="./index.html">
+            <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="index.html">
                 <span>MEGA DA VIRADA</span>
                 <i class="bi bi-clover-fill" style="color: var(--amber-soft);"></i>
             </a>
@@ -288,19 +288,19 @@
                     </span>
                     <h2 class="fw-bold fs-4 mb-2">Entre no Bolão da Mega-Sena da Virada</h2>
                     <p class="small mb-3" style="color: var(--text-muted);">
-                        Cada participação tem valor de <strong>R$ 50,00 (cinquenta reais)</strong>. As estatísticas exibidas abaixo são calculadas diretamente nos dados oficiais da CAIXA.
+                        Cada participação tem valor de <strong>R$ 50,00 (cinquenta reais)</strong> (ou o valor configurado no painel administrativo). As estatísticas abaixo são calculadas diretamente do arquivo JSON oficial configurado na <code>pg_admin</code>.
                     </p>
                     <div class="row g-2 small">
                         <div class="col-12 col-md-4">
                             <div class="step-pill">
                                 <div class="fw-bold mb-1" style="color: var(--emerald-soft);"><i class="bi bi-1-circle-fill me-1"></i> Confira o PIX</div>
-                                <span style="color: var(--text-muted);">Utilize o QR Code ou a chave PIX ativa para R$ 50,00.</span>
+                                <span style="color: var(--text-muted);">Escaneie o QR Code com o valor já preenchido no app do banco.</span>
                             </div>
                         </div>
                         <div class="col-12 col-md-4">
                             <div class="step-pill">
                                 <div class="fw-bold mb-1" style="color: var(--emerald-soft);"><i class="bi bi-2-circle-fill me-1"></i> Copie a Chave</div>
-                                <span style="color: var(--text-muted);">Use o botão de cópia protegida no painel PIX ao lado.</span>
+                                <span style="color: var(--text-muted);">Ou use o botão de cópia protegida da chave PIX ativa.</span>
                             </div>
                         </div>
                         <div class="col-12 col-md-4">
@@ -315,8 +315,8 @@
                 <div class="col-12 col-lg-4">
                     <div class="quota-highlight">
                         <div class="small text-uppercase fw-bold">Valor da Participação</div>
-                        <div class="display-6 fw-bold my-1">R$ 50,00</div>
-                        <div class="small fw-semibold">(cinquenta reais)</div>
+                        <div class="display-6 fw-bold my-1" id="bannerValorPix">R$ 50,00</div>
+                        <div class="small fw-semibold">configurado no painel PIX</div>
                     </div>
                 </div>
             </div>
@@ -443,16 +443,15 @@
             </div>
         </section>
 
+        <!-- PAGAMENTO PIX (EXIBE CHAVE E VALOR TORNADOS VISÍVEIS PELA PG_ADMIN) -->
         <section class="row justify-content-center mb-5" id="secao-pix">
             <div class="col-12 col-lg-6">
                 <div class="stat-card">
-                    <div class="stat-title justify-content-between">
-                        <span><i class="bi bi-shield-check"></i> Pagamento PIX — R$ 50,00 (cinquenta reais)</span>
-                        <button type="button" id="btnTornarVisivelPix" class="btn btn-outline-success btn-sm fw-bold rounded-pill">
-                            </button>
+                    <div class="stat-title">
+                        <span><i class="bi bi-shield-check"></i> Pagamento PIX</span>
                     </div>
                     <p class="small mb-3" style="color: var(--text-muted);">
-                        Garanta sua participação com <strong>R$ 50,00 (cinquenta reais)</strong>.
+                        Chave PIX e valor configurados na área administrativa. O QR Code já embute o valor para preenchimento automático no aplicativo do banco.
                     </p>
                     <div id="pix-blindado-host"></div>
                 </div>
@@ -461,7 +460,7 @@
     </main>
 
     <footer class="text-center py-4 border-top small" style="border-color: var(--border-soft) !important; color: var(--text-muted);">
-        Sistema de Gestão de Bolão & Estatísticas • ACB design todos os direitos reservados
+        Sistema de Gestão de Bolão & Estatísticas • Conectado ao Supabase
     </footer>
 
     <script>
@@ -587,10 +586,14 @@
             animate();
         })();
 
+        // =====================================================================
+        // PAGAMENTO PIX (EXIBE CHAVE E VALOR CONFIGURADOS NA PG_ADMIN)
+        // =====================================================================
         function gerarPayloadPixBRCode(chave, valor) {
             const formatField = (id, val) => id + String(val.length).padStart(2, '0') + val;
             const merchantAccount = formatField('00', 'BR.GOV.BCB.PIX') + formatField('01', chave.trim());
-            const amountField = valor ? formatField('54', Number(valor).toFixed(2)) : '';
+            const valorNum = Number(valor);
+            const amountField = (!isNaN(valorNum) && valorNum > 0) ? formatField('54', valorNum.toFixed(2)) : '';
             let payload =
                 formatField('00', '01') +
                 formatField('26', merchantAccount) +
@@ -615,33 +618,36 @@
 
         const hostPix = document.getElementById('pix-blindado-host');
         const shadowPix = hostPix.attachShadow({ mode: 'closed' });
-        let pixVisivelAtual = false;
-        let pixDadosAtuais = null;
 
-        function renderizarShadowPix() {
-            if (!pixVisivelAtual || !pixDadosAtuais?.chave_pix) {
+        function renderizarShadowPix(pixRegistro) {
+            if (!pixRegistro || !pixRegistro.chave_pix) {
                 shadowPix.innerHTML = `
                     <style>
                         .box { text-align: center; background: #f4f8f5; padding: 20px; border-radius: 14px; border: 1px solid #d6e1da; font-family: 'Montserrat', sans-serif; color: #5b6d62; }
                     </style>
                     <div class="box">
-                        <div style="font-weight: 700; font-size: 0.9rem;">Chave PIX oculta no momento</div>
-                        <div style="font-size: 0.78rem; margin-top: 4px;">Clique em "Tornar visível Chave PIX" para carregar e exibir a chave definida na pg_admin.</div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Nenhuma chave PIX tornada visível no momento</div>
+                        <div style="font-size: 0.78rem; margin-top: 4px;">Cadastre e clique em "Tornar visível Chave PIX" na área administrativa (pg_admin.html).</div>
                     </div>
                 `;
                 return;
             }
 
+            const valorNum = Number(pixRegistro.valor_pix ?? 50);
+            const valorFormatado = valorNum.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
             const pixSeguro = Object.freeze({
-                chave: String(pixDadosAtuais.chave_pix),
-                valorTexto: 'R$ 50,00 (cinquenta reais)'
+                chave: String(pixRegistro.chave_pix),
+                valor: valorNum,
+                valorFormatado
             });
-            const brCode = gerarPayloadPixBRCode(pixSeguro.chave, '50.00');
+
+            document.getElementById('bannerValorPix').textContent = valorFormatado;
+            const brCode = gerarPayloadPixBRCode(pixSeguro.chave, pixSeguro.valor);
 
             shadowPix.innerHTML = `
                 <style>
                     .box { text-align: center; background: #f4f8f5; padding: 16px; border-radius: 14px; border: 1px solid #d6e1da; font-family: 'Montserrat', sans-serif; color: #1d2c23; }
-                    .valor-pix-badge { display: inline-block; background: #fdf4e2; border: 1px solid #e6c582; color: #b57910; font-weight: 800; font-size: 0.88rem; padding: 6px 14px; border-radius: 999px; margin-bottom: 12px; }
+                    .valor-pix-badge { display: inline-block; background: #fdf4e2; border: 1px solid #e6c582; color: #b57910; font-weight: 800; font-size: 0.95rem; padding: 6px 16px; border-radius: 999px; margin-bottom: 12px; }
                     #qr { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 12px; border: 1px solid #e2ebe5; }
                     .chave-box { background: #ffffff; border: 1px solid #c3d6ca; padding: 10px; border-radius: 10px; font-family: monospace; font-size: 0.88rem; word-break: break-all; color: #1f7a4c; font-weight: 700; margin-bottom: 10px; user-select: none; }
                     button { width: 100%; background: #1f7a4c; color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
@@ -649,7 +655,7 @@
                     .msg { font-size: 0.8rem; color: #1f7a4c; font-weight: 600; margin-top: 8px; height: 18px; }
                 </style>
                 <div class="box">
-                    <div class="valor-pix-badge">Valor PIX: ${pixSeguro.valorTexto}</div>
+                    <div class="valor-pix-badge">Valor PIX: ${pixSeguro.valorFormatado}</div>
                     <div id="qr"></div>
                     <div style="font-size: 0.74rem; color: #5b6d62;">CHAVE PIX OFICIAL</div>
                     <div class="chave-box">${pixSeguro.chave}</div>
@@ -660,8 +666,8 @@
 
             new QRCode(shadowPix.getElementById('qr'), {
                 text: brCode,
-                width: 165,
-                height: 165,
+                width: 170,
+                height: 170,
                 colorDark: "#1d2c23",
                 colorLight: "#ffffff"
             });
@@ -674,42 +680,21 @@
             });
         }
 
-        async function buscarPixConfiguradoNaAdmin(forcarVisivel = false) {
+        async function buscarPixVisivelNaAdmin() {
             try {
-                let { data, error } = await sb
+                const { data, error } = await sb
                     .from('Config_Pix')
-                    .select('id, chave_pix, visivel')
+                    .select('id, chave_pix, valor_pix, visivel')
                     .eq('visivel', true)
                     .order('id', { ascending: false })
                     .limit(1);
 
                 if (error) throw error;
-
-                if (!data || !data.length) {
-                    const res = await sb
-                        .from('Config_Pix')
-                        .select('id, chave_pix, visivel')
-                        .order('id', { ascending: false })
-                        .limit(1);
-                    if (res.error) throw res.error;
-                    data = res.data;
-                }
-
-                pixDadosAtuais = data?.[0] || null;
-                if (forcarVisivel) {
-                    pixVisivelAtual = true;
-                } else if (pixDadosAtuais) {
-                    pixVisivelAtual = Boolean(pixDadosAtuais.visivel);
-                }
-                renderizarShadowPix();
+                renderizarShadowPix(data?.[0] || null);
             } catch (err) {
                 console.error('Erro ao carregar Config_Pix:', err);
             }
         }
-
-        document.getElementById('btnTornarVisivelPix').addEventListener('click', () => {
-            buscarPixConfiguradoNaAdmin(true);
-        });
 
         const observerPix = new MutationObserver(() => {
             if (!document.body.contains(hostPix)) {
@@ -718,7 +703,9 @@
         });
         observerPix.observe(document.body, { childList: true, subtree: true });
 
-        // Tabela atualizada para R$ 6,00 por jogo simples (6 dezenas) até 20 dezenas
+        // =====================================================================
+        // PROBABILIDADES (BASE R$ 6,00) & ESTATÍSTICAS (JSON DA PG_ADMIN)
+        // =====================================================================
         const TABELA_MEGA = {
             6:  { valor: 6.00,      sena: 50063860, quina: 910252, quadra: 32509 },
             7:  { valor: 42.00,     sena: 7151980,  quina: 260072, quadra: 13932 },
@@ -925,12 +912,12 @@
                 carregarEstatisticasDoJSON();
             })
             .on('postgres_changes', { event: '*', schema: 'public', table: 'Config_Pix' }, () => {
-                buscarPixConfiguradoNaAdmin(false);
+                buscarPixVisivelNaAdmin();
             })
             .subscribe();
 
         window.addEventListener('DOMContentLoaded', () => {
-            buscarPixConfiguradoNaAdmin(false);
+            buscarPixVisivelNaAdmin();
             carregarEstatisticasDoJSON();
         });
     </script>

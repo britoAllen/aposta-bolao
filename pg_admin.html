@@ -181,7 +181,7 @@
                 </div>
             </div>
 
-            <!-- 2. CONFIGURAR CHAVE PIX OFICIAL -->
+            <!-- 2. CONFIGURAR CHAVE PIX OFICIAL (CHAVE PIX + VALOR R$ + LISTA + TORNAR VISÍVEL) -->
             <div class="col-12 col-lg-6">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -190,13 +190,19 @@
                     </div>
 
                     <form id="formConfigPix" class="mb-3">
-                        <label class="form-label small fw-semibold">Chave PIX</label>
-                        <div class="input-group">
-                            <input type="text" id="adminChavePix" class="form-control fw-bold" placeholder="Digite ou selecione uma chave PIX..." required>
-                            <button type="submit" class="btn btn-soft-gold px-3">
-                                <i class="bi bi-save2-fill me-1"></i>Salvar PIX
-                            </button>
+                        <div class="row g-2 align-items-end">
+                            <div class="col-12 col-sm-8">
+                                <label class="form-label small fw-semibold">Chave PIX</label>
+                                <input type="text" id="adminChavePix" class="form-control fw-bold" placeholder="Digite ou selecione uma chave PIX..." required>
+                            </div>
+                            <div class="col-12 col-sm-4">
+                                <label class="form-label small fw-semibold">Valor R$</label>
+                                <input type="number" step="0.01" min="0.01" id="adminValorPix" class="form-control fw-bold" value="50.00" required>
+                            </div>
                         </div>
+                        <button type="submit" class="btn btn-soft-gold w-100 mt-2">
+                            <i class="bi bi-save2-fill me-1"></i>Salvar PIX e Valor
+                        </button>
                     </form>
 
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -206,7 +212,7 @@
                         </button>
                     </div>
 
-                    <div id="listaChavesPix" class="receipt-scroll" style="max-height: 180px;">
+                    <div id="listaChavesPix" class="receipt-scroll" style="max-height: 170px;">
                         <p class="small" style="color: var(--muted-soft);">Carregando chaves...</p>
                     </div>
 
@@ -337,13 +343,19 @@
         let jogosGeradosGlobal = [];
         let pesosHistoricosMonteCarlo = Array(61).fill(1);
 
+        function formatarMoedaBRL(valor) {
+            return Number(valor || 50).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
         function renderizarListaChavesPix() {
             const container = document.getElementById('listaChavesPix');
             const btnVisivel = document.getElementById('btnTornarVisivelPix');
             const badgeAtivo = document.getElementById('badgePixAtivo');
 
             const ativa = listaChavesPixGlobal.find(k => k.visivel === true);
-            badgeAtivo.textContent = ativa ? `Ativa: ${ativa.chave_pix}` : 'Sem PIX visível';
+            badgeAtivo.textContent = ativa
+                ? `Ativa: ${ativa.chave_pix} (${formatarMoedaBRL(ativa.valor_pix)})`
+                : 'Sem PIX visível';
 
             if (!listaChavesPixGlobal.length) {
                 container.innerHTML = '<p class="small" style="color: var(--muted-soft);">Nenhuma chave PIX cadastrada.</p>';
@@ -363,7 +375,9 @@
                     <div class="pix-item d-flex justify-content-between align-items-center ${isSelected ? 'selected' : ''}" data-pix-id="${item.id}">
                         <div class="text-truncate me-2">
                             <div class="fw-bold small text-truncate">${item.chave_pix}</div>
-                            <div style="font-size: 0.72rem; color: var(--muted-soft);">ID #${item.id}</div>
+                            <div style="font-size: 0.74rem; color: var(--amber-soft); font-weight: 700;">
+                                Valor: ${formatarMoedaBRL(item.valor_pix)} • ID #${item.id}
+                            </div>
                         </div>
                         <div>
                             ${item.visivel
@@ -378,7 +392,10 @@
                 el.addEventListener('click', () => {
                     chavePixSelecionadaId = Number(el.dataset.pixId);
                     const obj = listaChavesPixGlobal.find(k => Number(k.id) === chavePixSelecionadaId);
-                    if (obj) document.getElementById('adminChavePix').value = obj.chave_pix;
+                    if (obj) {
+                        document.getElementById('adminChavePix').value = obj.chave_pix;
+                        document.getElementById('adminValorPix').value = Number(obj.valor_pix || 50).toFixed(2);
+                    }
                     renderizarListaChavesPix();
                 });
             });
@@ -399,19 +416,21 @@
             e.preventDefault();
             const msg = document.getElementById('msgPix');
             const chave = document.getElementById('adminChavePix').value.trim();
-            if (!chave) return;
+            const valor = parseFloat(document.getElementById('adminValorPix').value);
+            if (!chave || isNaN(valor) || valor <= 0) return;
 
             const { data: novoId, error } = await sb.rpc('admin_salvar_chave_pix', {
                 p_usuario: adminUser,
                 p_token: adminToken,
-                p_chave: chave
+                p_chave: chave,
+                p_valor: valor
             });
 
             if (error) {
                 msg.innerHTML = `<span class="text-danger">Erro ao salvar: ${error.message}</span>`;
             } else {
                 chavePixSelecionadaId = Number(novoId);
-                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX salva no banco! Clique em "Tornar visível Chave PIX" para exibir na Index.</span>`;
+                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX e valor (${formatarMoedaBRL(valor)}) salvos! Clique em "Tornar visível Chave PIX" para exibir na Index.</span>`;
                 await carregarChavesPix();
             }
         });
@@ -428,7 +447,7 @@
             if (error) {
                 msg.innerHTML = `<span class="text-danger">Erro ao ativar PIX: ${error.message}</span>`;
             } else {
-                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX definida como visível para toda instância da página index.html!</span>`;
+                msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX e valor configurados agora estão visíveis na página index.html!</span>`;
                 await carregarChavesPix();
             }
         });

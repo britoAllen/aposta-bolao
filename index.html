@@ -1286,6 +1286,51 @@
         let chartParesInstance = null;
         let chartSomaInstance = null;
 
+        function extrairDezenasDeRegistro(row) {
+            if (Array.isArray(row.dezenas)) {
+                return row.dezenas.map(Number).filter(n => n >= 1 && n <= 60);
+            }
+            if (typeof row.dezenas === 'string') {
+                try {
+                    const parsed = JSON.parse(row.dezenas);
+                    if (Array.isArray(parsed)) return parsed.map(Number).filter(n => n >= 1 && n <= 60);
+                } catch (_) {
+                    const matches = row.dezenas.match(/\d{1,2}/g);
+                    if (matches) return matches.map(Number).filter(n => n >= 1 && n <= 60);
+                }
+            }
+            const cols = ['bola1', 'bola2', 'bola3', 'bola4', 'bola5', 'bola6', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'dezena1', 'dezena2', 'dezena3', 'dezena4', 'dezena5', 'dezena6'];
+            const extraidas = [];
+            for (const c of cols) {
+                if (row[c] !== undefined && row[c] !== null) {
+                    const num = Number(row[c]);
+                    if (num >= 1 && num <= 60) extraidas.push(num);
+                }
+            }
+            return extraidas;
+        }
+
+        function normalizarConcursosSupabase(rows) {
+            if (!Array.isArray(rows) || !rows.length) return [];
+            const lista = [];
+            for (const row of rows) {
+                const dz = extrairDezenasDeRegistro(row);
+                if (dz.length >= 6) {
+                    let ufs = [];
+                    if (Array.isArray(row.ufs)) ufs = row.ufs;
+                    else if (typeof row.uf === 'string' && row.uf.trim()) ufs = row.uf.split(/[,;/\s]+/).filter(Boolean);
+                    else if (typeof row.estados === 'string' && row.estados.trim()) ufs = row.estados.split(/[,;/\s]+/).filter(Boolean);
+                    lista.push({
+                        concurso: row.concurso ?? row.numero ?? row.id ?? '---',
+                        data: row.data ?? row.data_sorteio ?? row.dt_apuracao ?? '--/--/----',
+                        dezenas: dz.slice(0, 6),
+                        ufs
+                    });
+                }
+            }
+            return lista;
+        }
+
         function popularEstatisticas(concursos) {
             if (!concursos || !concursos.length) return;
             const ultimo = concursos[0];
@@ -1295,7 +1340,7 @@
                 .map(d => `<span class="mega-ball">${String(d).padStart(2, '0')}</span>`)
                 .join('');
             document.getElementById('ultimoConcursoInfo').textContent =
-                `Dezenas sorteadas no último concurso especial • Base com ${concursos.length} edições da Virada`;
+                `Dezenas sorteadas no último concurso • Base com ${concursos.length} concursos analisados`;
             document.getElementById('totalConcursosBadge').textContent = `${concursos.length} concursos analisados`;
 
             const freq = Array(61).fill(0);
@@ -1324,7 +1369,10 @@
                 else if (soma <= 240) faixasSoma['211 a 240']++;
                 else faixasSoma['Acima de 240']++;
 
-                (c.ufs || []).forEach(uf => { ufsCount[uf] = (ufsCount[uf] || 0) + 1; });
+                (c.ufs || []).forEach(uf => {
+                    const cleanUf = String(uf).trim().toUpperCase();
+                    if (cleanUf) ufsCount[cleanUf] = (ufsCount[cleanUf] || 0) + 1;
+                });
             });
 
             const ranking = [];
@@ -1347,12 +1395,14 @@
             `).join('');
 
             const topUfs = Object.entries(ufsCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
-            document.getElementById('listaEstadosGanhadores').innerHTML = topUfs.map(([uf, qtd]) => `
-                <div class="dezena-pill">
-                    <span class="fw-bold"><i class="bi bi-award-fill text-warning me-1"></i> ${uf}</span>
-                    <span class="badge bg-success">${qtd} ${qtd === 1 ? 'prêmio' : 'prêmios'}</span>
-                </div>
-            `).join('');
+            document.getElementById('listaEstadosGanhadores').innerHTML = topUfs.length
+                ? topUfs.map(([uf, qtd]) => `
+                    <div class="dezena-pill">
+                        <span class="fw-bold"><i class="bi bi-award-fill text-warning me-1"></i> ${uf}</span>
+                        <span class="badge bg-success">${qtd} ${qtd === 1 ? 'prêmio' : 'prêmios'}</span>
+                    </div>
+                `).join('')
+                : `<div class="dezena-pill"><span class="text-secondary">Sem registros de UFs na base</span></div>`;
 
             const mediaSoma = (somaGeral / concursos.length).toFixed(1);
             document.getElementById('listaExtras').innerHTML = `
@@ -1509,6 +1559,22 @@
             }
             try {
                 const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
+
+                const tabelasCandidatas = ['Concursos', 'concursos', 'Resultados', 'resultados', 'Sorteios', 'sorteios'];
+                for (const tabela of tabelasCandidatas) {
+                    const { data: rowsConcursos, error: errConcursos } = await sb
+                        .from(tabela)
+                        .select('*')
+                        .limit(500);
+                    if (!errConcursos && Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
+                        const normalizados = normalizarConcursosSupabase(rowsConcursos);
+                        if (normalizados.length > 0) {
+                            popularEstatisticas(normalizados);
+                            break;
+                        }
+                    }
+                }
+
                 const { data: pixData } = await sb
                     .from('Config_Pix')
                     .select('id, chave_pix, valor_pix, visivel')

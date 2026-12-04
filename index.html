@@ -1283,31 +1283,182 @@
             { concurso: 1140, data: '31/12/2009', dezenas: [10, 27, 40, 46, 49, 58], ufs: ['SP', 'DF'] }
         ];
 
+        function parseCsvLinha(linha, separador) {
+            const campos = [];
+            let atual = '';
+            let entreAspas = false;
+
+            for (let i = 0; i < linha.length; i++) {
+                const ch = linha[i];
+                if (ch === '"') {
+                    if (entreAspas && linha[i + 1] === '"') {
+                        atual += '"';
+                        i++;
+                    } else {
+                        entreAspas = !entreAspas;
+                    }
+                } else if (ch === separador && !entreAspas) {
+                    campos.push(atual.trim());
+                    atual = '';
+                } else {
+                    atual += ch;
+                }
+            }
+            campos.push(atual.trim());
+            return campos;
+        }
+
+        function parseTextoCsvConcursos(csvText) {
+            if (!csvText || typeof csvText !== 'string') return [];
+            const linhas = csvText
+                .split(/\r?\n/)
+                .map(l => l.trim())
+                .filter(Boolean);
+            if (linhas.length < 2) return [];
+
+            const separador = linhas[0].includes(';') ? ';' : ',';
+            const cabecalhos = parseCsvLinha(linhas[0], separador).map(h =>
+                h.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            );
+
+            const idxConcurso = cabecalhos.findIndex(h => h.includes('concurso') || h.includes('numero') || h === 'id');
+            const idxData = cabecalhos.findIndex(h => h.includes('data') || h.includes('apuracao'));
+            const idxUf = cabecalhos.findIndex(h => h === 'uf' || h.includes('estado') || h.includes('cidade'));
+
+            const concursos = [];
+            for (let i = 1; i < linhas.length; i++) {
+                const cols = parseCsvLinha(linhas[i], separador);
+                if (!cols.length) continue;
+
+                const rowObj = {};
+                cabecalhos.forEach((cab, cIdx) => {
+                    rowObj[cab] = cols[cIdx];
+                });
+
+                let dezenas = extrairDezenasDeRegistro(rowObj);
+                if (dezenas.length < 6) {
+                    const candidatas = [];
+                    for (let cIdx = 0; cIdx < cols.length; cIdx++) {
+                        if (cIdx === idxConcurso) continue;
+                        const valStr = cols[cIdx];
+                        if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(valStr)) continue;
+                        const num = Number(valStr.replace(/[^\d]/g, ''));
+                        if (num >= 1 && num <= 60 && !candidatas.includes(num)) {
+                            candidatas.push(num);
+                        }
+                    }
+                    dezenas = candidatas.slice(0, 6);
+                }
+
+                if (dezenas.length >= 6) {
+                    const ufs = [];
+                    if (idxUf >= 0 && cols[idxUf]) {
+                        const matchesUf = cols[idxUf].toUpperCase().match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/g);
+                        if (matchesUf) ufs.push(...matchesUf);
+                    }
+
+                    concursos.push({
+                        concurso: idxConcurso >= 0 && cols[idxConcurso] ? cols[idxConcurso] : (linhas.length - i),
+                        data: idxData >= 0 && cols[idxData] ? cols[idxData] : '--/--/----',
+                        dezenas: dezenas.slice(0, 6),
+                        ufs
+                    });
+                }
+            }
+
+            return concursos;
+        }
+
+        async function tentarCarregarCsvLocal() {
+            const caminhosCsv = [
+                'Mega-Sena_(v_01).csv',
+                './Mega-Sena_(v_01).csv',
+                'Mega-Sena.csv',
+                'mega-sena.csv'
+            ];
+            for (const caminho of caminhosCsv) {
+                try {
+                    const resp = await fetch(caminho, { cache: 'no-store' });
+                    if (resp && resp.ok) {
+                        const texto = await resp.text();
+                        const parsed = parseTextoCsvConcursos(texto);
+                        if (parsed.length > 0) return parsed;
+                    }
+                } catch (_) {}
+            }
+            return [];
+        }
+
         let chartParesInstance = null;
         let chartSomaInstance = null;
 
         function extrairDezenasDeRegistro(row) {
-            if (Array.isArray(row.dezenas)) {
-                return row.dezenas.map(Number).filter(n => n >= 1 && n <= 60);
-            }
-            if (typeof row.dezenas === 'string') {
-                try {
-                    const parsed = JSON.parse(row.dezenas);
-                    if (Array.isArray(parsed)) return parsed.map(Number).filter(n => n >= 1 && n <= 60);
-                } catch (_) {
-                    const matches = row.dezenas.match(/\d{1,2}/g);
-                    if (matches) return matches.map(Number).filter(n => n >= 1 && n <= 60);
+            if (!row || typeof row !== 'object') return [];
+
+            const camposDezenas = ['dezenas', 'numeros', 'bolas', 'resultado', 'sorteio', 'combinacao', 'nums'];
+            for (const campo of camposDezenas) {
+                const val = row[campo];
+                if (Array.isArray(val)) {
+                    const nums = val.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 60);
+                    if (nums.length >= 6) return nums.slice(0, 6);
+                } else if (typeof val === 'string' && val.trim()) {
+                    try {
+                        const parsed = JSON.parse(val);
+                        if (Array.isArray(parsed)) {
+                            const nums = parsed.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 60);
+                            if (nums.length >= 6) return nums.slice(0, 6);
+                        }
+                    } catch (_) {
+                        const matches = val.match(/\b(0?[1-9]|[1-5][0-9]|60)\b/g);
+                        if (matches) {
+                            const nums = matches.map(Number).filter(n => n >= 1 && n <= 60);
+                            if (nums.length >= 6) return nums.slice(0, 6);
+                        }
+                    }
                 }
             }
-            const cols = ['bola1', 'bola2', 'bola3', 'bola4', 'bola5', 'bola6', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'dezena1', 'dezena2', 'dezena3', 'dezena4', 'dezena5', 'dezena6'];
+
+            const cols = [
+                'bola1', 'bola2', 'bola3', 'bola4', 'bola5', 'bola6',
+                'd1', 'd2', 'd3', 'd4', 'd5', 'd6',
+                'dezena1', 'dezena2', 'dezena3', 'dezena4', 'dezena5', 'dezena6',
+                'num1', 'num2', 'num3', 'num4', 'num5', 'num6'
+            ];
             const extraidas = [];
             for (const c of cols) {
-                if (row[c] !== undefined && row[c] !== null) {
-                    const num = Number(row[c]);
+                if (row[c] !== undefined && row[c] !== null && String(row[c]).trim() !== '') {
+                    const num = Number(String(row[c]).replace(/[^\d]/g, ''));
                     if (num >= 1 && num <= 60) extraidas.push(num);
                 }
             }
-            return extraidas;
+            if (extraidas.length >= 6) return extraidas.slice(0, 6);
+
+            // Varredura genérica de chaves que representem dezenas (ex.: b1..b6, dz1..dz6, etc.)
+            const chavesOrdenadas = Object.keys(row).sort();
+            const genericNums = [];
+            for (const chave of chavesOrdenadas) {
+                const chLower = chave.toLowerCase();
+                if (
+                    chLower.includes('concurso') ||
+                    chLower.includes('data') ||
+                    chLower.includes('id') ||
+                    chLower.includes('uf') ||
+                    chLower.includes('estado') ||
+                    chLower.includes('cidade') ||
+                    chLower.includes('premio') ||
+                    chLower.includes('ganhador') ||
+                    chLower.includes('arrecad')
+                ) {
+                    continue;
+                }
+                const v = row[chave];
+                if (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 60) {
+                    genericNums.push(v);
+                } else if (typeof v === 'string' && /^(0?[1-9]|[1-5][0-9]|60)$/.test(v.trim())) {
+                    genericNums.push(Number(v.trim()));
+                }
+            }
+            return genericNums.slice(0, 6);
         }
 
         function normalizarConcursosSupabase(rows) {
@@ -1318,13 +1469,22 @@
                 if (dz.length >= 6) {
                     let ufs = [];
                     if (Array.isArray(row.ufs)) ufs = row.ufs;
-                    else if (typeof row.uf === 'string' && row.uf.trim()) ufs = row.uf.split(/[,;/\s]+/).filter(Boolean);
-                    else if (typeof row.estados === 'string' && row.estados.trim()) ufs = row.estados.split(/[,;/\s]+/).filter(Boolean);
+                    else if (typeof row.uf === 'string' && row.uf.trim()) {
+                        ufs = row.uf.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
+                    } else if (typeof row.estados === 'string' && row.estados.trim()) {
+                        ufs = row.estados.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
+                    } else if (typeof row.cidades_ganhadoras === 'string' && row.cidades_ganhadoras.trim()) {
+                        ufs = row.cidades_ganhadoras.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
+                    }
+
+                    const concursoNum = row.concurso ?? row.numero ?? row.num_concurso ?? row.cod_concurso ?? row.id ?? '---';
+                    const dataSorteio = row.data ?? row.data_sorteio ?? row.dt_sorteio ?? row.dt_apuracao ?? row.data_apuracao ?? '--/--/----';
+
                     lista.push({
-                        concurso: row.concurso ?? row.numero ?? row.id ?? '---',
-                        data: row.data ?? row.data_sorteio ?? row.dt_apuracao ?? '--/--/----',
+                        concurso: concursoNum,
+                        data: dataSorteio,
                         dezenas: dz.slice(0, 6),
-                        ufs
+                        ufs: ufs.map(u => String(u).trim().toUpperCase())
                     });
                 }
             }
@@ -1576,19 +1736,46 @@
             return { data: todosRows, error: null };
         }
 
+        function exibirEstadoSemDadosSupabase(mensagem) {
+            document.getElementById('totalConcursosBadge').textContent = '0 concursos no banco';
+            document.getElementById('ultimoConcursoInfo').textContent = mensagem;
+            document.getElementById('listaQuentes').innerHTML = `<div class="dezena-pill"><span class="text-secondary">${mensagem}</span></div>`;
+            document.getElementById('listaFrias').innerHTML = `<div class="dezena-pill"><span class="text-secondary">${mensagem}</span></div>`;
+            document.getElementById('listaEstadosGanhadores').innerHTML = `<div class="dezena-pill"><span class="text-secondary">${mensagem}</span></div>`;
+            document.getElementById('listaExtras').innerHTML = `<li class="dezena-pill"><span>${mensagem}</span></li>`;
+        }
+
         async function inicializarSupabaseDados() {
-            popularEstatisticas(CONCURSOS_FALLBACK);
-            if (!window.supabase || typeof SUPABASE_CONFIG === 'undefined') {
+            if (!window.supabase || typeof SUPABASE_CONFIG === 'undefined' || !SUPABASE_CONFIG.URL || !SUPABASE_CONFIG.ANON_KEY) {
+                exibirEstadoSemDadosSupabase('Configuração do banco Supabase (config.js) não encontrada.');
                 renderizarShadowPix(null);
                 return;
             }
+
             try {
                 const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
 
-                const tabelasCandidatas = ['Concursos', 'concursos', 'Resultados', 'resultados', 'Sorteios', 'sorteios'];
+                const tabelasCandidatas = [
+                    'Concursos',
+                    'concursos',
+                    'Resultados',
+                    'resultados',
+                    'Sorteios',
+                    'sorteios',
+                    'Mega_Sena',
+                    'mega_sena'
+                ];
+
+                let carregouConcursos = false;
+                let ultimoErroTabela = '';
+
                 for (const tabela of tabelasCandidatas) {
                     const { data: rowsConcursos, error: errConcursos } = await buscarTodosSorteiosSupabase(sb, tabela);
-                    if (!errConcursos && Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
+                    if (errConcursos) {
+                        ultimoErroTabela = errConcursos.message || String(errConcursos);
+                        continue;
+                    }
+                    if (Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
                         const normalizados = normalizarConcursosSupabase(rowsConcursos);
                         if (normalizados.length > 0) {
                             normalizados.sort((a, b) => {
@@ -1600,9 +1787,18 @@
                                 return 0;
                             });
                             popularEstatisticas(normalizados);
+                            carregouConcursos = true;
                             break;
                         }
                     }
+                }
+
+                if (!carregouConcursos) {
+                    exibirEstadoSemDadosSupabase(
+                        ultimoErroTabela
+                            ? `Erro ao ler sorteios no Supabase: ${ultimoErroTabela}`
+                            : 'Nenhum sorteio encontrado nas tabelas do Supabase.'
+                    );
                 }
 
                 const { data: pixData } = await sb
@@ -1613,7 +1809,8 @@
                     .limit(1);
                 renderizarShadowPix(pixData?.[0] || null);
             } catch (err) {
-                console.warn('Supabase indisponível no modo preview local:', err);
+                console.error('Erro ao conectar/ler dados do Supabase:', err);
+                exibirEstadoSemDadosSupabase(`Falha na leitura do banco Supabase: ${err?.message || err}`);
                 renderizarShadowPix(null);
             }
         }

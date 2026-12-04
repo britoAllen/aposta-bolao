@@ -523,7 +523,7 @@
                     </span>
                     <h2 class="fw-bold fs-4 mb-2">Entre no Bolão da Mega-Sena da Virada</h2>
                     <p class="small mb-3" style="color: var(--text-muted);">
-                        Cada participação tem valor de <strong>R$ 50,00 (cinquenta reais)</strong>. As estatísticas abaixo são calculadas diretamente de dados oficiais da CAIXA.
+                        Cada participação tem valor de <strong>R$ 50,00 (cinquenta reais)</strong>. As estatísticas abaixo são calculadas diretamente de todos os sorteios registrados no banco de dados.
                     </p>
                     <div class="row g-2 small">
                         <div class="col-12 col-md-4">
@@ -1408,8 +1408,8 @@
             document.getElementById('listaExtras').innerHTML = `
                 <li class="dezena-pill"><span>Média histórica da soma das 6 dezenas:</span><strong>${mediaSoma}</strong></li>
                 <li class="dezena-pill"><span>Concursos com dezenas consecutivas:</span><strong>${totalConsecutivos} ocorrências</strong></li>
-                <li class="dezena-pill"><span>Dezena mais sorteada na Virada:</span><strong>${String(quentes[0].num).padStart(2, '0')} (${quentes[0].qtd}x)</strong></li>
-                <li class="dezena-pill"><span>Dezena menos sorteada na Virada:</span><strong>${String(frias[0].num).padStart(2, '0')} (${frias[0].qtd}x)</strong></li>
+                <li class="dezena-pill"><span>Dezena mais sorteada em todos os sorteios:</span><strong>${String(quentes[0].num).padStart(2, '0')} (${quentes[0].qtd}x)</strong></li>
+                <li class="dezena-pill"><span>Dezena menos sorteada em todos os sorteios:</span><strong>${String(frias[0].num).padStart(2, '0')} (${frias[0].qtd}x)</strong></li>
             `;
 
             if (window.Chart) {
@@ -1551,6 +1551,31 @@
             });
         }
 
+        async function buscarTodosSorteiosSupabase(sb, tabela) {
+            const todosRows = [];
+            const pageSize = 1000;
+            let from = 0;
+
+            while (true) {
+                const { data, error } = await sb
+                    .from(tabela)
+                    .select('*')
+                    .range(from, from + pageSize - 1);
+
+                if (error) {
+                    if (from === 0) return { data: null, error };
+                    break;
+                }
+                if (!Array.isArray(data) || data.length === 0) break;
+
+                todosRows.push(...data);
+                if (data.length < pageSize) break;
+                from += pageSize;
+            }
+
+            return { data: todosRows, error: null };
+        }
+
         async function inicializarSupabaseDados() {
             popularEstatisticas(CONCURSOS_FALLBACK);
             if (!window.supabase || typeof SUPABASE_CONFIG === 'undefined') {
@@ -1562,13 +1587,18 @@
 
                 const tabelasCandidatas = ['Concursos', 'concursos', 'Resultados', 'resultados', 'Sorteios', 'sorteios'];
                 for (const tabela of tabelasCandidatas) {
-                    const { data: rowsConcursos, error: errConcursos } = await sb
-                        .from(tabela)
-                        .select('*')
-                        .limit(500);
+                    const { data: rowsConcursos, error: errConcursos } = await buscarTodosSorteiosSupabase(sb, tabela);
                     if (!errConcursos && Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
                         const normalizados = normalizarConcursosSupabase(rowsConcursos);
                         if (normalizados.length > 0) {
+                            normalizados.sort((a, b) => {
+                                const numA = Number(a.concurso);
+                                const numB = Number(b.concurso);
+                                if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
+                                    return numB - numA;
+                                }
+                                return 0;
+                            });
                             popularEstatisticas(normalizados);
                             break;
                         }

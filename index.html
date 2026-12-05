@@ -234,6 +234,8 @@
         }
 
         .congrats-banner {
+            position: relative;
+            z-index: 2100;
             background: linear-gradient(135deg, var(--emerald-light) 0%, var(--amber-light) 100%);
             border: 1px solid #e6c582;
             color: var(--text-main);
@@ -475,7 +477,6 @@
 </head>
 <body>
 
-    <!-- Canvas de Confetes para comemoração quando há correspondência no JSON -->
     <canvas id="confettiCanvas"></canvas>
 
     <nav class="navbar navbar-custom sticky-top py-3">
@@ -764,7 +765,6 @@
                                         </span>
                                     </div>
 
-                                    <!-- Painel de resultado da conferência contra o JSON dos sorteios realizados -->
                                     <div id="simulationCheckResult" class="mt-3"></div>
                                 </div>
                             </div>
@@ -1069,7 +1069,6 @@
         Sistema de Gestão de Bolão & Estatísticas • ACB todos os direitos reservados
     </footer>
 
-    <!-- Notificação Toast -->
     <div id="toastBanner" class="toast-banner d-flex align-items-center gap-2">
         <i class="bi bi-info-circle-fill" style="color: var(--emerald-soft);"></i>
         <span id="toastMessage" class="small fw-medium">Mensagem</span>
@@ -1595,35 +1594,61 @@
             };
         }
 
+        function renderBolinhasConferencia(dezenas, destaqueSet = null) {
+            return (dezenas || []).map(d => {
+                const num = Number(d);
+                const label = String(num).padStart(2, '0');
+                const isHit = destaqueSet ? destaqueSet.has(num) : true;
+                const bg = isHit
+                    ? 'linear-gradient(145deg, #2b935e, #165c39)'
+                    : '#ebf2ed';
+                const fg = isHit ? '#ffffff' : '#5b6d62';
+                const border = isHit ? '#d4a024' : '#c8d6cd';
+                return `<span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold font-mono" style="width: 30px; height: 30px; font-size: 0.78rem; background: ${bg}; color: ${fg}; border: 1.5px solid ${border};">${label}</span>`;
+            }).join('');
+        }
+
         function exibirResultadoConferencia(resultado, celebrar = true) {
             const container = document.getElementById('simulationCheckResult');
             if (!container) return;
 
-            if (!resultado.valido) {
+            if (!resultado || !resultado.valido) {
                 container.innerHTML = `
                     <div class="alert alert-secondary py-2 px-3 mb-0 small">
-                        <i class="bi bi-info-circle me-1"></i> ${resultado.motivo}
+                        <i class="bi bi-info-circle me-1"></i> ${(resultado && resultado.motivo) || 'Não foi possível conferir o jogo.'}
                     </div>
                 `;
                 return;
             }
 
             const { qtdDezenas, bilhete, correspondenciasSena, correspondenciasQuina, correspondenciasQuadra } = resultado;
-            const bilheteFormatado = bilhete.map(d => String(d).padStart(2, '0')).join(' - ');
+            const setBilhete = new Set(bilhete);
 
             if (correspondenciasSena.length > 0) {
                 if (celebrar) {
-                    ConfettiCelebration.burst();
-                    playDrawChime(77);
+                    try { ConfettiCelebration.burst(); } catch (_) {}
                 }
 
-                const itensHtml = correspondenciasSena.map(m => {
-                    const ufsTxt = m.ufs && m.ufs.length ? ` • UFs: <strong>${m.ufs.join(', ')}</strong>` : '';
+                const cardsSorteios = correspondenciasSena.map(m => {
+                    const ufsBadge = m.ufs && m.ufs.length
+                        ? `<span class="badge ms-1" style="background: var(--emerald-light); color: var(--emerald-soft);">UFs: ${m.ufs.join(', ')}</span>`
+                        : '';
                     return `
-                        <li class="mb-1">
-                            <strong>Concurso ${m.concurso}</strong> (${m.data})${ufsTxt} —
-                            Dezenas sorteadas: <span class="font-mono fw-bold" style="color: var(--emerald-soft);">${m.dezenasOficiais.map(n => String(n).padStart(2, '0')).join(' - ')}</span>
-                        </li>
+                        <div class="p-2 px-3 rounded-3 bg-white border mb-2" style="border-color: #d6e1da !important;">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                <div class="small fw-bold" style="color: var(--text-main);">
+                                    <i class="bi bi-trophy-fill me-1" style="color: var(--amber-soft);"></i>
+                                    Concurso <span class="font-mono" style="color: var(--emerald-soft);">${m.concurso}</span>
+                                    <span class="fw-normal ms-1" style="color: var(--text-muted);">(${m.data || 'Data não informada'})</span>
+                                    ${ufsBadge}
+                                </div>
+                                <span class="badge rounded-pill" style="background: var(--emerald-soft); color: #fff;">6 de 6 dezenas</span>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-1">
+                                <span class="small me-1" style="color: var(--text-muted);">Dezenas sorteadas:</span>
+                                ${renderBolinhasConferencia(m.dezenasOficiais, setBilhete)}
+                            </div>
+                        </div>
                     `;
                 }).join('');
 
@@ -1631,49 +1656,66 @@
                     <div class="congrats-banner">
                         <div class="d-flex align-items-center gap-2 mb-1">
                             <i class="bi bi-stars fs-4" style="color: var(--amber-soft);"></i>
-                            <h4 class="h6 fw-extrabold mb-0" style="color: var(--amber-dark);">
-                                PARABÉNS! SEU JOGO DE ${qtdDezenas} DEZENAS ACERTOU A SENA EM SORTEIO DO JSON!
+                            <h4 class="h6 fw-bold mb-0" style="color: var(--amber-dark);">
+                                PARABÉNS! SEU JOGO DE ${qtdDezenas} DEZENAS CORRESPONDEU À SENA!
                             </h4>
                         </div>
-                        <p class="small mb-2">
-                            O bilhete simulado <span class="font-mono fw-bold" style="color: var(--emerald-soft);">[${bilheteFormatado}]</span> contém todas as 6 dezenas de <strong>${correspondenciasSena.length}</strong> ${correspondenciasSena.length === 1 ? 'concurso realizado' : 'concursos realizados'}:
+                        <p class="small mb-2" style="color: var(--text-main);">
+                            As 6 dezenas sorteadas apareceram no seu bilhete simulado em <strong>${correspondenciasSena.length}</strong> ${correspondenciasSena.length === 1 ? 'sorteio registrado no JSON' : 'sorteios registrados no JSON'}:
                         </p>
-                        <ul class="small mb-0 ps-3">${itensHtml}</ul>
+                        <div class="mb-2">
+                            <div class="small fw-semibold mb-1" style="color: var(--text-muted);">Seu bilhete simulado (${qtdDezenas} dezenas):</div>
+                            <div class="d-flex flex-wrap gap-1">${renderBolinhasConferencia(bilhete, null)}</div>
+                        </div>
+                        ${cardsSorteios}
                     </div>
                 `;
+                container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 return;
             }
 
             if (correspondenciasQuina.length > 0 || correspondenciasQuadra.length > 0) {
-                const quinaHtml = correspondenciasQuina.slice(0, 3).map(m => `
-                    <li><strong>Concurso ${m.concurso}</strong> (${m.data}) — <strong>5 acertos</strong>: <span class="font-mono fw-bold" style="color: var(--emerald-soft);">${m.dezenasAcertadas.map(n => String(n).padStart(2, '0')).join(' - ')}</span></li>
+                const quinaHtml = correspondenciasQuina.slice(0, 4).map(m => `
+                    <div class="p-2 rounded-3 bg-white border mb-2" style="border-color: #d6e1da !important;">
+                        <div class="small fw-bold mb-1">
+                            Concurso <span class="font-mono" style="color: var(--emerald-soft);">${m.concurso}</span> (${m.data}) — <span style="color: var(--amber-soft);">Quina (5 acertos)</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-1">${renderBolinhasConferencia(m.dezenasOficiais, setBilhete)}</div>
+                    </div>
                 `).join('');
 
-                const quadraHtml = correspondenciasQuadra.slice(0, 3).map(m => `
-                    <li><strong>Concurso ${m.concurso}</strong> (${m.data}) — <strong>4 acertos</strong>: <span class="font-mono fw-semibold" style="color: var(--text-main);">${m.dezenasAcertadas.map(n => String(n).padStart(2, '0')).join(' - ')}</span></li>
+                const quadraHtml = correspondenciasQuadra.slice(0, 4).map(m => `
+                    <div class="p-2 rounded-3 bg-white border mb-2" style="border-color: #d6e1da !important;">
+                        <div class="small fw-bold mb-1">
+                            Concurso <span class="font-mono" style="color: var(--emerald-soft);">${m.concurso}</span> (${m.data}) — <span style="color: var(--emerald-soft);">Quadra (4 acertos)</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-1">${renderBolinhasConferencia(m.dezenasOficiais, setBilhete)}</div>
+                    </div>
                 `).join('');
 
                 container.innerHTML = `
                     <div class="p-3 rounded-3 border" style="background: var(--emerald-light); border-color: #b8d8c7 !important; color: var(--text-main);">
                         <div class="small fw-bold mb-1" style="color: var(--emerald-soft);">
-                            <i class="bi bi-check2-circle me-1"></i> Conferência concluída (${qtdDezenas} dezenas): Nenhuma Sena exata, mas houve aproximações no JSON!
+                            <i class="bi bi-check2-circle me-1"></i> Conferência concluída (${qtdDezenas} dezenas): Houve correspondências parciais no JSON!
                         </div>
-                        <div class="small mb-1" style="color: var(--text-muted);">
-                            Quinas (5 acertos): <strong style="color: var(--text-main);">${correspondenciasQuina.length}</strong> • Quadras (4 acertos): <strong style="color: var(--text-main);">${correspondenciasQuadra.length}</strong>
+                        <div class="small mb-2" style="color: var(--text-muted);">
+                            Senas: <strong>0</strong> • Quinas (5 acertos): <strong>${correspondenciasQuina.length}</strong> • Quadras (4 acertos): <strong>${correspondenciasQuadra.length}</strong>
                         </div>
-                        <ul class="small mb-0 ps-3">
-                            ${quinaHtml}
-                            ${quadraHtml}
-                        </ul>
+                        ${quinaHtml}
+                        ${quadraHtml}
                     </div>
                 `;
+                container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 return;
             }
 
             container.innerHTML = `
-                <div class="p-2 px-3 rounded-3 border small" style="background: var(--surface-tint); border-color: var(--border-soft) !important; color: var(--text-muted);">
-                    <i class="bi bi-search me-1" style="color: var(--emerald-soft);"></i>
-                    Bilhete de <strong>${qtdDezenas} dezenas</strong> <span class="font-mono fw-semibold" style="color: var(--text-main);">[${bilheteFormatado}]</span> conferido contra <strong>${sorteiosRealizadosJSON.length}</strong> sorteios do JSON: sem correspondência de Sena, Quina ou Quadra.
+                <div class="p-3 rounded-3 border small" style="background: var(--surface-tint); border-color: var(--border-soft) !important; color: var(--text-muted);">
+                    <div class="mb-2">
+                        <i class="bi bi-search me-1" style="color: var(--emerald-soft);"></i>
+                        Bilhete de <strong>${qtdDezenas} dezenas</strong> conferido contra <strong>${sorteiosRealizadosJSON.length}</strong> sorteios do JSON: sem correspondência exata de Sena, Quina ou Quadra.
+                    </div>
+                    <div class="d-flex flex-wrap gap-1">${renderBolinhasConferencia(bilhete, null)}</div>
                 </div>
             `;
         }
@@ -2112,7 +2154,6 @@
                 SUBSTEPS: 8
             };
 
-            // Paleta harmonizada em tons de esmeralda, âmbar/dourado, azul-petróleo e terracota
             const DECADE_PALETTES = [
                 { main: '#2b935e', dark: '#165c39', light: '#d8f3e5', band: '#124a2e' },
                 { main: '#d4941a', dark: '#8f5e08', light: '#fef0c7', band: '#734b05' },

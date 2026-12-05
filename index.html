@@ -1169,6 +1169,8 @@
             20: { valor: 232560.00, sena: 1292,     quina: 81,     quadra: 13 }
         };
 
+        const UFS_BRASIL_REGEX = /\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/g;
+
         const sliderDezenas = document.getElementById('sliderDezenas');
         if (sliderDezenas) {
             sliderDezenas.addEventListener('input', () => {
@@ -1227,7 +1229,6 @@
                 }
             }
 
-            // Busca flexível por qualquer coluna da planilha .csv que contenha "ganhador" e "6" (ou "sena")
             for (const [k, v] of Object.entries(row)) {
                 const kNorm = k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
                 if ((kNorm.includes('ganhador') && (kNorm.includes('6') || kNorm.includes('sena'))) || kNorm === 'ganhadores') {
@@ -1317,10 +1318,40 @@
             return genericNums.slice(0, 6);
         }
 
+        function normalizarUfsDoRegistro(row) {
+            const setUfs = new Set();
+
+            // 1. Prioriza o vetor limpo "ufs" gerado na conversão para JSON
+            if (Array.isArray(row.ufs)) {
+                row.ufs.forEach(item => {
+                    const matches = String(item).toUpperCase().match(UFS_BRASIL_REGEX) || [];
+                    matches.forEach(uf => setUfs.add(uf));
+                });
+            }
+
+            // 2. Lê também o vetor "cidades_uf" caso exista
+            if (Array.isArray(row.cidades_uf)) {
+                row.cidades_uf.forEach(item => {
+                    const matches = String(item).toUpperCase().match(UFS_BRASIL_REGEX) || [];
+                    matches.forEach(uf => setUfs.add(uf));
+                });
+            }
+
+            // 3. Fallback para campos textuais originais da planilha ("Cidade / UF", etc.)
+            if (setUfs.size === 0) {
+                const campoUfBruto = row['Cidade / UF'] ?? row.cidade_uf ?? row.uf ?? row.estados ?? row.cidades_ganhadoras ?? '';
+                if (typeof campoUfBruto === 'string' && campoUfBruto.trim()) {
+                    const matches = campoUfBruto.toUpperCase().match(UFS_BRASIL_REGEX) || [];
+                    matches.forEach(uf => setUfs.add(uf));
+                }
+            }
+
+            return [...setUfs];
+        }
+
         function normalizarConcursosSupabase(rows) {
             if (!Array.isArray(rows) || !rows.length) return [];
 
-            // Desempacota caso a tabela salve o array JSON dentro da coluna "Sorteios"
             let registrosPlanos = [];
             for (const row of rows) {
                 if (Array.isArray(row?.Sorteios)) {
@@ -1336,18 +1367,7 @@
             for (const row of registrosPlanos) {
                 const dz = extrairDezenasDeRegistro(row);
                 if (dz.length >= 6) {
-                    let ufs = [];
-                    if (Array.isArray(row.cidades_uf) && row.cidades_uf.length > 0) {
-                        ufs = row.cidades_uf;
-                    } else if (Array.isArray(row.ufs) && row.ufs.length > 0) {
-                        ufs = row.ufs;
-                    } else {
-                        const campoUfBruto = row['Cidade / UF'] ?? row.cidade_uf ?? row.uf ?? row.estados ?? row.cidades_ganhadoras ?? '';
-                        if (typeof campoUfBruto === 'string' && campoUfBruto.trim()) {
-                            ufs = campoUfBruto.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
-                        }
-                    }
-
+                    const ufs = normalizarUfsDoRegistro(row);
                     const concursoNum = row.Concurso ?? row.concurso ?? row.numero ?? row.num_concurso ?? row.cod_concurso ?? row.id ?? '---';
                     const dataSorteio = row['Data do Sorteio'] ?? row.data_do_sorteio ?? row.data ?? row.data_sorteio ?? row.dt_sorteio ?? row.dt_apuracao ?? '--/--/----';
                     const ganhadores6 = extrairGanhadores6Acertos(row);
@@ -1356,7 +1376,7 @@
                         concurso: concursoNum,
                         data: dataSorteio,
                         dezenas: dz.slice(0, 6),
-                        ufs: ufs.map(u => String(u).trim().toUpperCase()),
+                        ufs,
                         ganhadores6
                     });
                 }
@@ -1373,7 +1393,6 @@
                 .map(d => `<span class="mega-ball">${String(d).padStart(2, '0')}</span>`)
                 .join('');
 
-            // Exibição baseada exclusivamente no campo "Ganhadores 6 acertos"
             const qtdGanhadores6 = Number(ultimo.ganhadores6 || 0);
             const infoEl = document.getElementById('ultimoConcursoInfo');
             if (infoEl) {
@@ -1421,9 +1440,10 @@
                 else if (soma <= 240) faixasSoma['211 a 240']++;
                 else faixasSoma['Acima de 240']++;
 
-                (c.ufs || []).forEach(uf => {
-                    const cleanUf = String(uf).trim().toUpperCase();
-                    if (cleanUf) ufsCount[cleanUf] = (ufsCount[cleanUf] || 0) + 1;
+                // Contabiliza todos os estados separados no vetor c.ufs (ex.: ["RN", "SP"])
+                const ufsUnicasSorteio = [...new Set((c.ufs || []).map(u => String(u).trim().toUpperCase()).filter(Boolean))];
+                ufsUnicasSorteio.forEach(cleanUf => {
+                    ufsCount[cleanUf] = (ufsCount[cleanUf] || 0) + 1;
                 });
             });
 
@@ -1452,12 +1472,12 @@
                 `).join('');
             }
 
-            const topUfs = Object.entries(ufsCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const topUfs = Object.entries(ufsCount).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
             document.getElementById('listaEstadosGanhadores').innerHTML = topUfs.length
                 ? topUfs.map(([uf, qtd]) => `
                     <div class="dezena-pill">
                         <span class="fw-bold"><i class="bi bi-award-fill text-warning me-1"></i> ${uf}</span>
-                        <span class="badge bg-success">${qtd} ${qtd === 1 ? 'prêmio' : 'prêmios'}</span>
+                        <span class="badge bg-success">${qtd} ${qtd === 1 ? 'sorteio' : 'sorteios'}</span>
                     </div>
                 `).join('')
                 : `<div class="dezena-pill"><span class="text-secondary">Sem registros de UFs na base</span></div>`;
@@ -1653,7 +1673,6 @@
         }
 
         async function inicializarSupabaseDados() {
-            // Preenche imediatamente com os dados oficiais de fallback para nunca deixar os cards vazios
             ordenarEPopularConcursos([...CONCURSOS_FALLBACK]);
 
             if (!window.supabase || typeof SUPABASE_CONFIG === 'undefined' || !SUPABASE_CONFIG.URL || !SUPABASE_CONFIG.ANON_KEY) {

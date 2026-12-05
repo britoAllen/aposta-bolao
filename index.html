@@ -511,47 +511,11 @@
                     <div class="mt-3 small fw-semibold" style="color: var(--amber-soft);" id="ultimoConcursoInfo">
                         Carregando histórico oficial dos sorteios...
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="participation-banner mb-5">
-            <div class="row g-4 align-items-center">
-                <div class="col-12 col-lg-8">
-                    <span class="badge rounded-pill px-3 py-2 mb-2" style="background: var(--emerald-light); color: var(--emerald-soft);">
-                        <i class="bi bi-info-circle-fill me-1"></i> Como Funciona a Participação
-                    </span>
-                    <h2 class="fw-bold fs-4 mb-2">Entre no Bolão da Mega-Sena da Virada</h2>
-                    <p class="small mb-3" style="color: var(--text-muted);">
-                        Cada participação tem valor de <strong>R$ 50,00 (cinquenta reais)</strong>. As estatísticas abaixo são calculadas diretamente de todos os sorteios registrados no banco de dados.
-                    </p>
-                    <div class="row g-2 small">
-                        <div class="col-12 col-md-4">
-                            <div class="step-pill">
-                                <div class="fw-bold mb-1" style="color: var(--emerald-soft);"><i class="bi bi-1-circle-fill me-1"></i> Confira o PIX</div>
-                                <span style="color: var(--text-muted);">Escaneie o QR Code com o valor já preenchido no app do banco.</span>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="step-pill">
-                                <div class="fw-bold mb-1" style="color: var(--emerald-soft);"><i class="bi bi-2-circle-fill me-1"></i> Copie a Chave</div>
-                                <span style="color: var(--text-muted);">Ou use o botão de cópia protegida da chave PIX ativa.</span>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                            <div class="step-pill">
-                                <div class="fw-bold mb-1" style="color: var(--emerald-soft);"><i class="bi bi-3-circle-fill me-1"></i> Acompanhe os Dados</div>
-                                <span style="color: var(--text-muted);">Consulte probabilidades, frequências e dezenas quentes/frias.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-12 col-lg-4">
-                    <div class="quota-highlight">
-                        <div class="small text-uppercase fw-bold">Valor da Participação</div>
-                        <div class="display-6 fw-bold my-1" id="bannerValorPix">R$ 50,00</div>
-                        <div class="small fw-semibold">configurado no painel PIX</div>
+                    <div class="mt-2 d-none" id="boxUploadCsvFallback">
+                        <label for="inputCsvManual" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold">
+                            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Carregar planilha CSV dos sorteios
+                        </label>
+                        <input type="file" id="inputCsvManual" accept=".csv,.txt" class="d-none">
                     </div>
                 </div>
             </div>
@@ -1773,6 +1737,20 @@
             }
         }
 
+        function ordenarEPopularConcursos(lista) {
+            lista.sort((a, b) => {
+                const numA = Number(a.concurso);
+                const numB = Number(b.concurso);
+                if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
+                    return numB - numA;
+                }
+                return 0;
+            });
+            popularEstatisticas(lista);
+            const boxUpload = document.getElementById('boxUploadCsvFallback');
+            if (boxUpload) boxUpload.classList.add('d-none');
+        }
+
         async function inicializarSupabaseDados() {
             if (!window.supabase || typeof SUPABASE_CONFIG === 'undefined' || !SUPABASE_CONFIG.URL || !SUPABASE_CONFIG.ANON_KEY) {
                 exibirEstadoSemDadosSupabase('Configuração do banco Supabase (config.js) não encontrada.');
@@ -1783,55 +1761,28 @@
             try {
                 const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
 
-                const tabelasDescobertas = await descobrirTabelasRestSupabase();
-                const tabelasFixas = [
-                    'Mega-Sena',
-                    'Mega_Sena',
-                    'MegaSena',
-                    'megasena',
-                    'Concursos',
-                    'concursos',
-                    'Resultados',
-                    'resultados',
-                    'Sorteios',
-                    'sorteios',
-                    'Historico_Mega',
-                    'historico_mega'
-                ];
-                const tabelasCandidatas = [...new Set([...tabelasDescobertas, ...tabelasFixas])];
+                const { data: rowsConcursos, error: errConcursos } = await buscarTodosSorteiosSupabase(sb, 'Config_Sorteios');
 
-                let carregouConcursos = false;
-                let ultimoErroTabela = '';
-
-                for (const tabela of tabelasCandidatas) {
-                    const { data: rowsConcursos, error: errConcursos } = await buscarTodosSorteiosSupabase(sb, tabela);
-                    if (errConcursos) {
-                        ultimoErroTabela = errConcursos.message || String(errConcursos);
-                        continue;
+                if (errConcursos) {
+                    exibirEstadoSemDadosSupabase(`Erro ao acessar a tabela "Config_Sorteios": ${errConcursos.message || errConcursos}`);
+                } else if (Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
+                    const normalizados = normalizarConcursosSupabase(rowsConcursos);
+                    if (normalizados.length > 0) {
+                        normalizados.sort((a, b) => {
+                            const numA = Number(a.concurso);
+                            const numB = Number(b.concurso);
+                            if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
+                                return numB - numA;
+                            }
+                            return 0;
+                        });
+                        popularEstatisticas(normalizados);
+                    } else {
+                        const colunasEncontradas = Object.keys(rowsConcursos[0]).join(', ');
+                        exibirEstadoSemDadosSupabase(`Registros lidos em "Config_Sorteios", mas as 6 dezenas não foram identificadas. Colunas encontradas: ${colunasEncontradas}`);
                     }
-                    if (Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
-                        const normalizados = normalizarConcursosSupabase(rowsConcursos);
-                        if (normalizados.length > 0) {
-                            normalizados.sort((a, b) => {
-                                const numA = Number(a.concurso);
-                                const numB = Number(b.concurso);
-                                if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
-                                    return numB - numA;
-                                }
-                                return 0;
-                            });
-                            popularEstatisticas(normalizados);
-                            carregouConcursos = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (!carregouConcursos) {
-                    const listaVisivel = tabelasDescobertas.length
-                        ? `Tabelas encontradas no schema: ${tabelasDescobertas.join(', ')}.`
-                        : (ultimoErroTabela ? `Detalhe: ${ultimoErroTabela}` : 'Verifique as políticas RLS (SELECT público) da tabela de sorteios no Supabase.');
-                    exibirEstadoSemDadosSupabase(`Nenhum sorteio encontrado no Supabase. ${listaVisivel}`);
+                } else {
+                    exibirEstadoSemDadosSupabase('Nenhum sorteio encontrado na tabela "Config_Sorteios" (verifique se há registros ou política RLS de SELECT).');
                 }
 
                 const { data: pixData } = await sb
@@ -1846,6 +1797,24 @@
                 exibirEstadoSemDadosSupabase(`Falha na leitura do banco Supabase: ${err?.message || err}`);
                 renderizarShadowPix(null);
             }
+        }
+
+        const inputCsvManual = document.getElementById('inputCsvManual');
+        if (inputCsvManual) {
+            inputCsvManual.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const parsed = parseTextoCsvConcursos(String(ev.target?.result || ''));
+                    if (parsed.length > 0) {
+                        ordenarEPopularConcursos(parsed);
+                    } else {
+                        exibirEstadoSemDadosSupabase('Não foi possível identificar as 6 dezenas no arquivo CSV selecionado.');
+                    }
+                };
+                reader.readAsText(file, 'UTF-8');
+            });
         }
 
         const observerPix = new MutationObserver(() => {

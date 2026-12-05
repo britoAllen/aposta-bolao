@@ -1419,6 +1419,7 @@
             }
 
             const cols = [
+                'Bola1', 'Bola2', 'Bola3', 'Bola4', 'Bola5', 'Bola6',
                 'bola1', 'bola2', 'bola3', 'bola4', 'bola5', 'bola6',
                 'd1', 'd2', 'd3', 'd4', 'd5', 'd6',
                 'dezena1', 'dezena2', 'dezena3', 'dezena4', 'dezena5', 'dezena6',
@@ -1433,7 +1434,7 @@
             }
             if (extraidas.length >= 6) return extraidas.slice(0, 6);
 
-            // Varredura genérica de chaves que representem dezenas (ex.: b1..b6, dz1..dz6, etc.)
+            // Varredura genérica de chaves que representem dezenas (case-insensitive)
             const chavesOrdenadas = Object.keys(row).sort();
             const genericNums = [];
             for (const chave of chavesOrdenadas) {
@@ -1446,8 +1447,13 @@
                     chLower.includes('estado') ||
                     chLower.includes('cidade') ||
                     chLower.includes('premio') ||
+                    chLower.includes('prêmio') ||
                     chLower.includes('ganhador') ||
-                    chLower.includes('arrecad')
+                    chLower.includes('arrecad') ||
+                    chLower.includes('rateio') ||
+                    chLower.includes('acumulado') ||
+                    chLower.includes('estimativa') ||
+                    chLower.includes('acertos')
                 ) {
                     continue;
                 }
@@ -1468,17 +1474,19 @@
                 const dz = extrairDezenasDeRegistro(row);
                 if (dz.length >= 6) {
                     let ufs = [];
-                    if (Array.isArray(row.ufs)) ufs = row.ufs;
-                    else if (typeof row.uf === 'string' && row.uf.trim()) {
-                        ufs = row.uf.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
-                    } else if (typeof row.estados === 'string' && row.estados.trim()) {
-                        ufs = row.estados.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
-                    } else if (typeof row.cidades_ganhadoras === 'string' && row.cidades_ganhadoras.trim()) {
-                        ufs = row.cidades_ganhadoras.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
+                    if (Array.isArray(row.cidades_uf) && row.cidades_uf.length > 0) {
+                        ufs = row.cidades_uf;
+                    } else if (Array.isArray(row.ufs) && row.ufs.length > 0) {
+                        ufs = row.ufs;
+                    } else {
+                        const campoUfBruto = row['Cidade / UF'] ?? row.cidade_uf ?? row.uf ?? row.estados ?? row.cidades_ganhadoras ?? '';
+                        if (typeof campoUfBruto === 'string' && campoUfBruto.trim()) {
+                            ufs = campoUfBruto.match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
+                        }
                     }
 
-                    const concursoNum = row.concurso ?? row.numero ?? row.num_concurso ?? row.cod_concurso ?? row.id ?? '---';
-                    const dataSorteio = row.data ?? row.data_sorteio ?? row.dt_sorteio ?? row.dt_apuracao ?? row.data_apuracao ?? '--/--/----';
+                    const concursoNum = row.Concurso ?? row.concurso ?? row.numero ?? row.num_concurso ?? row.cod_concurso ?? row.id ?? '---';
+                    const dataSorteio = row['Data do Sorteio'] ?? row.data_do_sorteio ?? row.data ?? row.data_sorteio ?? row.dt_sorteio ?? row.dt_apuracao ?? '--/--/----';
 
                     lista.push({
                         concurso: concursoNum,
@@ -1723,13 +1731,16 @@
                     .range(from, from + pageSize - 1);
 
                 if (error) {
-                    if (from === 0) return { data: null, error };
+                    return { data: null, error };
+                }
+                if (!Array.isArray(data) || data.length === 0) {
                     break;
                 }
-                if (!Array.isArray(data) || data.length === 0) break;
 
                 todosRows.push(...data);
-                if (data.length < pageSize) break;
+                if (data.length < pageSize) {
+                    break;
+                }
                 from += pageSize;
             }
 
@@ -1737,12 +1748,29 @@
         }
 
         function exibirEstadoSemDadosSupabase(mensagem) {
-            document.getElementById('totalConcursosBadge').textContent = '0 concursos no banco';
-            document.getElementById('ultimoConcursoInfo').textContent = mensagem;
-            document.getElementById('listaQuentes').innerHTML = `<div class="dezena-pill"><span class="text-secondary">${mensagem}</span></div>`;
-            document.getElementById('listaFrias').innerHTML = `<div class="dezena-pill"><span class="text-secondary">${mensagem}</span></div>`;
-            document.getElementById('listaEstadosGanhadores').innerHTML = `<div class="dezena-pill"><span class="text-secondary">${mensagem}</span></div>`;
-            document.getElementById('listaExtras').innerHTML = `<li class="dezena-pill"><span>${mensagem}</span></li>`;
+            const infoEl = document.getElementById('ultimoConcursoInfo');
+            const badgeEl = document.getElementById('totalConcursosBadge');
+            if (infoEl) infoEl.textContent = mensagem;
+            if (badgeEl) badgeEl.textContent = '0 concursos analisados';
+        }
+
+        async function descobrirTabelasRestSupabase() {
+            try {
+                const resp = await fetch(`${SUPABASE_CONFIG.URL.replace(/\/$/, '')}/rest/v1/`, {
+                    headers: {
+                        apikey: SUPABASE_CONFIG.ANON_KEY,
+                        Authorization: `Bearer ${SUPABASE_CONFIG.ANON_KEY}`
+                    }
+                });
+                if (!resp.ok) return [];
+                const spec = await resp.json();
+                const paths = Object.keys(spec?.paths || {});
+                return paths
+                    .map(p => p.replace(/^\//, ''))
+                    .filter(name => name && !name.startsWith('rpc/') && name !== 'Config_Pix');
+            } catch (_) {
+                return [];
+            }
         }
 
         async function inicializarSupabaseDados() {
@@ -1755,16 +1783,22 @@
             try {
                 const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
 
-                const tabelasCandidatas = [
+                const tabelasDescobertas = await descobrirTabelasRestSupabase();
+                const tabelasFixas = [
+                    'Mega-Sena',
+                    'Mega_Sena',
+                    'MegaSena',
+                    'megasena',
                     'Concursos',
                     'concursos',
                     'Resultados',
                     'resultados',
                     'Sorteios',
                     'sorteios',
-                    'Mega_Sena',
-                    'mega_sena'
+                    'Historico_Mega',
+                    'historico_mega'
                 ];
+                const tabelasCandidatas = [...new Set([...tabelasDescobertas, ...tabelasFixas])];
 
                 let carregouConcursos = false;
                 let ultimoErroTabela = '';
@@ -1794,11 +1828,10 @@
                 }
 
                 if (!carregouConcursos) {
-                    exibirEstadoSemDadosSupabase(
-                        ultimoErroTabela
-                            ? `Erro ao ler sorteios no Supabase: ${ultimoErroTabela}`
-                            : 'Nenhum sorteio encontrado nas tabelas do Supabase.'
-                    );
+                    const listaVisivel = tabelasDescobertas.length
+                        ? `Tabelas encontradas no schema: ${tabelasDescobertas.join(', ')}.`
+                        : (ultimoErroTabela ? `Detalhe: ${ultimoErroTabela}` : 'Verifique as políticas RLS (SELECT público) da tabela de sorteios no Supabase.');
+                    exibirEstadoSemDadosSupabase(`Nenhum sorteio encontrado no Supabase. ${listaVisivel}`);
                 }
 
                 const { data: pixData } = await sb

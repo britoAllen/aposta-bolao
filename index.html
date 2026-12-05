@@ -3,16 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1f7a4c">
     <title>Mega da Virada - R$ 1 Bilhão | Bolão Oficial</title>
 
+    <!-- Bootstrap 5.3 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 
+    <!-- Supabase, Chart.js & QRCode.js -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-    <script src="config.js"></script>
+
+    <!-- Configuração Supabase (embutida com fallback para config.js externo no GitHub) -->
+    <script>
+        window.SUPABASE_CONFIG = window.SUPABASE_CONFIG || {
+            URL: "https://ccbloukgzddbgydgvsuy.supabase.co",
+            ANON_KEY: "sb_publishable_l-Z78lyObvlGFpgWwiXqeA_aIHLB-3n"
+        };
+    </script>
 
     <style>
         :root {
@@ -22,6 +33,7 @@
             --text-main: #1d2c23;
             --text-muted: #5b6d62;
             --emerald-soft: #1f7a4c;
+            --emerald-dark: #155936;
             --emerald-light: #e3f1ea;
             --amber-soft: #b57910;
             --amber-light: #fdf4e2;
@@ -32,6 +44,10 @@
             --sim-accent-cyan: #38bdf8;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background: linear-gradient(180deg, #eef4f0 0%, #f6f4ed 55%, #f2f6f3 100%);
             color: var(--text-main);
@@ -39,9 +55,11 @@
             overflow-x: hidden;
         }
 
+        /* Navbar */
         .navbar-custom {
-            background: rgba(252, 253, 251, 0.92);
-            backdrop-filter: blur(10px);
+            background: rgba(252, 253, 251, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-soft);
         }
 
@@ -49,16 +67,17 @@
             font-weight: 900;
             letter-spacing: -0.5px;
             color: var(--emerald-soft);
-            font-size: 1.35rem;
+            font-size: clamp(1.05rem, 2.8vw, 1.35rem);
         }
 
+        /* Hero Section */
         .hero-box {
             position: relative;
             border-radius: 22px;
             overflow: hidden;
             border: 1px solid var(--border-soft);
             box-shadow: 0 12px 30px rgba(29, 44, 35, 0.07);
-            min-height: 510px;
+            min-height: 520px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -67,8 +86,7 @@
 
         #rainCanvas {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             z-index: 1;
@@ -80,7 +98,8 @@
             z-index: 2;
             text-align: center;
             padding: 2rem 1rem;
-            max-width: 840px;
+            max-width: 860px;
+            width: 100%;
         }
 
         .prize-badge {
@@ -91,22 +110,23 @@
             padding: 6px 16px;
             border-radius: 50px;
             font-weight: 800;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 1.2px;
             margin-bottom: 0.85rem;
         }
 
         .prize-value {
-            font-size: clamp(2rem, 5.8vw, 4.1rem);
+            font-size: clamp(1.85rem, 5.8vw, 4.1rem);
             font-weight: 900;
             line-height: 1.08;
             color: var(--emerald-soft);
-            margin: 0.4rem 0;
+            margin: 0.35rem 0;
+            letter-spacing: -0.02em;
         }
 
         .last-draw-card {
-            background: rgba(252, 253, 251, 0.92);
+            background: rgba(252, 253, 251, 0.94);
             backdrop-filter: blur(8px);
             border: 1px solid var(--border-soft);
             border-radius: 16px;
@@ -116,13 +136,13 @@
         }
 
         .mega-ball {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             border-radius: 50%;
             background: linear-gradient(145deg, #2b935e, #196940);
             color: #ffffff;
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -131,6 +151,15 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
+        @media (max-width: 400px) {
+            .mega-ball {
+                width: 39px;
+                height: 39px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Cards & Panels */
         .stat-card {
             background: var(--surface-card);
             border: 1px solid var(--border-soft);
@@ -142,7 +171,7 @@
         }
 
         .stat-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             box-shadow: 0 12px 26px rgba(29, 44, 35, 0.08);
         }
 
@@ -158,41 +187,15 @@
             padding-bottom: 0.6rem;
         }
 
-        .participation-banner {
-            background: var(--surface-card);
-            border: 1px solid var(--border-soft);
-            border-left: 5px solid var(--emerald-soft);
-            border-radius: 18px;
-            padding: 1.5rem;
-            box-shadow: 0 6px 20px rgba(29, 44, 35, 0.04);
-        }
-
-        .quota-highlight {
-            background: var(--amber-light);
-            border: 1px solid #e6c582;
-            color: var(--amber-soft);
-            border-radius: 14px;
-            padding: 0.9rem 1.2rem;
-            text-align: center;
-        }
-
-        .step-pill {
-            background: var(--surface-tint);
-            border: 1px solid var(--border-soft);
-            border-radius: 12px;
-            padding: 0.85rem 1rem;
-            height: 100%;
-        }
-
         .dezena-pill {
             display: flex;
             align-items: center;
             justify-content: space-between;
             background: var(--surface-tint);
-            padding: 6px 12px;
+            padding: 7px 12px;
             border-radius: 10px;
             margin-bottom: 6px;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
         }
 
         .dezena-num-hot {
@@ -225,15 +228,17 @@
             color: #ffffff;
             font-weight: 800;
             border: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
         .btn-soft-gold:hover {
             background-color: #97640b;
             color: #ffffff;
+            transform: translateY(-1px);
         }
 
         /* =====================================================================
-           JANELA DO SIMULADOR DE GLOBO SORTEADOR (ANTES DO PIX)
+           JANELA DO SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO
            ===================================================================== */
         .sim-window-frame {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -286,8 +291,8 @@
             position: relative;
             width: 100%;
             aspect-ratio: 1 / 1;
-            max-width: 540px;
-            max-height: 540px;
+            max-width: 520px;
+            max-height: 520px;
             margin: 0 auto;
             border-radius: 1rem;
             background: radial-gradient(circle at 50% 42%, #13213d 0%, #09101f 75%, #050811 100%);
@@ -371,7 +376,7 @@
         }
 
         .sim-window-frame .telemetry-label {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #94a3b8;
@@ -379,7 +384,7 @@
 
         .sim-window-frame .telemetry-val {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             color: #f8fafc;
         }
@@ -420,32 +425,53 @@
             right: 12px;
             display: flex;
             justify-content: space-between;
+            gap: 6px;
             pointer-events: none;
             z-index: 5;
         }
 
         .sim-window-frame .hud-pill {
-            background: rgba(7, 11, 20, 0.72);
+            background: rgba(7, 11, 20, 0.78);
             backdrop-filter: blur(6px);
             border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 0.6rem;
             padding: 0.3rem 0.65rem;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             color: #cbd5e1;
         }
 
+        /* Dropzone de Comprovante */
+        .dropzone-comprovante {
+            border: 2px dashed #9fc5b1;
+            background: var(--surface-tint);
+            border-radius: 14px;
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .dropzone-comprovante:hover, .dropzone-comprovante.dragover {
+            border-color: var(--emerald-soft);
+            background: var(--emerald-light);
+        }
+
+        /* Toast Notification */
         .toast-banner {
             position: fixed;
             bottom: 18px;
             right: 18px;
-            z-index: 1055;
-            background: rgba(15, 23, 42, 0.95);
+            left: 18px;
+            max-width: 420px;
+            margin-left: auto;
+            z-index: 1060;
+            background: rgba(15, 23, 42, 0.96);
             border: 1px solid rgba(56, 189, 248, 0.45);
             color: #f8fafc;
-            padding: 0.75rem 1.1rem;
-            border-radius: 0.75rem;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
-            transform: translateY(130%);
+            padding: 0.8rem 1.15rem;
+            border-radius: 0.85rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+            transform: translateY(150%);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -456,8 +482,9 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-custom sticky-top py-3">
-        <div class="container d-flex justify-content-between align-items-center">
+    <!-- Barra de Navegação -->
+    <nav class="navbar navbar-custom sticky-top py-2 py-md-3">
+        <div class="container d-flex justify-content-between align-items-center gap-2">
             <a href="login.html" class="btn btn-outline-success btn-sm fw-bold rounded-pill px-3">
                 <i class="bi bi-shield-lock-fill me-1"></i> Admin Area
             </a>
@@ -465,7 +492,10 @@
                 <a href="#janela-simulador" class="btn btn-outline-dark btn-sm fw-bold rounded-pill px-3 d-none d-md-inline-flex align-items-center gap-1">
                     <i class="bi bi-globe2 text-primary"></i> Globo Sorteador
                 </a>
-                <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="index.html">
+                <a href="#secao-pix" class="btn btn-success btn-sm fw-bold rounded-pill px-3 d-none d-sm-inline-flex align-items-center gap-1">
+                    <i class="bi bi-qr-code"></i> Pagar PIX
+                </a>
+                <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-1" href="index.html">
                     <span>MEGA DA VIRADA</span>
                     <i class="bi bi-clover-fill" style="color: var(--amber-soft);"></i>
                 </a>
@@ -473,32 +503,34 @@
         </div>
     </nav>
 
-    <main class="container my-4">
+    <main class="container my-3 my-md-4">
 
-        <section class="hero-box mb-4">
+        <!-- 1. HERO ANIMADO COM CHUVA DE BOLAS E ÚLTIMO CONCURSO -->
+        <section class="hero-box mb-4 mb-md-5">
             <canvas id="rainCanvas"></canvas>
             <div class="hero-content">
                 <span class="prize-badge"><i class="bi bi-stars me-1"></i> Edição Especial Histórica</span>
-                <h1 class="fw-bold text-uppercase fs-3 mb-1">Aposte agora na Mega-Sena da Virada!</h1>
+                <h1 class="fw-bold text-uppercase fs-4 fs-md-3 mb-1">Aposte agora na Mega-Sena da Virada!</h1>
                 <div class="prize-value">R$ 1.000.000.000,00</div>
-                <p class="fs-5 fw-bold text-uppercase mb-3" style="color: var(--amber-soft);">
+                <p class="fs-6 fs-md-5 fw-bold text-uppercase mb-3" style="color: var(--amber-soft);">
                     UM BILHÃO DE REAIS EM PRÊMIO!
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
                     <a href="#secao-pix" class="btn btn-soft-gold btn-lg rounded-pill px-4 shadow-sm">
-                        <i class="bi bi-qr-code-scan me-2"></i>Participar por R$ 50,00
+                        <i class="bi bi-qr-code-scan me-2"></i>Participar por <span id="bannerValorPix">R$ 50,00</span>
                     </a>
                     <a href="#janela-simulador" class="btn btn-outline-success btn-lg rounded-pill px-4 fw-bold shadow-sm bg-white bg-opacity-75">
                         <i class="bi bi-globe2 me-2"></i>Simular Globo Sorteador
                     </a>
                 </div>
 
-                <div class="last-draw-card mx-auto" style="max-width: 620px;">
+                <!-- Card Último Concurso -->
+                <div class="last-draw-card mx-auto" style="max-width: 640px;">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                         <span class="badge text-uppercase px-3 py-2" style="background: var(--emerald-light); color: var(--emerald-soft);">
                             <i class="bi bi-trophy-fill me-1" style="color: var(--amber-soft);"></i> Último Concurso: <strong id="ultimoConcursoNum">---</strong>
                         </span>
-                        <span class="small" style="color: var(--text-muted);" id="ultimoConcursoData">Data: --/--/----</span>
+                        <span class="small fw-semibold" style="color: var(--text-muted);" id="ultimoConcursoData">Data: --/--/----</span>
                     </div>
                     <div class="d-flex justify-content-center flex-wrap gap-2 gap-md-3 my-2" id="ultimoConcursoBolas">
                         <span class="mega-ball">--</span>
@@ -511,9 +543,9 @@
                     <div class="mt-3 small fw-semibold" style="color: var(--amber-soft);" id="ultimoConcursoInfo">
                         Carregando histórico oficial dos sorteios...
                     </div>
-                    <div class="mt-2 d-none" id="boxUploadCsvFallback">
-                        <label for="inputCsvManual" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold">
-                            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Carregar planilha CSV dos sorteios
+                    <div class="mt-2 d-flex justify-content-center flex-wrap gap-2" id="boxUploadCsvFallback">
+                        <label for="inputCsvManual" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold" style="cursor: pointer;">
+                            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Importar CSV de Sorteios
                         </label>
                         <input type="file" id="inputCsvManual" accept=".csv,.txt" class="d-none">
                     </div>
@@ -521,20 +553,22 @@
             </div>
         </section>
 
-        <section class="mb-5">
+        <!-- 2. PAINEL DE INTELIGÊNCIA & ESTATÍSTICAS OFICIAIS -->
+        <section class="mb-5" id="secao-estatisticas">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
                 <h2 class="fw-bold fs-4 m-0"><i class="bi bi-bar-chart-line-fill me-2" style="color: var(--emerald-soft);"></i>Inteligência & Estatísticas Oficiais</h2>
-                <span class="badge rounded-pill px-3 py-2" style="background: var(--emerald-light); color: var(--emerald-soft);" id="totalConcursosBadge">0 concursos analisados</span>
+                <span class="badge rounded-pill px-3 py-2 fw-bold" style="background: var(--emerald-light); color: var(--emerald-soft);" id="totalConcursosBadge">0 concursos analisados</span>
             </div>
 
             <div class="row g-4">
+                <!-- Calculadora de Probabilidades (6 a 20 dezenas) -->
                 <div class="col-12 col-lg-6">
                     <div class="stat-card">
                         <div class="stat-title">
                             <i class="bi bi-sliders"></i> Probabilidade & Valor da Aposta (6 a 20 Dezenas)
                         </div>
                         <label for="sliderDezenas" class="form-label d-flex justify-content-between align-items-center">
-                            <span>Quantidade de dezenas marcadas:</span>
+                            <span class="small fw-semibold">Quantidade de dezenas marcadas:</span>
                             <span class="badge fs-6 fw-bold" style="background: var(--amber-light); color: var(--amber-soft);" id="lblQtdDezenas">6 dezenas</span>
                         </label>
                         <input type="range" class="form-range my-2" min="6" max="20" step="1" value="6" id="sliderDezenas">
@@ -561,19 +595,20 @@
                             <div class="col-6">
                                 <div class="metric-box">
                                     <div class="small" style="color: var(--text-muted);">Chance na Quina (1 em)</div>
-                                    <div class="fw-bold" id="lblChanceQuina">910.252</div>
+                                    <div class="fw-bold" id="lblChanceQuina">154.518</div>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="metric-box">
                                     <div class="small" style="color: var(--text-muted);">Chance na Quadra (1 em)</div>
-                                    <div class="fw-bold" id="lblChanceQuadra">32.509</div>
+                                    <div class="fw-bold" id="lblChanceQuadra">2.332</div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Gráfico de Rosca: Pares vs Ímpares -->
                 <div class="col-12 col-lg-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -588,6 +623,7 @@
                     </div>
                 </div>
 
+                <!-- Gráfico de Barras: Faixas de Soma -->
                 <div class="col-12 col-lg-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -602,6 +638,7 @@
                     </div>
                 </div>
 
+                <!-- Top 6 Quentes & Top 6 Frias -->
                 <div class="col-12 col-lg-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -609,17 +646,18 @@
                         </div>
                         <div class="row g-3">
                             <div class="col-6">
-                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #c84b31;"><i class="bi bi-thermometer-high"></i> Top 6 Mais Quentes</h6>
+                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #c84b31;"><i class="bi bi-thermometer-high"></i> Top 6 Quentes</h6>
                                 <div id="listaQuentes"></div>
                             </div>
                             <div class="col-6">
-                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #2b6cb0;"><i class="bi bi-snow"></i> Top 6 Mais Frias</h6>
+                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #2b6cb0;"><i class="bi bi-snow"></i> Top 6 Frias</h6>
                                 <div id="listaFrias"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                <!-- Ranking de Estados Ganhadores -->
                 <div class="col-12 col-md-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -629,6 +667,7 @@
                     </div>
                 </div>
 
+                <!-- Raio-X Histórico Extra -->
                 <div class="col-12 col-md-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -642,14 +681,12 @@
             </div>
         </section>
 
-        <!-- =====================================================================
-             JANELA DO SIMULADOR DE GLOBO SORTEADOR (POSICIONADA ANTES DO PIX)
-             ===================================================================== -->
+        <!-- 3. JANELA DO SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO -->
         <section class="mb-5" id="janela-simulador">
             <div class="sim-window-frame" data-bs-theme="dark">
-                <!-- Barra de Título da Janela -->
+                <!-- Barra de Título -->
                 <div class="sim-window-titlebar">
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-2 gap-sm-3">
                         <div class="window-dots" aria-hidden="true">
                             <span class="window-dot" style="background: #ff5f56;"></span>
                             <span class="window-dot" style="background: #ffbd2e;"></span>
@@ -662,11 +699,11 @@
                     </div>
 
                     <div class="d-flex align-items-center gap-2">
-                        <button id="btnToggleAudio" class="btn btn-outline-secondary btn-sm rounded-3 py-0 px-2" title="Ativar/Silenciar Efeitos Sonoros">
+                        <button id="btnToggleAudio" class="btn btn-outline-secondary btn-sm rounded-3 py-1 px-2" title="Ativar/Silenciar Efeitos Sonoros">
                             <i class="bi bi-volume-up-fill" id="audioIcon"></i>
                             <span class="d-none d-sm-inline" id="audioLabel">Som</span>
                         </button>
-                        <button class="btn btn-outline-info btn-sm rounded-3 py-0 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#simWindowBody" aria-expanded="true" aria-controls="simWindowBody" id="btnCollapseSimWindow">
+                        <button class="btn btn-outline-info btn-sm rounded-3 py-1 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#simWindowBody" aria-expanded="true" aria-controls="simWindowBody" id="btnCollapseSimWindow">
                             <i class="bi bi-dash-square" id="iconCollapseSim"></i>
                             <span class="d-none d-sm-inline" id="labelCollapseSim">Minimizar</span>
                         </button>
@@ -677,27 +714,26 @@
                 <div class="collapse show" id="simWindowBody">
                     <div class="p-3 p-lg-4">
                         <div class="row g-4">
-
-                            <!-- Visão Inicial: Apenas o Globo Sorteador, Botões Principais e Bandeja -->
+                            <!-- Globo Principal e Controles -->
                             <div class="col-12 col-lg-8 mx-auto d-flex flex-column gap-3" id="simGlobeMainCol">
                                 <div class="glass-card p-3">
                                     <div id="canvasWrapper">
                                         <div class="overlay-hud">
                                             <div class="hud-pill font-mono">
                                                 <i class="bi bi-circle-fill text-success me-1" style="font-size: 0.55rem;"></i>
-                                                No Globo: <strong id="hudRemaining" class="text-white">60</strong>/60
+                                                Globo: <strong id="hudRemaining" class="text-white">60</strong>/60
                                             </div>
                                             <div class="hud-pill font-mono">
                                                 Sorteio: <strong id="hudDrawnCount" class="text-warning">0</strong> / <strong id="hudTargetCount" class="text-info">6</strong>
                                             </div>
                                             <div class="hud-pill font-mono d-none d-sm-block">
-                                                Globo: <strong id="hudRpm" class="text-info">80</strong> RPM
+                                                Rotação: <strong id="hudRpm" class="text-info">80</strong> RPM
                                             </div>
                                         </div>
                                         <canvas id="globeCanvas"></canvas>
                                     </div>
 
-                                    <!-- Botões Principais + Botão para Descer os Parâmetros -->
+                                    <!-- Botões Principais -->
                                     <div class="row g-2 mt-3">
                                         <div class="col-12 col-sm-4">
                                             <button id="btnStartAuto" class="btn btn-glow-primary w-100 py-2 rounded-3 d-flex align-items-center justify-content-center gap-2">
@@ -726,7 +762,7 @@
                                     </div>
                                 </div>
 
-                                <!-- Bandeja de Bolas Sorteadas na Rodada -->
+                                <!-- Bandeja de Bolas Sorteadas -->
                                 <div class="glass-card p-3">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                                         <div class="d-flex align-items-center gap-2">
@@ -738,7 +774,7 @@
                                                 <input class="form-check-input" type="checkbox" id="chkSortAscending" />
                                                 <label class="form-check-label small text-secondary" for="chkSortAscending">Ordem Crescente</label>
                                             </div>
-                                            <button id="btnCopyResults" class="btn btn-sm btn-outline-info rounded-3 py-0 px-2" disabled>
+                                            <button id="btnCopyResults" class="btn btn-sm btn-outline-info rounded-3 py-1 px-2" disabled>
                                                 <i class="bi bi-clipboard"></i> Copiar
                                             </button>
                                         </div>
@@ -752,7 +788,7 @@
                                 </div>
                             </div>
 
-                            <!-- Painel Deslizante (Desce ao clicar no botão "Parâmetros") -->
+                            <!-- Painel Colapsável de Parâmetros Avançados -->
                             <div class="col-12 collapse" id="simAdvancedParamsPanel">
                                 <div class="row g-3 pt-1">
                                     <!-- Coluna 1: Configuração do Sorteio & Mecanismo -->
@@ -762,7 +798,7 @@
                                                 <i class="bi bi-sliders text-info"></i> Configuração do Sorteio & Mecanismo
                                             </h3>
 
-                                            <!-- Slider: Quantidade de Bolas Sorteadas (6 a 20) -->
+                                            <!-- Quantidade de Bolas Sorteadas (6 a 20) -->
                                             <div class="mb-3 p-3 rounded-3" style="background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);">
                                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                                     <label for="sliderDrawCount" class="form-label mb-0 fw-semibold text-white">
@@ -778,7 +814,7 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Especificação Física das Bolas (Borracha Natural Maciça Vulcanizada - Padrão Francês) -->
+                                            <!-- Especificação Física das Bolas -->
                                             <div class="mb-3 p-3 rounded-3" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);">
                                                 <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
                                                     <span class="small fw-bold text-white">
@@ -814,7 +850,7 @@
 
                                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-1 pt-1 border-top border-secondary border-opacity-25" style="font-size: 0.7rem;">
                                                     <span class="text-secondary">
-                                                        <i class="bi bi-award text-warning me-1"></i>Padrão Francês (<em>Ryo-Catteau / FDJ</em>): Borracha Natural Maciça Vulcanizada (Shore A 74)
+                                                        <i class="bi bi-award text-warning me-1"></i>Padrão Francês (<em>Ryo-Catteau / FDJ</em>): Borracha Natural Maciça (Shore A 74)
                                                     </span>
                                                     <button type="button" id="btnPresetFrenchRubber" class="btn btn-link btn-sm text-info p-0 text-decoration-none font-mono" style="font-size: 0.7rem;">
                                                         [Restaurar 66g / 50mm]
@@ -822,17 +858,17 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Velocidade de Rotação (RPM) & Botão Ligar/Desligar Globo -->
+                                            <!-- Velocidade de Rotação (RPM) -->
                                             <div class="mb-3">
                                                 <div class="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-1">
                                                     <label for="sliderRotorRpm" class="form-label mb-0 small fw-semibold text-light">
                                                         <i class="bi bi-arrow-repeat text-warning me-1"></i> Rotação (RPM)
                                                     </label>
                                                     <div class="d-flex align-items-center gap-1">
-                                                        <button id="btnToggleGlobeSpin" class="btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold" style="font-size: 0.71rem;" title="Ligar/Desligar rotação da esfera do globo (mantendo a pá girando)">
+                                                        <button id="btnToggleGlobeSpin" class="btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold" style="font-size: 0.71rem;">
                                                             <i class="bi bi-globe2" id="iconGlobeSpin"></i> <span id="labelGlobeSpin">Globo: ON</span>
                                                         </button>
-                                                        <button id="btnTogglePauseGlobe" class="btn btn-outline-warning btn-sm py-0 px-2 rounded-2 font-mono" style="font-size: 0.71rem;" title="Pausar/Retomar rotação geral">
+                                                        <button id="btnTogglePauseGlobe" class="btn btn-outline-warning btn-sm py-0 px-2 rounded-2 font-mono" style="font-size: 0.71rem;">
                                                             <i class="bi bi-pause-fill" id="iconPauseGlobe"></i> <span id="labelPauseGlobe">Ativo</span>
                                                         </button>
                                                         <span class="font-mono small text-warning fw-bold ms-1" id="valRotorRpm">80 RPM</span>
@@ -846,7 +882,7 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Área da Pá Interna (X e Y) -->
+                                            <!-- Área da Pá Interna -->
                                             <div class="mb-3 p-2 rounded-3" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28);">
                                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                                     <span class="small fw-semibold text-white">
@@ -859,9 +895,9 @@
                                                         <div class="d-flex align-items-center justify-content-between bg-dark bg-opacity-50 p-1 px-2 rounded-2 border border-secondary border-opacity-25">
                                                             <span class="small text-secondary font-mono">Eixo X:</span>
                                                             <div class="d-flex align-items-center gap-1">
-                                                                <button id="btnDecPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Diminuir largura X da pá">-</button>
+                                                                <button id="btnDecPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono">-</button>
                                                                 <span class="font-mono small text-white" id="valPaddleX" style="min-width: 44px; text-align: center;">8.8cm</span>
-                                                                <button id="btnIncPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Aumentar largura X da pá">+</button>
+                                                                <button id="btnIncPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono">+</button>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -869,9 +905,9 @@
                                                         <div class="d-flex align-items-center justify-content-between bg-dark bg-opacity-50 p-1 px-2 rounded-2 border border-secondary border-opacity-25">
                                                             <span class="small text-secondary font-mono">Eixo Y:</span>
                                                             <div class="d-flex align-items-center gap-1">
-                                                                <button id="btnDecPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Diminuir altura Y da pá">-</button>
+                                                                <button id="btnDecPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono">-</button>
                                                                 <span class="font-mono small text-white" id="valPaddleY" style="min-width: 44px; text-align: center;">8.8cm</span>
-                                                                <button id="btnIncPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Aumentar altura Y da pá">+</button>
+                                                                <button id="btnIncPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono">+</button>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -885,11 +921,11 @@
                                                         <i class="bi bi-shuffle text-info me-1"></i> Algoritmo de Caos / Entropia
                                                     </span>
                                                     <div class="d-flex align-items-center gap-1">
-                                                        <button id="btnDecreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono" title="Diminuir Caos/Entropia">
+                                                        <button id="btnDecreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono">
                                                             <i class="bi bi-dash-lg"></i>
                                                         </button>
                                                         <span class="badge text-white font-mono px-2 py-1" id="valEntropyLevel" style="background-color: #7e22ce; min-width: 54px;">100%</span>
-                                                        <button id="btnIncreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono" title="Aumentar Caos/Entropia">
+                                                        <button id="btnIncreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono">
                                                             <i class="bi bi-plus-lg"></i>
                                                         </button>
                                                     </div>
@@ -934,8 +970,8 @@
                                             <div class="d-flex flex-column gap-2 mb-3">
                                                 <div class="d-flex align-items-center justify-content-between p-2 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25">
                                                     <div>
-                                                        <div class="small fw-semibold text-white">Gravidade Terrestre ($g$)</div>
-                                                        <div class="text-secondary" style="font-size: 0.72rem;">Atração gravitacional local: $9.80665\text{ m/s}^2$</div>
+                                                        <div class="small fw-semibold text-white">Gravidade Terrestre (g)</div>
+                                                        <div class="text-secondary" style="font-size: 0.72rem;">Atração gravitacional local: 9.80665 m/s²</div>
                                                     </div>
                                                     <div class="form-check form-switch mb-0">
                                                         <input class="form-check-input" type="checkbox" id="chkGravity" checked />
@@ -945,15 +981,15 @@
                                                 <div class="p-2 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25">
                                                     <div class="d-flex align-items-center justify-content-between">
                                                         <div>
-                                                            <div class="small fw-semibold text-white">Ar Interno & Aerodinâmica ($\rho_{ar}$)</div>
-                                                            <div class="text-secondary" style="font-size: 0.72rem;">Arrasto viscoso, empuxo de Arquimedes, efeito Magnus & fluxo convectivo</div>
+                                                            <div class="small fw-semibold text-white">Ar Interno & Aerodinâmica (ρ<sub>ar</sub>)</div>
+                                                            <div class="text-secondary" style="font-size: 0.72rem;">Arrasto viscoso, empuxo de Arquimedes, efeito Magnus & fluxo</div>
                                                         </div>
                                                         <div class="form-check form-switch mb-0">
                                                             <input class="form-check-input" type="checkbox" id="chkInternalAir" checked />
                                                         </div>
                                                     </div>
                                                     <div class="mt-2 pt-1 border-top border-secondary border-opacity-25 d-flex align-items-center gap-2">
-                                                        <span class="text-secondary font-mono" style="font-size: 0.7rem;">Densidade/Pressão:</span>
+                                                        <span class="text-secondary font-mono" style="font-size: 0.7rem;">Densidade:</span>
                                                         <input type="range" class="form-range flex-grow-1" id="sliderAirDensity" min="0.2" max="3.0" step="0.1" value="1.2" />
                                                         <span class="font-mono small text-info" id="valAirDensity" style="min-width: 68px; text-align: right;">1.23 kg/m³</span>
                                                     </div>
@@ -962,7 +998,7 @@
                                                 <div class="d-flex align-items-center justify-content-between p-2 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25">
                                                     <div>
                                                         <div class="small fw-semibold text-white">Rotação & Translação Terra-Sol-Galáxia</div>
-                                                        <div class="text-secondary" style="font-size: 0.72rem;">Coriolis, órbita terrestre ($29.8\text{ km/s}$) & Via Láctea ($220\text{ km/s}$)</div>
+                                                        <div class="text-secondary" style="font-size: 0.72rem;">Coriolis, órbita terrestre (29.8 km/s) & Via Láctea (220 km/s)</div>
                                                     </div>
                                                     <div class="form-check form-switch mb-0">
                                                         <input class="form-check-input" type="checkbox" id="chkGalacticMotion" checked />
@@ -972,7 +1008,7 @@
                                                 <div class="mt-1">
                                                     <div class="d-flex justify-content-between align-items-center">
                                                         <label for="sliderCosmicAmp" class="small text-secondary">
-                                                            Amplificador Didático das Forças Inerciais (Coriolis/Galáctica)
+                                                            Amplificador Didático das Forças Inerciais
                                                         </label>
                                                         <span class="font-mono small text-info" id="valCosmicAmp">10⁴×</span>
                                                     </div>
@@ -988,7 +1024,7 @@
                                             <div class="row g-2">
                                                 <div class="col-6">
                                                     <div class="telemetry-box">
-                                                        <div class="telemetry-label">Gravidade Efetiva ($g_{ef}$)</div>
+                                                        <div class="telemetry-label">Gravidade Efetiva</div>
                                                         <div class="telemetry-val text-info" id="telGravity">9.788 m/s²</div>
                                                     </div>
                                                 </div>
@@ -1006,7 +1042,7 @@
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="telemetry-box">
-                                                        <div class="telemetry-label">Translação Sol-Galáxia</div>
+                                                        <div class="telemetry-label">Translação Galáctica</div>
                                                         <div class="telemetry-val text-success" id="telGalactic">220.0 km/s</div>
                                                     </div>
                                                 </div>
@@ -1034,24 +1070,71 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- PAGAMENTO PIX (EXIBE CHAVE E VALOR TORNADOS VISÍVEIS PELA PG_ADMIN) -->
-        <section class="row justify-content-center mb-5" id="secao-pix">
+        <!-- 4 & 5. PAGAMENTO PIX (SHADOW DOM) + ENVIO DE COMPROVANTE (PWA SHARE TARGET) -->
+        <section class="row g-4 mb-5" id="secao-pix">
+            <!-- Coluna 4: Pagamento PIX Blindado -->
             <div class="col-12 col-lg-6">
                 <div class="stat-card">
                     <div class="stat-title">
-                        <span><i class="bi bi-shield-check"></i> Pagamento PIX</span>
+                        <span><i class="bi bi-shield-check"></i> 1º Passo: Pagamento PIX Oficial</span>
                     </div>
                     <p class="small mb-3" style="color: var(--text-muted);">
-                        Se for usar o QR CODE, na área do PIX de seu banco, clique em escanear. <br> Se for usar o botão <strong>COPIAR CHAVE PIX</strong>, apenas cole no campo correspondente.
+                        Escaneie o QR Code no aplicativo do seu banco ou clique em <strong>Copiar chave PIX</strong> (Copia e Cola). O valor da cota já está preenchido no código.
                     </p>
                     <div id="pix-blindado-host"></div>
+                </div>
+            </div>
+
+            <!-- Coluna 5: Envio de Comprovante (Integrado ao Share Target PWA & Supabase) -->
+            <div class="col-12 col-lg-6" id="secao-comprovante">
+                <div class="stat-card">
+                    <div class="stat-title">
+                        <span><i class="bi bi-receipt-cutoff"></i> 2º Passo: Enviar Comprovante</span>
+                        <span class="badge ms-auto" style="background: var(--amber-light); color: var(--amber-soft); font-size: 0.72rem;">PWA Share Ready</span>
+                    </div>
+                    <p class="small mb-3" style="color: var(--text-muted);">
+                        Após realizar o PIX, envie o comprovante (PDF ou imagem) aqui ou compartilhe diretamente do app do seu banco para o ícone do Bolão.
+                    </p>
+
+                    <div id="alertaShareTarget" class="alert alert-success py-2 small d-none mb-3">
+                        <i class="bi bi-check-circle-fill me-1"></i> Comprovante recebido via compartilhamento do celular! Confira seus dados e clique em enviar.
+                    </div>
+
+                    <form id="formComprovante">
+                        <div class="row g-2 mb-2">
+                            <div class="col-12 col-sm-7">
+                                <label class="form-label small fw-semibold mb-1">Seu Nome Completo</label>
+                                <input type="text" id="compNome" class="form-control form-control-sm" placeholder="Ex: João da Silva" required>
+                            </div>
+                            <div class="col-12 col-sm-5">
+                                <label class="form-label small fw-semibold mb-1">Valor Pago (R$)</label>
+                                <input type="number" step="0.01" min="1" id="compValor" class="form-control form-control-sm fw-bold" value="50.00" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold mb-1">Banco de Origem</label>
+                            <input type="text" id="compBanco" class="form-control form-control-sm" placeholder="Ex: Nubank, Itaú, Banco do Brasil, Caixa..." required>
+                        </div>
+
+                        <div class="dropzone-comprovante mb-3" id="dropzoneComprovante">
+                            <i class="bi bi-cloud-arrow-up-fill fs-3" style="color: var(--emerald-soft);"></i>
+                            <div class="small fw-bold mt-1" id="nomeArquivoComprovante">Toque para selecionar o comprovante (PDF, JPG ou PNG)</div>
+                            <div class="text-muted" style="font-size: 0.72rem;">Tamanho máximo: 10 MB</div>
+                            <input type="file" id="inputArquivoComprovante" accept="application/pdf,image/*" class="d-none">
+                        </div>
+
+                        <button type="submit" id="btnEnviarComprovante" class="btn btn-success w-100 fw-bold py-2 rounded-3">
+                            <i class="bi bi-send-check-fill me-2"></i>Registrar Comprovante no Bolão
+                        </button>
+                        <div id="statusEnvioComprovante" class="small mt-2 text-center fw-semibold"></div>
+                    </form>
                 </div>
             </div>
         </section>
@@ -1061,17 +1144,51 @@
         Sistema de Gestão de Bolão & Estatísticas • ACB todos os direitos reservados
     </footer>
 
-    <!-- Notificação Toast -->
+    <!-- Toast Notification -->
     <div id="toastBanner" class="toast-banner d-flex align-items-center gap-2">
         <i class="bi bi-info-circle-fill text-info"></i>
         <span id="toastMessage" class="small fw-medium">Mensagem</span>
     </div>
 
+    <!-- Bootstrap Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
         // =====================================================================
-        // ANIMAÇÃO DE CHUVA DE BOLAS NO HERO DA MEGA DA VIRADA
+        // UTILITÁRIOS GLOBAIS (CLIPBOARD COMPATÍVEL COM IFRAME & TOAST)
+        // =====================================================================
+        let globalToastTimer = null;
+        function showGlobalToast(msg) {
+            const banner = document.getElementById('toastBanner');
+            const label = document.getElementById('toastMessage');
+            if (!banner || !label) return;
+            label.textContent = msg;
+            banner.classList.add('show');
+            clearTimeout(globalToastTimer);
+            globalToastTimer = setTimeout(() => banner.classList.remove('show'), 2800);
+        }
+
+        function copiarTextoSeguro(texto) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = texto;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) return true;
+            } catch (_) {}
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).catch(() => {});
+                return true;
+            }
+            return false;
+        }
+
+        // =====================================================================
+        // 1. ANIMAÇÃO DE CHUVA DE BOLAS NO HERO DA MEGA DA VIRADA
         // =====================================================================
         (function initRainAnimation() {
             const canvas = document.getElementById('rainCanvas');
@@ -1083,8 +1200,8 @@
             const ripples = [];
 
             function resize() {
-                width = canvas.width = canvas.offsetWidth;
-                height = canvas.height = canvas.offsetHeight;
+                width = canvas.width = canvas.offsetWidth || window.innerWidth;
+                height = canvas.height = canvas.offsetHeight || 520;
                 waterLevel = height * 0.82;
             }
             window.addEventListener('resize', resize);
@@ -1093,7 +1210,7 @@
             function spawnBall() {
                 if (balls.length < 24) {
                     balls.push({
-                        x: Math.random() * (width - 40) + 20,
+                        x: Math.random() * Math.max(40, width - 40) + 20,
                         y: -30,
                         r: 15 + Math.random() * 4,
                         vy: 2.0 + Math.random() * 2.2,
@@ -1142,7 +1259,7 @@
                     ctx.stroke();
 
                     ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 11px JetBrains Mono';
+                    ctx.font = 'bold 11px JetBrains Mono, monospace';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(b.num, b.x, b.y);
@@ -1183,7 +1300,7 @@
                     ctx.save();
                     ctx.globalAlpha = d.alpha;
                     ctx.fillStyle = '#9e6708';
-                    ctx.font = `800 ${Math.floor(17 * d.scale)}px Montserrat`;
+                    ctx.font = `800 ${Math.floor(17 * d.scale)}px Montserrat, sans-serif`;
                     ctx.textAlign = 'center';
                     ctx.fillText('R$', d.x, d.y);
                     ctx.restore();
@@ -1195,7 +1312,7 @@
         })();
 
         // =====================================================================
-        // PROBABILIDADES (BASE R$ 6,00) & ESTATÍSTICAS OFICIAIS MEGA DA VIRADA
+        // 2. PROBABILIDADES (BASE R$ 6,00) & ESTATÍSTICAS OFICIAIS MEGA DA VIRADA
         // =====================================================================
         const TABELA_MEGA = {
             6:  { valor: 6.00,      sena: 50063860, quina: 154518, quadra: 2332 },
@@ -1228,6 +1345,7 @@
             });
         }
 
+        // Histórico oficial consolidado da Mega da Virada (2009–2024) como fallback imediato
         const CONCURSOS_FALLBACK = [
             { concurso: 2810, data: '31/12/2024', dezenas: [1, 17, 19, 29, 50, 57], ufs: ['SP', 'MG', 'PR', 'BA', 'DF'] },
             { concurso: 2670, data: '31/12/2023', dezenas: [21, 24, 33, 41, 48, 56], ufs: ['SP', 'MG', 'SC', 'BA'] },
@@ -1274,10 +1392,7 @@
 
         function parseTextoCsvConcursos(csvText) {
             if (!csvText || typeof csvText !== 'string') return [];
-            const linhas = csvText
-                .split(/\r?\n/)
-                .map(l => l.trim())
-                .filter(Boolean);
+            const linhas = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
             if (linhas.length < 2) return [];
 
             const separador = linhas[0].includes(';') ? ';' : ',';
@@ -1295,9 +1410,7 @@
                 if (!cols.length) continue;
 
                 const rowObj = {};
-                cabecalhos.forEach((cab, cIdx) => {
-                    rowObj[cab] = cols[cIdx];
-                });
+                cabecalhos.forEach((cab, cIdx) => { rowObj[cab] = cols[cIdx]; });
 
                 let dezenas = extrairDezenasDeRegistro(rowObj);
                 if (dezenas.length < 6) {
@@ -1329,28 +1442,7 @@
                     });
                 }
             }
-
             return concursos;
-        }
-
-        async function tentarCarregarCsvLocal() {
-            const caminhosCsv = [
-                'Mega-Sena_(v_01).csv',
-                './Mega-Sena_(v_01).csv',
-                'Mega-Sena.csv',
-                'mega-sena.csv'
-            ];
-            for (const caminho of caminhosCsv) {
-                try {
-                    const resp = await fetch(caminho, { cache: 'no-store' });
-                    if (resp && resp.ok) {
-                        const texto = await resp.text();
-                        const parsed = parseTextoCsvConcursos(texto);
-                        if (parsed.length > 0) return parsed;
-                    }
-                } catch (_) {}
-            }
-            return [];
         }
 
         let chartParesInstance = null;
@@ -1398,29 +1490,18 @@
             }
             if (extraidas.length >= 6) return extraidas.slice(0, 6);
 
-            // Varredura genérica de chaves que representem dezenas (case-insensitive)
             const chavesOrdenadas = Object.keys(row).sort();
             const genericNums = [];
             for (const chave of chavesOrdenadas) {
                 const chLower = chave.toLowerCase();
                 if (
-                    chLower.includes('concurso') ||
-                    chLower.includes('data') ||
-                    chLower.includes('id') ||
-                    chLower.includes('uf') ||
-                    chLower.includes('estado') ||
-                    chLower.includes('cidade') ||
-                    chLower.includes('premio') ||
-                    chLower.includes('prêmio') ||
-                    chLower.includes('ganhador') ||
-                    chLower.includes('arrecad') ||
-                    chLower.includes('rateio') ||
-                    chLower.includes('acumulado') ||
-                    chLower.includes('estimativa') ||
-                    chLower.includes('acertos')
-                ) {
-                    continue;
-                }
+                    chLower.includes('concurso') || chLower.includes('data') || chLower.includes('id') ||
+                    chLower.includes('uf') || chLower.includes('estado') || chLower.includes('cidade') ||
+                    chLower.includes('premio') || chLower.includes('prêmio') || chLower.includes('ganhador') ||
+                    chLower.includes('arrecad') || chLower.includes('rateio') || chLower.includes('acumulado') ||
+                    chLower.includes('estimativa') || chLower.includes('acertos')
+                ) continue;
+
                 const v = row[chave];
                 if (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 60) {
                     genericNums.push(v);
@@ -1433,13 +1514,29 @@
 
         function normalizarConcursosSupabase(rows) {
             if (!Array.isArray(rows) || !rows.length) return [];
+
+            // Desempacota caso a tabela Config_Sorteios armazene o array JSON na coluna "Sorteios"
+            let registrosPlanos = [];
+            for (const r of rows) {
+                if (Array.isArray(r?.Sorteios)) {
+                    registrosPlanos.push(...r.Sorteios);
+                } else if (typeof r?.Sorteios === 'string') {
+                    try {
+                        const parsed = JSON.parse(r.Sorteios);
+                        if (Array.isArray(parsed)) registrosPlanos.push(...parsed);
+                    } catch (_) {}
+                } else {
+                    registrosPlanos.push(r);
+                }
+            }
+
             const lista = [];
-            for (const row of rows) {
+            for (const row of registrosPlanos) {
                 const dz = extrairDezenasDeRegistro(row);
                 if (dz.length >= 6) {
                     let ufs = [];
                     if (Array.isArray(row.cidades_uf) && row.cidades_uf.length > 0) {
-                        ufs = row.cidades_uf;
+                        ufs = row.cidades_uf.join(' ').match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
                     } else if (Array.isArray(row.ufs) && row.ufs.length > 0) {
                         ufs = row.ufs;
                     } else {
@@ -1463,7 +1560,7 @@
             return lista;
         }
 
-        function popularEstatisticas(concursos) {
+        function popularEstatisticas(concursos, origemLabel = 'Base Oficial') {
             if (!concursos || !concursos.length) return;
             const ultimo = concursos[0];
             document.getElementById('ultimoConcursoNum').textContent = ultimo.concurso;
@@ -1472,7 +1569,7 @@
                 .map(d => `<span class="mega-ball">${String(d).padStart(2, '0')}</span>`)
                 .join('');
             document.getElementById('ultimoConcursoInfo').textContent =
-                `Dezenas sorteadas no último concurso • Base com ${concursos.length} concursos analisados`;
+                `Dezenas sorteadas no último concurso • ${origemLabel} (${concursos.length} concursos analisados)`;
             document.getElementById('totalConcursosBadge').textContent = `${concursos.length} concursos analisados`;
 
             const freq = Array(61).fill(0);
@@ -1540,8 +1637,8 @@
             document.getElementById('listaExtras').innerHTML = `
                 <li class="dezena-pill"><span>Média histórica da soma das 6 dezenas:</span><strong>${mediaSoma}</strong></li>
                 <li class="dezena-pill"><span>Concursos com dezenas consecutivas:</span><strong>${totalConsecutivos} ocorrências</strong></li>
-                <li class="dezena-pill"><span>Dezena mais sorteada em todos os sorteios:</span><strong>${String(quentes[0].num).padStart(2, '0')} (${quentes[0].qtd}x)</strong></li>
-                <li class="dezena-pill"><span>Dezena menos sorteada em todos os sorteios:</span><strong>${String(frias[0].num).padStart(2, '0')} (${frias[0].qtd}x)</strong></li>
+                <li class="dezena-pill"><span>Dezena mais sorteada na série:</span><strong>${String(quentes[0].num).padStart(2, '0')} (${quentes[0].qtd}x)</strong></li>
+                <li class="dezena-pill"><span>Dezena menos sorteada na série:</span><strong>${String(frias[0].num).padStart(2, '0')} (${frias[0].qtd}x)</strong></li>
             `;
 
             if (window.Chart) {
@@ -1589,8 +1686,20 @@
             }
         }
 
+        function ordenarEPopularConcursos(lista, origemLabel) {
+            lista.sort((a, b) => {
+                const numA = Number(a.concurso);
+                const numB = Number(b.concurso);
+                if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
+                    return numB - numA;
+                }
+                return 0;
+            });
+            popularEstatisticas(lista, origemLabel);
+        }
+
         // =====================================================================
-        // PAGAMENTO PIX (EXIBE CHAVE E VALOR CONFIGURADOS NA PG_ADMIN)
+        // 3. PAGAMENTO PIX BLINDADO (SHADOW DOM FECHADO + BR CODE CRC16-CCITT)
         // =====================================================================
         function gerarPayloadPixBRCode(chave, valor) {
             const formatField = (id, val) => id + String(val.length).padStart(2, '0') + val;
@@ -1629,8 +1738,8 @@
                         .box { text-align: center; background: #f4f8f5; padding: 20px; border-radius: 14px; border: 1px solid #d6e1da; font-family: 'Montserrat', sans-serif; color: #5b6d62; }
                     </style>
                     <div class="box">
-                        <div style="font-weight: 700; font-size: 0.9rem;">Nenhuma chave PIX tornada visível no momento</div>
-                        <div style="font-size: 0.78rem; margin-top: 4px;">Cadastre e clique em "Tornar visível Chave PIX" na área administrativa (pg_admin.html).</div>
+                        <div style="font-weight: 700; font-size: 0.92rem; color: #1d2c23;">Aguardando liberação da Chave PIX pelo Administrador</div>
+                        <div style="font-size: 0.78rem; margin-top: 6px;">Acesse <strong>Admin Area</strong> e clique em <em>"Tornar visível Chave PIX"</em> para publicar o QR Code oficial.</div>
                     </div>
                 `;
                 return;
@@ -1644,25 +1753,36 @@
                 valorFormatado
             });
 
-            document.getElementById('bannerValorPix').textContent = valorFormatado;
+            // Atualiza também o botão do Hero e o valor sugerido do comprovante
+            const bannerValorEl = document.getElementById('bannerValorPix');
+            if (bannerValorEl) bannerValorEl.textContent = valorFormatado;
+            const compValorEl = document.getElementById('compValor');
+            if (compValorEl) compValorEl.value = valorNum.toFixed(2);
+
             const brCode = gerarPayloadPixBRCode(pixSeguro.chave, pixSeguro.valor);
 
             shadowPix.innerHTML = `
                 <style>
                     .box { text-align: center; background: #f4f8f5; padding: 16px; border-radius: 14px; border: 1px solid #d6e1da; font-family: 'Montserrat', sans-serif; color: #1d2c23; }
                     .valor-pix-badge { display: inline-block; background: #fdf4e2; border: 1px solid #e6c582; color: #b57910; font-weight: 800; font-size: 0.95rem; padding: 6px 16px; border-radius: 999px; margin-bottom: 12px; }
-                    #qr { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 12px; border: 1px solid #e2ebe5; }
-                    .chave-box { background: #ffffff; border: 1px solid #c3d6ca; padding: 10px; border-radius: 10px; font-family: monospace; font-size: 0.88rem; word-break: break-all; color: #1f7a4c; font-weight: 700; margin-bottom: 10px; user-select: none; }
-                    button { width: 100%; background: #1f7a4c; color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
+                    #qr { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 12px; border: 1px solid #e2ebe5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+                    .chave-box { background: #ffffff; border: 1px solid #c3d6ca; padding: 10px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; word-break: break-all; color: #1f7a4c; font-weight: 700; margin-bottom: 10px; }
+                    .btn-group-pix { display: flex; flex-direction: column; gap: 8px; }
+                    button { width: 100%; background: #1f7a4c; color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.88rem; transition: background 0.15s ease; }
                     button:hover { background: #17603b; }
-                    .msg { font-size: 0.8rem; color: #1f7a4c; font-weight: 600; margin-top: 8px; height: 18px; }
+                    button.secondary { background: #b57910; }
+                    button.secondary:hover { background: #97640b; }
+                    .msg { font-size: 0.8rem; color: #1f7a4c; font-weight: 700; margin-top: 8px; min-height: 18px; }
                 </style>
                 <div class="box">
-                    <div class="valor-pix-badge">Valor PIX: ${pixSeguro.valorFormatado}</div>
-                    <div id="qr"></div>
-                    <div style="font-size: 0.74rem; color: #5b6d62;">CHAVE PIX OFICIAL</div>
+                    <div class="valor-pix-badge">Valor da Cota PIX: ${pixSeguro.valorFormatado}</div>
+                    <div><div id="qr"></div></div>
+                    <div style="font-size: 0.72rem; color: #5b6d62; font-weight: 700; letter-spacing: 0.5px;">CHAVE PIX OFICIAL</div>
                     <div class="chave-box">${pixSeguro.chave}</div>
-                    <button id="btnCopiar">Copiar chave PIX</button>
+                    <div class="btn-group-pix">
+                        <button id="btnCopiarChave">Copiar chave PIX</button>
+                        <button id="btnCopiarBrCode" class="secondary">Copiar PIX Copia e Cola (com Valor)</button>
+                    </div>
                     <div class="msg" id="copyMsg"></div>
                 </div>
             `;
@@ -1675,13 +1795,27 @@
                 colorLight: "#ffffff"
             });
 
-            shadowPix.getElementById('btnCopiar').addEventListener('click', () => {
-                navigator.clipboard.writeText(pixSeguro.chave);
+            shadowPix.getElementById('btnCopiarChave').addEventListener('click', () => {
+                copiarTextoSeguro(pixSeguro.chave);
                 const msg = shadowPix.getElementById('copyMsg');
-                msg.textContent = "✓ Chave PIX copiada!";
+                msg.textContent = "✓ Chave PIX copiada para a área de transferência!";
+                showGlobalToast("Chave PIX copiada!");
+                setTimeout(() => msg.textContent = "", 3000);
+            });
+
+            shadowPix.getElementById('btnCopiarBrCode').addEventListener('click', () => {
+                copiarTextoSeguro(brCode);
+                const msg = shadowPix.getElementById('copyMsg');
+                msg.textContent = "✓ Código PIX Copia e Cola (com valor) copiado!";
+                showGlobalToast("PIX Copia e Cola copiado!");
                 setTimeout(() => msg.textContent = "", 3000);
             });
         }
+
+        // =====================================================================
+        // 4. CONEXÃO SUPABASE (SORTEIOS + PIX ATIVO + COMPROVANTES)
+        // =====================================================================
+        let supabaseClient = null;
 
         async function buscarTodosSorteiosSupabase(sb, tabela) {
             const todosRows = [];
@@ -1694,107 +1828,53 @@
                     .select('*')
                     .range(from, from + pageSize - 1);
 
-                if (error) {
-                    return { data: null, error };
-                }
-                if (!Array.isArray(data) || data.length === 0) {
-                    break;
-                }
+                if (error) return { data: null, error };
+                if (!Array.isArray(data) || data.length === 0) break;
 
                 todosRows.push(...data);
-                if (data.length < pageSize) {
-                    break;
-                }
+                if (data.length < pageSize) break;
                 from += pageSize;
             }
-
             return { data: todosRows, error: null };
         }
 
-        function exibirEstadoSemDadosSupabase(mensagem) {
-            const infoEl = document.getElementById('ultimoConcursoInfo');
-            const badgeEl = document.getElementById('totalConcursosBadge');
-            if (infoEl) infoEl.textContent = mensagem;
-            if (badgeEl) badgeEl.textContent = '0 concursos analisados';
-        }
-
-        async function descobrirTabelasRestSupabase() {
-            try {
-                const resp = await fetch(`${SUPABASE_CONFIG.URL.replace(/\/$/, '')}/rest/v1/`, {
-                    headers: {
-                        apikey: SUPABASE_CONFIG.ANON_KEY,
-                        Authorization: `Bearer ${SUPABASE_CONFIG.ANON_KEY}`
-                    }
-                });
-                if (!resp.ok) return [];
-                const spec = await resp.json();
-                const paths = Object.keys(spec?.paths || {});
-                return paths
-                    .map(p => p.replace(/^\//, ''))
-                    .filter(name => name && !name.startsWith('rpc/') && name !== 'Config_Pix');
-            } catch (_) {
-                return [];
-            }
-        }
-
-        function ordenarEPopularConcursos(lista) {
-            lista.sort((a, b) => {
-                const numA = Number(a.concurso);
-                const numB = Number(b.concurso);
-                if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
-                    return numB - numA;
-                }
-                return 0;
-            });
-            popularEstatisticas(lista);
-            const boxUpload = document.getElementById('boxUploadCsvFallback');
-            if (boxUpload) boxUpload.classList.add('d-none');
-        }
-
         async function inicializarSupabaseDados() {
-            if (!window.supabase || typeof SUPABASE_CONFIG === 'undefined' || !SUPABASE_CONFIG.URL || !SUPABASE_CONFIG.ANON_KEY) {
-                exibirEstadoSemDadosSupabase('Configuração do banco Supabase (config.js) não encontrada.');
+            // Renderiza imediatamente o fallback histórico para nunca deixar a tela vazia
+            ordenarEPopularConcursos([...CONCURSOS_FALLBACK], 'Série Histórica Mega da Virada');
+
+            const cfg = window.SUPABASE_CONFIG;
+            if (!window.supabase || !cfg || !cfg.URL || !cfg.ANON_KEY) {
                 renderizarShadowPix(null);
                 return;
             }
 
             try {
-                const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
+                supabaseClient = window.supabase.createClient(cfg.URL, cfg.ANON_KEY);
 
-                const { data: rowsConcursos, error: errConcursos } = await buscarTodosSorteiosSupabase(sb, 'Config_Sorteios');
-
-                if (errConcursos) {
-                    exibirEstadoSemDadosSupabase(`Erro ao acessar a tabela "Config_Sorteios": ${errConcursos.message || errConcursos}`);
-                } else if (Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
+                // 1) Carrega Sorteios de Config_Sorteios
+                const { data: rowsConcursos, error: errConcursos } = await buscarTodosSorteiosSupabase(supabaseClient, 'Config_Sorteios');
+                if (!errConcursos && Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
                     const normalizados = normalizarConcursosSupabase(rowsConcursos);
                     if (normalizados.length > 0) {
-                        normalizados.sort((a, b) => {
-                            const numA = Number(a.concurso);
-                            const numB = Number(b.concurso);
-                            if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
-                                return numB - numA;
-                            }
-                            return 0;
-                        });
-                        popularEstatisticas(normalizados);
-                    } else {
-                        const colunasEncontradas = Object.keys(rowsConcursos[0]).join(', ');
-                        exibirEstadoSemDadosSupabase(`Registros lidos em "Config_Sorteios", mas as 6 dezenas não foram identificadas. Colunas encontradas: ${colunasEncontradas}`);
+                        ordenarEPopularConcursos(normalizados, 'Banco Supabase Oficial');
                     }
-                } else {
-                    exibirEstadoSemDadosSupabase('Nenhum sorteio encontrado na tabela "Config_Sorteios" (verifique se há registros ou política RLS de SELECT).');
                 }
 
-                const { data: pixData } = await sb
+                // 2) Carrega Chave PIX marcada como visível
+                const { data: pixData, error: errPix } = await supabaseClient
                     .from('Config_Pix')
                     .select('id, chave_pix, valor_pix, visivel')
                     .eq('visivel', true)
                     .order('id', { ascending: false })
                     .limit(1);
-                renderizarShadowPix(pixData?.[0] || null);
+
+                if (!errPix) {
+                    renderizarShadowPix(pixData?.[0] || null);
+                } else {
+                    renderizarShadowPix(null);
+                }
             } catch (err) {
-                console.error('Erro ao conectar/ler dados do Supabase:', err);
-                exibirEstadoSemDadosSupabase(`Falha na leitura do banco Supabase: ${err?.message || err}`);
+                console.warn('Aviso ao conectar Supabase:', err);
                 renderizarShadowPix(null);
             }
         }
@@ -1808,31 +1888,159 @@
                 reader.onload = (ev) => {
                     const parsed = parseTextoCsvConcursos(String(ev.target?.result || ''));
                     if (parsed.length > 0) {
-                        ordenarEPopularConcursos(parsed);
+                        ordenarEPopularConcursos(parsed, `Arquivo CSV (${file.name})`);
+                        showGlobalToast(`${parsed.length} concursos importados do CSV!`);
                     } else {
-                        exibirEstadoSemDadosSupabase('Não foi possível identificar as 6 dezenas no arquivo CSV selecionado.');
+                        showGlobalToast('Não foi possível identificar as 6 dezenas no arquivo CSV.');
                     }
                 };
                 reader.readAsText(file, 'UTF-8');
             });
         }
 
+        // Proteção contra remoção acidental do container Shadow DOM
         const observerPix = new MutationObserver(() => {
             if (!document.body.contains(hostPix)) {
-                document.querySelector('#secao-pix .stat-card').appendChild(hostPix);
+                const card = document.querySelector('#secao-pix .stat-card');
+                if (card) card.appendChild(hostPix);
             }
         });
         observerPix.observe(document.body, { childList: true, subtree: true });
 
-        inicializarSupabaseDados();
+        // =====================================================================
+        // 5. ENVIO DE COMPROVANTE & INTEGRAÇÃO PWA SHARE TARGET
+        // =====================================================================
+        (function initComprovanteHandler() {
+            const dropzone = document.getElementById('dropzoneComprovante');
+            const inputFile = document.getElementById('inputArquivoComprovante');
+            const nomeArquivoLbl = document.getElementById('nomeArquivoComprovante');
+            const formComp = document.getElementById('formComprovante');
+            const statusLbl = document.getElementById('statusEnvioComprovante');
+            const alertaShare = document.getElementById('alertaShareTarget');
+            let arquivoSelecionado = null;
+
+            function setArquivoAtual(file) {
+                if (!file) return;
+                if (file.size > 10 * 1024 * 1024) {
+                    showGlobalToast('Arquivo muito grande! Máximo permitido: 10 MB.');
+                    return;
+                }
+                arquivoSelecionado = file;
+                nomeArquivoLbl.innerHTML = `<span class="text-success"><i class="bi bi-file-earmark-check-fill me-1"></i>${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>`;
+            }
+
+            // Verifica se o usuário chegou via PWA Share Target (sw.js)
+            async function verificarShareTargetCache() {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('received') === '1' && 'caches' in window) {
+                    try {
+                        const cache = await caches.open('shared-receipt-cache');
+                        const cachedResp = await cache.match('/shared-file');
+                        if (cachedResp) {
+                            const blob = await cachedResp.blob();
+                            const rawName = cachedResp.headers.get('X-File-Name') || 'comprovante_pix.pdf';
+                            const fileName = decodeURIComponent(rawName);
+                            const file = new File([blob], fileName, { type: blob.type || 'application/pdf' });
+                            setArquivoAtual(file);
+                            alertaShare.classList.remove('d-none');
+                            await cache.delete('/shared-file');
+                        }
+                    } catch (_) {}
+                }
+            }
+            verificarShareTargetCache();
+
+            dropzone.addEventListener('click', () => inputFile.click());
+            inputFile.addEventListener('change', (e) => setArquivoAtual(e.target.files?.[0]));
+
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dragover');
+            });
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+                if (e.dataTransfer?.files?.[0]) setArquivoAtual(e.dataTransfer.files[0]);
+            });
+
+            formComp.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!arquivoSelecionado) {
+                    showGlobalToast('Selecione ou anexe o arquivo do comprovante PIX.');
+                    return;
+                }
+
+                const btn = document.getElementById('btnEnviarComprovante');
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando comprovante...';
+                statusLbl.textContent = '';
+
+                const nome = document.getElementById('compNome').value.trim();
+                const valor = parseFloat(document.getElementById('compValor').value) || 50;
+                const banco = document.getElementById('compBanco').value.trim();
+                const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                const dispositivo = isMobile ? 'Mobile' : 'Desktop';
+                const agora = new Date();
+                const dataStr = agora.toLocaleDateString('pt-BR');
+                const horaStr = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                const ext = (arquivoSelecionado.name.split('.').pop() || 'PDF').toUpperCase();
+
+                try {
+                    if (!supabaseClient) throw new Error('Conexão com Supabase indisponível.');
+
+                    const safeFileName = `${Date.now()}_${arquivoSelecionado.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+                    let arquivoUrl = '';
+
+                    // Tenta upload no bucket 'comprovantes' do Supabase Storage
+                    const { data: upData, error: upErr } = await supabaseClient.storage
+                        .from('comprovantes')
+                        .upload(safeFileName, arquivoSelecionado, { upsert: true });
+
+                    if (!upErr && upData) {
+                        const { data: pubData } = supabaseClient.storage.from('comprovantes').getPublicUrl(safeFileName);
+                        arquivoUrl = pubData?.publicUrl || safeFileName;
+                    } else {
+                        arquivoUrl = `#arquivo_local_${safeFileName}`;
+                    }
+
+                    // Insere o registro na tabela Comprovantes
+                    const { error: insErr } = await supabaseClient.from('Comprovantes').insert([{
+                        nome,
+                        valor,
+                        banco,
+                        dispositivo,
+                        data: dataStr,
+                        hora: horaStr,
+                        arquivo_url: arquivoUrl,
+                        tipo_arquivo: ext
+                    }]);
+
+                    if (insErr) throw insErr;
+
+                    statusLbl.innerHTML = '<span class="text-success">✓ Comprovante enviado e registrado com sucesso! Boa sorte!</span>';
+                    showGlobalToast('Comprovante registrado no bolão!');
+                    formComp.reset();
+                    arquivoSelecionado = null;
+                    nomeArquivoLbl.textContent = 'Toque para selecionar o comprovante (PDF, JPG ou PNG)';
+                    alertaShare.classList.add('d-none');
+                } catch (err) {
+                    statusLbl.innerHTML = `<span class="text-danger">Não foi possível concluir o envio: ${err.message}</span>`;
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="bi bi-send-check-fill me-2"></i>Registrar Comprovante no Bolão';
+                }
+            });
+        })();
 
         // =====================================================================
-        // SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO (60 ESFERAS)
+        // 6. SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO (60 ESFERAS)
         // =====================================================================
         (() => {
             'use strict';
 
             const canvas = document.getElementById('globeCanvas');
+            if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
             const sliderDrawCount = document.getElementById('sliderDrawCount');
@@ -1849,7 +2057,6 @@
             const sliderRotorRpm = document.getElementById('sliderRotorRpm');
             const valRotorRpm = document.getElementById('valRotorRpm');
             const btnToggleGlobeSpin = document.getElementById('btnToggleGlobeSpin');
-            const iconGlobeSpin = document.getElementById('iconGlobeSpin');
             const labelGlobeSpin = document.getElementById('labelGlobeSpin');
             const btnTogglePauseGlobe = document.getElementById('btnTogglePauseGlobe');
             const iconPauseGlobe = document.getElementById('iconPauseGlobe');
@@ -1906,9 +2113,6 @@
             const telKinetic = document.getElementById('telKinetic');
             const telCollisions = document.getElementById('telCollisions');
 
-            const toastBanner = document.getElementById('toastBanner');
-            const toastMessage = document.getElementById('toastMessage');
-
             // Constantes Físicas & Padrão Francês (Ryo-Catteau / FDJ)
             const PHYS = {
                 GLOBE_RADIUS_M: 0.34,
@@ -1939,7 +2143,6 @@
                 { main: '#ec4899', dark: '#be185d', light: '#fbcfe8', band: '#9d174d' }
             ];
 
-            // Estado inicial: Rotação em 80 RPM (máximo) e Caos/Entropia em 100% (máximo)
             const state = {
                 balls: [],
                 drawnBalls: [],
@@ -1954,12 +2157,11 @@
                 ballDensityGcm3: 1.008,
                 isAutoDrawing: false,
                 autoDrawTimer: 0,
-                autoDrawInterval: 2.3,
+                autoDrawInterval: 2.1,
                 globeAngle: Math.PI * 0.5,
                 paddleAngle: Math.PI * 0.5,
                 isGlobeRotating: true,
                 globeRpm: 80,
-                savedRpmBeforePause: 80,
                 isGlobePaused: false,
                 paddleHalfX: 0.044,
                 paddleHalfY: 0.044,
@@ -1986,14 +2188,6 @@
                 }
             };
 
-            let toastTimeout = null;
-            function showToast(msg) {
-                toastMessage.textContent = msg;
-                toastBanner.classList.add('show');
-                clearTimeout(toastTimeout);
-                toastTimeout = setTimeout(() => toastBanner.classList.remove('show'), 2600);
-            }
-
             function ensureAudio() {
                 if (!state.audioEnabled) return null;
                 if (!state.audioCtx) {
@@ -2009,7 +2203,7 @@
             function playCollisionSound(impactSpeed, isWall = false) {
                 if (!state.audioEnabled || impactSpeed < 0.35) return;
                 const now = performance.now();
-                if (now - state.lastSoundTime < 26) return;
+                if (now - state.lastSoundTime < 28) return;
                 state.lastSoundTime = now;
                 const ctxAudio = ensureAudio();
                 if (!ctxAudio) return;
@@ -2026,7 +2220,7 @@
                     osc.frequency.setValueAtTime(baseFreq, t);
                     osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.42, t + 0.032);
 
-                    gain.gain.setValueAtTime(0.042 * intensity, t);
+                    gain.gain.setValueAtTime(0.038 * intensity, t);
                     gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.035);
 
                     osc.connect(gain);
@@ -2048,7 +2242,7 @@
                         const gain = ctxAudio.createGain();
                         osc.type = 'triangle';
                         osc.frequency.setValueAtTime(freq + (ballNumber % 5) * 8, t + idx * 0.055);
-                        gain.gain.setValueAtTime(0.07, t + idx * 0.055);
+                        gain.gain.setValueAtTime(0.065, t + idx * 0.055);
                         gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.055 + 0.24);
                         osc.connect(gain);
                         gain.connect(ctxAudio.destination);
@@ -2093,7 +2287,7 @@
                 }
 
                 if (showFeedback) {
-                    showToast(`Bolas atualizadas: ${clampedMassG}g e Ø ${clampedDiamMm}mm (ρ = ${state.ballDensityGcm3.toFixed(2)} g/cm³).`);
+                    showGlobalToast(`Bolas atualizadas: ${clampedMassG}g e Ø ${clampedDiamMm}mm (ρ = ${state.ballDensityGcm3.toFixed(2)} g/cm³).`);
                 }
             }
 
@@ -2162,7 +2356,7 @@
                 if (state.exitingBall) return false;
                 if (state.drawnBalls.length >= state.targetDrawCount) {
                     stopAutoDraw();
-                    showToast(`Limite da rodada (${state.targetDrawCount} bolas) já atingido!`);
+                    showGlobalToast(`Limite da rodada (${state.targetDrawCount} bolas) já atingido!`);
                     return false;
                 }
                 if (state.balls.length === 0) {
@@ -2210,13 +2404,13 @@
 
                 if (state.drawnBalls.length >= state.targetDrawCount) {
                     stopAutoDraw();
-                    showToast(`Sorteio concluído! ${state.targetDrawCount} bolas sorteadas.`);
+                    showGlobalToast(`Sorteio concluído! ${state.targetDrawCount} bolas sorteadas.`);
                 }
             }
 
             function startAutoDraw() {
                 if (state.drawnBalls.length >= state.targetDrawCount) {
-                    showToast('Rodada já completa! Clique em Reiniciar para um novo sorteio.');
+                    showGlobalToast('Rodada já completa! Clique em Reiniciar para um novo sorteio.');
                     return;
                 }
                 ensureAudio();
@@ -2960,7 +3154,7 @@
                 state.scalePxPerM = (size * 0.395) / PHYS.GLOBE_RADIUS_M;
             }
 
-            // Listeners de UI
+            // Event Listeners
             sliderDrawCount.addEventListener('input', () => {
                 state.targetDrawCount = Number(sliderDrawCount.value);
                 valDrawCount.textContent = `${state.targetDrawCount} bolas`;
@@ -2991,11 +3185,11 @@
                 if (state.isGlobeRotating) {
                     btnToggleGlobeSpin.className = 'btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold';
                     labelGlobeSpin.textContent = 'Globo: ON';
-                    showToast('Rotação da esfera do globo ativada.');
+                    showGlobalToast('Rotação da esfera do globo ativada.');
                 } else {
                     btnToggleGlobeSpin.className = 'btn btn-outline-secondary btn-sm py-0 px-2 rounded-2 font-mono';
                     labelGlobeSpin.textContent = 'Globo: OFF';
-                    showToast('Esfera do globo parada — apenas a pá interna gira.');
+                    showGlobalToast('Esfera do globo parada — apenas a pá interna gira.');
                 }
             });
 
@@ -3066,7 +3260,7 @@
             btnReset.addEventListener('click', () => {
                 stopAutoDraw();
                 initBalls();
-                showToast('Globo reiniciado com as 60 bolas numeradas.');
+                showGlobalToast('Globo reiniciado com as 60 bolas numeradas.');
             });
 
             chkSortAscending.addEventListener('change', renderDrawnTray);
@@ -3077,13 +3271,8 @@
                     ? [...state.drawnBalls].sort((a, b) => a.num - b.num)
                     : state.drawnBalls;
                 const text = list.map(b => String(b.num).padStart(2, '0')).join(' - ');
-                const tmp = document.createElement('textarea');
-                tmp.value = text;
-                document.body.appendChild(tmp);
-                tmp.select();
-                document.execCommand('copy');
-                document.body.removeChild(tmp);
-                showToast(`Números copiados: ${text}`);
+                copiarTextoSeguro(text);
+                showGlobalToast(`Números sorteados copiados: ${text}`);
             });
 
             btnToggleAudio.addEventListener('click', () => {
@@ -3123,7 +3312,6 @@
 
             window.addEventListener('resize', resizeCanvas);
 
-            // Loop Principal de Animação & Física
             let lastTime = 0;
             let telemetryAcc = 0;
 
@@ -3144,15 +3332,17 @@
                 requestAnimationFrame(mainLoop);
             }
 
-            window.addEventListener('load', () => {
-                updateBallPhysicalProperties(PHYS.DEFAULT_MASS_G, PHYS.DEFAULT_DIAMETER_MM, false);
-                updatePaddleSizeUI();
-                updateEntropyUI();
-                initBalls();
-                resizeCanvas();
-                requestAnimationFrame(mainLoop);
-            });
+            // Inicialização do Globo e do Banco
+            updateBallPhysicalProperties(PHYS.DEFAULT_MASS_G, PHYS.DEFAULT_DIAMETER_MM, false);
+            updatePaddleSizeUI();
+            updateEntropyUI();
+            initBalls();
+            resizeCanvas();
+            requestAnimationFrame(mainLoop);
         })();
+
+        // Dispara carregamento dos dados do Supabase e Estatísticas
+        inicializarSupabaseDados();
     </script>
 </body>
 </html>

@@ -3,27 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1f7a4c">
     <title>Mega da Virada - R$ 1 Bilhão | Bolão Oficial</title>
 
-    <!-- Bootstrap 5.3 & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
 
-    <!-- Supabase, Chart.js & QRCode.js -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-
-    <!-- Configuração Supabase (embutida com fallback para config.js externo no GitHub) -->
-    <script>
-        window.SUPABASE_CONFIG = window.SUPABASE_CONFIG || {
-            URL: "https://ccbloukgzddbgydgvsuy.supabase.co",
-            ANON_KEY: "sb_publishable_l-Z78lyObvlGFpgWwiXqeA_aIHLB-3n"
-        };
-    </script>
+    <script src="config.js"></script>
 
     <style>
         :root {
@@ -33,7 +22,6 @@
             --text-main: #1d2c23;
             --text-muted: #5b6d62;
             --emerald-soft: #1f7a4c;
-            --emerald-dark: #155936;
             --emerald-light: #e3f1ea;
             --amber-soft: #b57910;
             --amber-light: #fdf4e2;
@@ -44,10 +32,6 @@
             --sim-accent-cyan: #38bdf8;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
         body {
             background: linear-gradient(180deg, #eef4f0 0%, #f6f4ed 55%, #f2f6f3 100%);
             color: var(--text-main);
@@ -55,11 +39,9 @@
             overflow-x: hidden;
         }
 
-        /* Navbar */
         .navbar-custom {
-            background: rgba(252, 253, 251, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(252, 253, 251, 0.92);
+            backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-soft);
         }
 
@@ -67,17 +49,16 @@
             font-weight: 900;
             letter-spacing: -0.5px;
             color: var(--emerald-soft);
-            font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+            font-size: 1.35rem;
         }
 
-        /* Hero Section */
         .hero-box {
             position: relative;
             border-radius: 22px;
             overflow: hidden;
             border: 1px solid var(--border-soft);
             box-shadow: 0 12px 30px rgba(29, 44, 35, 0.07);
-            min-height: 520px;
+            min-height: 510px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -86,7 +67,8 @@
 
         #rainCanvas {
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             z-index: 1;
@@ -98,8 +80,7 @@
             z-index: 2;
             text-align: center;
             padding: 2rem 1rem;
-            max-width: 860px;
-            width: 100%;
+            max-width: 840px;
         }
 
         .prize-badge {
@@ -110,23 +91,22 @@
             padding: 6px 16px;
             border-radius: 50px;
             font-weight: 800;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             text-transform: uppercase;
             letter-spacing: 1.2px;
             margin-bottom: 0.85rem;
         }
 
         .prize-value {
-            font-size: clamp(1.85rem, 5.8vw, 4.1rem);
+            font-size: clamp(2rem, 5.8vw, 4.1rem);
             font-weight: 900;
             line-height: 1.08;
             color: var(--emerald-soft);
-            margin: 0.35rem 0;
-            letter-spacing: -0.02em;
+            margin: 0.4rem 0;
         }
 
         .last-draw-card {
-            background: rgba(252, 253, 251, 0.94);
+            background: rgba(252, 253, 251, 0.92);
             backdrop-filter: blur(8px);
             border: 1px solid var(--border-soft);
             border-radius: 16px;
@@ -136,13 +116,13 @@
         }
 
         .mega-ball {
-            width: 46px;
-            height: 46px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             background: linear-gradient(145deg, #2b935e, #196940);
             color: #ffffff;
             font-weight: 800;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -151,15 +131,6 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        @media (max-width: 400px) {
-            .mega-ball {
-                width: 39px;
-                height: 39px;
-                font-size: 1rem;
-            }
-        }
-
-        /* Cards & Panels */
         .stat-card {
             background: var(--surface-card);
             border: 1px solid var(--border-soft);
@@ -171,7 +142,7 @@
         }
 
         .stat-card:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
             box-shadow: 0 12px 26px rgba(29, 44, 35, 0.08);
         }
 
@@ -192,10 +163,10 @@
             align-items: center;
             justify-content: space-between;
             background: var(--surface-tint);
-            padding: 7px 12px;
+            padding: 6px 12px;
             border-radius: 10px;
             margin-bottom: 6px;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
         }
 
         .dezena-num-hot {
@@ -228,17 +199,15 @@
             color: #ffffff;
             font-weight: 800;
             border: none;
-            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
         .btn-soft-gold:hover {
             background-color: #97640b;
             color: #ffffff;
-            transform: translateY(-1px);
         }
 
         /* =====================================================================
-           JANELA DO SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO
+           JANELA DO SIMULADOR DE GLOBO SORTEADOR
            ===================================================================== */
         .sim-window-frame {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -291,8 +260,8 @@
             position: relative;
             width: 100%;
             aspect-ratio: 1 / 1;
-            max-width: 520px;
-            max-height: 520px;
+            max-width: 540px;
+            max-height: 540px;
             margin: 0 auto;
             border-radius: 1rem;
             background: radial-gradient(circle at 50% 42%, #13213d 0%, #09101f 75%, #050811 100%);
@@ -376,7 +345,7 @@
         }
 
         .sim-window-frame .telemetry-label {
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: #94a3b8;
@@ -384,7 +353,7 @@
 
         .sim-window-frame .telemetry-val {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: #f8fafc;
         }
@@ -425,37 +394,32 @@
             right: 12px;
             display: flex;
             justify-content: space-between;
-            gap: 6px;
             pointer-events: none;
             z-index: 5;
         }
 
         .sim-window-frame .hud-pill {
-            background: rgba(7, 11, 20, 0.78);
+            background: rgba(7, 11, 20, 0.72);
             backdrop-filter: blur(6px);
             border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 0.6rem;
             padding: 0.3rem 0.65rem;
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             color: #cbd5e1;
         }
 
-        /* Toast Notification */
         .toast-banner {
             position: fixed;
             bottom: 18px;
             right: 18px;
-            left: 18px;
-            max-width: 420px;
-            margin-left: auto;
-            z-index: 1060;
-            background: rgba(15, 23, 42, 0.96);
+            z-index: 1055;
+            background: rgba(15, 23, 42, 0.95);
             border: 1px solid rgba(56, 189, 248, 0.45);
             color: #f8fafc;
-            padding: 0.8rem 1.15rem;
-            border-radius: 0.85rem;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-            transform: translateY(150%);
+            padding: 0.75rem 1.1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+            transform: translateY(130%);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -466,9 +430,8 @@
 </head>
 <body>
 
-    <!-- Barra de Navegação -->
-    <nav class="navbar navbar-custom sticky-top py-2 py-md-3">
-        <div class="container d-flex justify-content-between align-items-center gap-2">
+    <nav class="navbar navbar-custom sticky-top py-3">
+        <div class="container d-flex justify-content-between align-items-center">
             <a href="login.html" class="btn btn-outline-success btn-sm fw-bold rounded-pill px-3">
                 <i class="bi bi-shield-lock-fill me-1"></i> Admin Area
             </a>
@@ -476,10 +439,7 @@
                 <a href="#janela-simulador" class="btn btn-outline-dark btn-sm fw-bold rounded-pill px-3 d-none d-md-inline-flex align-items-center gap-1">
                     <i class="bi bi-globe2 text-primary"></i> Globo Sorteador
                 </a>
-                <a href="#secao-pix" class="btn btn-success btn-sm fw-bold rounded-pill px-3 d-none d-sm-inline-flex align-items-center gap-1">
-                    <i class="bi bi-qr-code"></i> Pagar PIX
-                </a>
-                <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-1" href="index.html">
+                <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="index.html">
                     <span>MEGA DA VIRADA</span>
                     <i class="bi bi-clover-fill" style="color: var(--amber-soft);"></i>
                 </a>
@@ -487,34 +447,32 @@
         </div>
     </nav>
 
-    <main class="container my-3 my-md-4">
+    <main class="container my-4">
 
-        <!-- 1. HERO ANIMADO COM CHUVA DE BOLAS E ÚLTIMO CONCURSO -->
-        <section class="hero-box mb-4 mb-md-5">
+        <section class="hero-box mb-4">
             <canvas id="rainCanvas"></canvas>
             <div class="hero-content">
                 <span class="prize-badge"><i class="bi bi-stars me-1"></i> Edição Especial Histórica</span>
-                <h1 class="fw-bold text-uppercase fs-4 fs-md-3 mb-1">Aposte agora na Mega-Sena da Virada!</h1>
+                <h1 class="fw-bold text-uppercase fs-3 mb-1">Aposte agora na Mega-Sena da Virada!</h1>
                 <div class="prize-value">R$ 1.000.000.000,00</div>
-                <p class="fs-6 fs-md-5 fw-bold text-uppercase mb-3" style="color: var(--amber-soft);">
+                <p class="fs-5 fw-bold text-uppercase mb-3" style="color: var(--amber-soft);">
                     UM BILHÃO DE REAIS EM PRÊMIO!
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
                     <a href="#secao-pix" class="btn btn-soft-gold btn-lg rounded-pill px-4 shadow-sm">
-                        <i class="bi bi-qr-code-scan me-2"></i>Participar por <span id="heroPixValue">R$ 50,00</span>
+                        <i class="bi bi-qr-code-scan me-2"></i>Participar por <span id="bannerValorPix">R$ 50,00</span>
                     </a>
                     <a href="#janela-simulador" class="btn btn-outline-success btn-lg rounded-pill px-4 fw-bold shadow-sm bg-white bg-opacity-75">
                         <i class="bi bi-globe2 me-2"></i>Simular Globo Sorteador
                     </a>
                 </div>
 
-                <!-- Card Último Concurso -->
-                <div class="last-draw-card mx-auto" style="max-width: 640px;">
+                <div class="last-draw-card mx-auto" style="max-width: 620px;">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                         <span class="badge text-uppercase px-3 py-2" style="background: var(--emerald-light); color: var(--emerald-soft);">
                             <i class="bi bi-trophy-fill me-1" style="color: var(--amber-soft);"></i> Último Concurso: <strong id="ultimoConcursoNum">---</strong>
                         </span>
-                        <span class="small fw-semibold" style="color: var(--text-muted);" id="ultimoConcursoData">Data: --/--/----</span>
+                        <span class="small" style="color: var(--text-muted);" id="ultimoConcursoData">Data: --/--/----</span>
                     </div>
                     <div class="d-flex justify-content-center flex-wrap gap-2 gap-md-3 my-2" id="ultimoConcursoBolas">
                         <span class="mega-ball">--</span>
@@ -524,29 +482,27 @@
                         <span class="mega-ball">--</span>
                         <span class="mega-ball">--</span>
                     </div>
-                    <div class="mt-3 small fw-semibold" style="color: var(--amber-soft);" id="ultimoConcursoInfo">
-                        Carregando histórico oficial dos sorteios...
+                    <div class="mt-3" id="ultimoConcursoInfo">
+                        <span class="badge bg-secondary px-3 py-2">Carregando resultado...</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. PAINEL DE INTELIGÊNCIA & ESTATÍSTICAS OFICIAIS -->
-        <section class="mb-5" id="secao-estatisticas">
+        <section class="mb-5">
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
                 <h2 class="fw-bold fs-4 m-0"><i class="bi bi-bar-chart-line-fill me-2" style="color: var(--emerald-soft);"></i>Inteligência & Estatísticas Oficiais</h2>
-                <span class="badge rounded-pill px-3 py-2 fw-bold" style="background: var(--emerald-light); color: var(--emerald-soft);" id="totalConcursosBadge">0 concursos analisados</span>
+                <span class="badge rounded-pill px-3 py-2" style="background: var(--emerald-light); color: var(--emerald-soft);" id="totalConcursosBadge">0 concursos analisados</span>
             </div>
 
             <div class="row g-4">
-                <!-- Calculadora de Probabilidades (6 a 20 dezenas) -->
                 <div class="col-12 col-lg-6">
                     <div class="stat-card">
                         <div class="stat-title">
                             <i class="bi bi-sliders"></i> Probabilidade & Valor da Aposta (6 a 20 Dezenas)
                         </div>
                         <label for="sliderDezenas" class="form-label d-flex justify-content-between align-items-center">
-                            <span class="small fw-semibold">Quantidade de dezenas marcadas:</span>
+                            <span>Quantidade de dezenas marcadas:</span>
                             <span class="badge fs-6 fw-bold" style="background: var(--amber-light); color: var(--amber-soft);" id="lblQtdDezenas">6 dezenas</span>
                         </label>
                         <input type="range" class="form-range my-2" min="6" max="20" step="1" value="6" id="sliderDezenas">
@@ -586,7 +542,6 @@
                     </div>
                 </div>
 
-                <!-- Gráfico de Rosca: Pares vs Ímpares -->
                 <div class="col-12 col-lg-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -601,7 +556,6 @@
                     </div>
                 </div>
 
-                <!-- Gráfico de Barras: Faixas de Soma -->
                 <div class="col-12 col-lg-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -616,7 +570,6 @@
                     </div>
                 </div>
 
-                <!-- Top 6 Quentes & Top 6 Frias -->
                 <div class="col-12 col-lg-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -624,18 +577,17 @@
                         </div>
                         <div class="row g-3">
                             <div class="col-6">
-                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #c84b31;"><i class="bi bi-thermometer-high"></i> Top 6 Quentes</h6>
+                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #c84b31;"><i class="bi bi-thermometer-high"></i> Top 6 Mais Quentes</h6>
                                 <div id="listaQuentes"></div>
                             </div>
                             <div class="col-6">
-                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #2b6cb0;"><i class="bi bi-snow"></i> Top 6 Frias</h6>
+                                <h6 class="small fw-bold text-uppercase mb-2" style="color: #2b6cb0;"><i class="bi bi-snow"></i> Top 6 Mais Frias</h6>
                                 <div id="listaFrias"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Ranking de Estados Ganhadores -->
                 <div class="col-12 col-md-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -645,7 +597,6 @@
                     </div>
                 </div>
 
-                <!-- Raio-X Histórico Extra -->
                 <div class="col-12 col-md-6">
                     <div class="stat-card">
                         <div class="stat-title">
@@ -659,12 +610,13 @@
             </div>
         </section>
 
-        <!-- 3. JANELA DO SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO -->
+        <!-- =====================================================================
+             JANELA DO SIMULADOR DE GLOBO SORTEADOR (POSICIONADA ANTES DO PIX)
+             ===================================================================== -->
         <section class="mb-5" id="janela-simulador">
             <div class="sim-window-frame" data-bs-theme="dark">
-                <!-- Barra de Título -->
                 <div class="sim-window-titlebar">
-                    <div class="d-flex align-items-center gap-2 gap-sm-3">
+                    <div class="d-flex align-items-center gap-3">
                         <div class="window-dots" aria-hidden="true">
                             <span class="window-dot" style="background: #ff5f56;"></span>
                             <span class="window-dot" style="background: #ffbd2e;"></span>
@@ -677,41 +629,39 @@
                     </div>
 
                     <div class="d-flex align-items-center gap-2">
-                        <button id="btnToggleAudio" class="btn btn-outline-secondary btn-sm rounded-3 py-1 px-2" title="Ativar/Silenciar Efeitos Sonoros">
+                        <button id="btnToggleAudio" class="btn btn-outline-secondary btn-sm rounded-3 py-0 px-2" title="Ativar/Silenciar Efeitos Sonoros">
                             <i class="bi bi-volume-up-fill" id="audioIcon"></i>
                             <span class="d-none d-sm-inline" id="audioLabel">Som</span>
                         </button>
-                        <button class="btn btn-outline-info btn-sm rounded-3 py-1 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#simWindowBody" aria-expanded="true" aria-controls="simWindowBody" id="btnCollapseSimWindow">
+                        <button class="btn btn-outline-info btn-sm rounded-3 py-0 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#simWindowBody" aria-expanded="true" aria-controls="simWindowBody" id="btnCollapseSimWindow">
                             <i class="bi bi-dash-square" id="iconCollapseSim"></i>
                             <span class="d-none d-sm-inline" id="labelCollapseSim">Minimizar</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Corpo da Janela -->
                 <div class="collapse show" id="simWindowBody">
                     <div class="p-3 p-lg-4">
                         <div class="row g-4">
-                            <!-- Globo Principal e Controles -->
+
                             <div class="col-12 col-lg-8 mx-auto d-flex flex-column gap-3" id="simGlobeMainCol">
                                 <div class="glass-card p-3">
                                     <div id="canvasWrapper">
                                         <div class="overlay-hud">
                                             <div class="hud-pill font-mono">
                                                 <i class="bi bi-circle-fill text-success me-1" style="font-size: 0.55rem;"></i>
-                                                Globo: <strong id="hudRemaining" class="text-white">60</strong>/60
+                                                No Globo: <strong id="hudRemaining" class="text-white">60</strong>/60
                                             </div>
                                             <div class="hud-pill font-mono">
                                                 Sorteio: <strong id="hudDrawnCount" class="text-warning">0</strong> / <strong id="hudTargetCount" class="text-info">6</strong>
                                             </div>
                                             <div class="hud-pill font-mono d-none d-sm-block">
-                                                Rotação: <strong id="hudRpm" class="text-info">80</strong> RPM
+                                                Globo: <strong id="hudRpm" class="text-info">80</strong> RPM
                                             </div>
                                         </div>
                                         <canvas id="globeCanvas"></canvas>
                                     </div>
 
-                                    <!-- Botões Principais -->
                                     <div class="row g-2 mt-3">
                                         <div class="col-12 col-sm-4">
                                             <button id="btnStartAuto" class="btn btn-glow-primary w-100 py-2 rounded-3 d-flex align-items-center justify-content-center gap-2">
@@ -740,7 +690,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Bandeja de Bolas Sorteadas -->
                                 <div class="glass-card p-3">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                                         <div class="d-flex align-items-center gap-2">
@@ -752,7 +701,7 @@
                                                 <input class="form-check-input" type="checkbox" id="chkSortAscending" />
                                                 <label class="form-check-label small text-secondary" for="chkSortAscending">Ordem Crescente</label>
                                             </div>
-                                            <button id="btnCopyResults" class="btn btn-sm btn-outline-info rounded-3 py-1 px-2" disabled>
+                                            <button id="btnCopyResults" class="btn btn-sm btn-outline-info rounded-3 py-0 px-2" disabled>
                                                 <i class="bi bi-clipboard"></i> Copiar
                                             </button>
                                         </div>
@@ -766,17 +715,14 @@
                                 </div>
                             </div>
 
-                            <!-- Painel Colapsável de Parâmetros Avançados -->
                             <div class="col-12 collapse" id="simAdvancedParamsPanel">
                                 <div class="row g-3 pt-1">
-                                    <!-- Coluna 1: Configuração do Sorteio & Mecanismo -->
                                     <div class="col-12 col-lg-6">
                                         <div class="glass-card p-3 h-100">
                                             <h3 class="h6 fw-bold text-white mb-3 d-flex align-items-center gap-2">
                                                 <i class="bi bi-sliders text-info"></i> Configuração do Sorteio & Mecanismo
                                             </h3>
 
-                                            <!-- Quantidade de Bolas Sorteadas (6 a 20) -->
                                             <div class="mb-3 p-3 rounded-3" style="background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);">
                                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                                     <label for="sliderDrawCount" class="form-label mb-0 fw-semibold text-white">
@@ -792,7 +738,6 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Especificação Física das Bolas -->
                                             <div class="mb-3 p-3 rounded-3" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);">
                                                 <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
                                                     <span class="small fw-bold text-white">
@@ -828,7 +773,7 @@
 
                                                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-1 pt-1 border-top border-secondary border-opacity-25" style="font-size: 0.7rem;">
                                                     <span class="text-secondary">
-                                                        <i class="bi bi-award text-warning me-1"></i>Padrão Francês (<em>Ryo-Catteau / FDJ</em>): Borracha Natural Maciça (Shore A 74)
+                                                        <i class="bi bi-award text-warning me-1"></i>Padrão Francês (<em>Ryo-Catteau / FDJ</em>): Borracha Natural Maciça Vulcanizada (Shore A 74)
                                                     </span>
                                                     <button type="button" id="btnPresetFrenchRubber" class="btn btn-link btn-sm text-info p-0 text-decoration-none font-mono" style="font-size: 0.7rem;">
                                                         [Restaurar 66g / 50mm]
@@ -836,17 +781,16 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Velocidade de Rotação (RPM) -->
                                             <div class="mb-3">
                                                 <div class="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-1">
                                                     <label for="sliderRotorRpm" class="form-label mb-0 small fw-semibold text-light">
                                                         <i class="bi bi-arrow-repeat text-warning me-1"></i> Rotação (RPM)
                                                     </label>
                                                     <div class="d-flex align-items-center gap-1">
-                                                        <button id="btnToggleGlobeSpin" class="btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold" style="font-size: 0.71rem;">
+                                                        <button id="btnToggleGlobeSpin" class="btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold" style="font-size: 0.71rem;" title="Ligar/Desligar rotação da esfera do globo (mantendo a pá girando)">
                                                             <i class="bi bi-globe2" id="iconGlobeSpin"></i> <span id="labelGlobeSpin">Globo: ON</span>
                                                         </button>
-                                                        <button id="btnTogglePauseGlobe" class="btn btn-outline-warning btn-sm py-0 px-2 rounded-2 font-mono" style="font-size: 0.71rem;">
+                                                        <button id="btnTogglePauseGlobe" class="btn btn-outline-warning btn-sm py-0 px-2 rounded-2 font-mono" style="font-size: 0.71rem;" title="Pausar/Retomar rotação geral">
                                                             <i class="bi bi-pause-fill" id="iconPauseGlobe"></i> <span id="labelPauseGlobe">Ativo</span>
                                                         </button>
                                                         <span class="font-mono small text-warning fw-bold ms-1" id="valRotorRpm">80 RPM</span>
@@ -860,7 +804,6 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Área da Pá Interna -->
                                             <div class="mb-3 p-2 rounded-3" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28);">
                                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                                     <span class="small fw-semibold text-white">
@@ -873,9 +816,9 @@
                                                         <div class="d-flex align-items-center justify-content-between bg-dark bg-opacity-50 p-1 px-2 rounded-2 border border-secondary border-opacity-25">
                                                             <span class="small text-secondary font-mono">Eixo X:</span>
                                                             <div class="d-flex align-items-center gap-1">
-                                                                <button id="btnDecPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono">-</button>
+                                                                <button id="btnDecPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Diminuir largura X da pá">-</button>
                                                                 <span class="font-mono small text-white" id="valPaddleX" style="min-width: 44px; text-align: center;">8.8cm</span>
-                                                                <button id="btnIncPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono">+</button>
+                                                                <button id="btnIncPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Aumentar largura X da pá">+</button>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -883,27 +826,26 @@
                                                         <div class="d-flex align-items-center justify-content-between bg-dark bg-opacity-50 p-1 px-2 rounded-2 border border-secondary border-opacity-25">
                                                             <span class="small text-secondary font-mono">Eixo Y:</span>
                                                             <div class="d-flex align-items-center gap-1">
-                                                                <button id="btnDecPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono">-</button>
+                                                                <button id="btnDecPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Diminuir altura Y da pá">-</button>
                                                                 <span class="font-mono small text-white" id="valPaddleY" style="min-width: 44px; text-align: center;">8.8cm</span>
-                                                                <button id="btnIncPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono">+</button>
+                                                                <button id="btnIncPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Aumentar altura Y da pá">+</button>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            <!-- Algoritmo de Caos / Entropia -->
                                             <div class="mb-3 p-2 rounded-3" style="background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.32);">
                                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                                     <span class="small fw-semibold text-white">
                                                         <i class="bi bi-shuffle text-info me-1"></i> Algoritmo de Caos / Entropia
                                                     </span>
                                                     <div class="d-flex align-items-center gap-1">
-                                                        <button id="btnDecreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono">
+                                                        <button id="btnDecreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono" title="Diminuir Caos/Entropia">
                                                             <i class="bi bi-dash-lg"></i>
                                                         </button>
                                                         <span class="badge text-white font-mono px-2 py-1" id="valEntropyLevel" style="background-color: #7e22ce; min-width: 54px;">100%</span>
-                                                        <button id="btnIncreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono">
+                                                        <button id="btnIncreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono" title="Aumentar Caos/Entropia">
                                                             <i class="bi bi-plus-lg"></i>
                                                         </button>
                                                     </div>
@@ -917,7 +859,6 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Pá Quadrada & Status da Válvula -->
                                             <div class="row g-2">
                                                 <div class="col-6">
                                                     <div class="form-check form-switch p-2 ps-5 rounded-3 border border-secondary border-opacity-25 bg-dark bg-opacity-50">
@@ -935,7 +876,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Coluna 2: Leis da Física & Referenciais Cósmicos -->
                                     <div class="col-12 col-lg-6">
                                         <div class="glass-card p-3 h-100">
                                             <div class="d-flex align-items-center justify-content-between mb-2">
@@ -959,15 +899,15 @@
                                                 <div class="p-2 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25">
                                                     <div class="d-flex align-items-center justify-content-between">
                                                         <div>
-                                                            <div class="small fw-semibold text-white">Ar Interno & Aerodinâmica (ρ<sub>ar</sub>)</div>
-                                                            <div class="text-secondary" style="font-size: 0.72rem;">Arrasto viscoso, empuxo de Arquimedes, efeito Magnus & fluxo</div>
+                                                            <div class="small fw-semibold text-white">Ar Interno & Aerodinâmica (ρ_ar)</div>
+                                                            <div class="text-secondary" style="font-size: 0.72rem;">Arrasto viscoso, empuxo de Arquimedes, efeito Magnus & fluxo convectivo</div>
                                                         </div>
                                                         <div class="form-check form-switch mb-0">
                                                             <input class="form-check-input" type="checkbox" id="chkInternalAir" checked />
                                                         </div>
                                                     </div>
                                                     <div class="mt-2 pt-1 border-top border-secondary border-opacity-25 d-flex align-items-center gap-2">
-                                                        <span class="text-secondary font-mono" style="font-size: 0.7rem;">Densidade:</span>
+                                                        <span class="text-secondary font-mono" style="font-size: 0.7rem;">Densidade/Pressão:</span>
                                                         <input type="range" class="form-range flex-grow-1" id="sliderAirDensity" min="0.2" max="3.0" step="0.1" value="1.2" />
                                                         <span class="font-mono small text-info" id="valAirDensity" style="min-width: 68px; text-align: right;">1.23 kg/m³</span>
                                                     </div>
@@ -986,7 +926,7 @@
                                                 <div class="mt-1">
                                                     <div class="d-flex justify-content-between align-items-center">
                                                         <label for="sliderCosmicAmp" class="small text-secondary">
-                                                            Amplificador Didático das Forças Inerciais
+                                                            Amplificador Didático das Forças Inerciais (Coriolis/Galáctica)
                                                         </label>
                                                         <span class="font-mono small text-info" id="valCosmicAmp">10⁴×</span>
                                                     </div>
@@ -1002,7 +942,7 @@
                                             <div class="row g-2">
                                                 <div class="col-6">
                                                     <div class="telemetry-box">
-                                                        <div class="telemetry-label">Gravidade Efetiva</div>
+                                                        <div class="telemetry-label">Gravidade Efetiva (g_ef)</div>
                                                         <div class="telemetry-val text-info" id="telGravity">9.788 m/s²</div>
                                                     </div>
                                                 </div>
@@ -1020,7 +960,7 @@
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="telemetry-box">
-                                                        <div class="telemetry-label">Translação Galáctica</div>
+                                                        <div class="telemetry-label">Translação Sol-Galáxia</div>
                                                         <div class="telemetry-val text-success" id="telGalactic">220.0 km/s</div>
                                                     </div>
                                                 </div>
@@ -1048,21 +988,22 @@
                                     </div>
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. PAGAMENTO PIX OFICIAL (SHADOW DOM BLINDADO) -->
-        <section class="row g-4 mb-5 justify-content-center" id="secao-pix">
-            <div class="col-12 col-lg-8 col-xl-7">
+        <!-- PAGAMENTO PIX (EXIBE CHAVE E VALOR TORNADOS VISÍVEIS PELA PG_ADMIN) -->
+        <section class="row justify-content-center mb-5" id="secao-pix">
+            <div class="col-12 col-lg-6">
                 <div class="stat-card">
                     <div class="stat-title">
-                        <span><i class="bi bi-shield-check"></i> Pagamento PIX Oficial</span>
+                        <span><i class="bi bi-shield-check"></i> Pagamento PIX</span>
                     </div>
                     <p class="small mb-3" style="color: var(--text-muted);">
-                        Escaneie o QR Code no aplicativo do seu banco ou clique em <strong>Copiar chave PIX</strong> (Copia e Cola). O valor da cota já está preenchido no código.
+                        Se for usar o QR CODE, na área do PIX de seu banco, clique em escanear. <br> Se for usar o botão <strong>COPIAR CHAVE PIX</strong>, apenas cole no campo correspondente.
                     </p>
                     <div id="pix-blindado-host"></div>
                 </div>
@@ -1074,66 +1015,30 @@
         Sistema de Gestão de Bolão & Estatísticas • ACB todos os direitos reservados
     </footer>
 
-    <!-- Toast Notification -->
+    <!-- Notificação Toast -->
     <div id="toastBanner" class="toast-banner d-flex align-items-center gap-2">
         <i class="bi bi-info-circle-fill text-info"></i>
         <span id="toastMessage" class="small fw-medium">Mensagem</span>
     </div>
 
-    <!-- Bootstrap Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
         // =====================================================================
-        // UTILITÁRIOS GLOBAIS (CLIPBOARD COMPATÍVEL COM IFRAME & TOAST)
-        // =====================================================================
-        let globalToastTimer = null;
-        function showGlobalToast(msg) {
-            const banner = document.getElementById('toastBanner');
-            const label = document.getElementById('toastMessage');
-            if (!banner || !label) return;
-            label.textContent = msg;
-            banner.classList.add('show');
-            clearTimeout(globalToastTimer);
-            globalToastTimer = setTimeout(() => banner.classList.remove('show'), 2800);
-        }
-
-        function copiarTextoSeguro(texto) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = texto;
-                ta.style.position = 'fixed';
-                ta.style.left = '-9999px';
-                document.body.appendChild(ta);
-                ta.select();
-                const ok = document.execCommand('copy');
-                document.body.removeChild(ta);
-                if (ok) return true;
-            } catch (_) {}
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(texto).catch(() => {});
-                return true;
-            }
-            return false;
-        }
-
-        // =====================================================================
-        // 1. ANIMAÇÃO DE CHUVA DE BOLAS NO HERO DA MEGA DA VIRADA
+        // ANIMAÇÃO DE CHUVA DE BOLAS NO HERO DA MEGA DA VIRADA
         // =====================================================================
         (function initRainAnimation() {
             const canvas = document.getElementById('rainCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            if (!ctx) return;
-
             let width, height, waterLevel;
             const balls = [];
             const dollars = [];
             const ripples = [];
 
             function resize() {
-                width = canvas.width = canvas.offsetWidth || window.innerWidth;
-                height = canvas.height = canvas.offsetHeight || 520;
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
                 waterLevel = height * 0.82;
             }
             window.addEventListener('resize', resize);
@@ -1142,7 +1047,7 @@
             function spawnBall() {
                 if (balls.length < 24) {
                     balls.push({
-                        x: Math.random() * Math.max(40, width - 40) + 20,
+                        x: Math.random() * (width - 40) + 20,
                         y: -30,
                         r: 15 + Math.random() * 4,
                         vy: 2.0 + Math.random() * 2.2,
@@ -1191,7 +1096,7 @@
                     ctx.stroke();
 
                     ctx.fillStyle = '#ffffff';
-                    ctx.font = 'bold 11px JetBrains Mono, monospace';
+                    ctx.font = 'bold 11px JetBrains Mono';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(b.num, b.x, b.y);
@@ -1232,7 +1137,7 @@
                     ctx.save();
                     ctx.globalAlpha = d.alpha;
                     ctx.fillStyle = '#9e6708';
-                    ctx.font = `800 ${Math.floor(17 * d.scale)}px Montserrat, sans-serif`;
+                    ctx.font = `800 ${Math.floor(17 * d.scale)}px Montserrat`;
                     ctx.textAlign = 'center';
                     ctx.fillText('R$', d.x, d.y);
                     ctx.restore();
@@ -1244,7 +1149,7 @@
         })();
 
         // =====================================================================
-        // 2. PROBABILIDADES (BASE R$ 6,00) & ESTATÍSTICAS OFICIAIS MEGA DA VIRADA
+        // PROBABILIDADES (BASE R$ 6,00) & ESTATÍSTICAS OFICIAIS MEGA DA VIRADA
         // =====================================================================
         const TABELA_MEGA = {
             6:  { valor: 6.00,      sena: 50063860, quina: 154518, quadra: 2332 },
@@ -1269,41 +1174,72 @@
             sliderDezenas.addEventListener('input', () => {
                 const qtd = Number(sliderDezenas.value);
                 const info = TABELA_MEGA[qtd] || TABELA_MEGA[6];
-                const elQtd = document.getElementById('lblQtdDezenas');
-                const elVal = document.getElementById('lblValorAposta');
-                const elSena = document.getElementById('lblChanceSena');
-                const elQuina = document.getElementById('lblChanceQuina');
-                const elQuadra = document.getElementById('lblChanceQuadra');
-                if (elQtd) elQtd.textContent = `${qtd} dezenas`;
-                if (elVal) elVal.textContent = info.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                if (elSena) elSena.textContent = info.sena.toLocaleString('pt-BR');
-                if (elQuina) elQuina.textContent = info.quina.toLocaleString('pt-BR');
-                if (elQuadra) elQuadra.textContent = info.quadra.toLocaleString('pt-BR');
+                document.getElementById('lblQtdDezenas').textContent = `${qtd} dezenas`;
+                document.getElementById('lblValorAposta').textContent = info.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                document.getElementById('lblChanceSena').textContent = info.sena.toLocaleString('pt-BR');
+                document.getElementById('lblChanceQuina').textContent = info.quina.toLocaleString('pt-BR');
+                document.getElementById('lblChanceQuadra').textContent = info.quadra.toLocaleString('pt-BR');
             });
         }
 
-        // Histórico oficial consolidado da Mega da Virada (2009–2024) como fallback imediato
         const CONCURSOS_FALLBACK = [
-            { concurso: 2810, data: '31/12/2024', dezenas: [1, 17, 19, 29, 50, 57], ufs: ['SP', 'MG', 'PR', 'BA', 'DF'] },
-            { concurso: 2670, data: '31/12/2023', dezenas: [21, 24, 33, 41, 48, 56], ufs: ['SP', 'MG', 'SC', 'BA'] },
-            { concurso: 2550, data: '31/12/2022', dezenas: [4, 5, 10, 34, 58, 59], ufs: ['SP', 'MG', 'RJ', 'PR'] },
-            { concurso: 2440, data: '31/12/2021', dezenas: [12, 15, 23, 32, 33, 46], ufs: ['SP', 'RJ'] },
-            { concurso: 2330, data: '31/12/2020', dezenas: [17, 20, 22, 35, 41, 42], ufs: ['SP', 'AM'] },
-            { concurso: 2220, data: '31/12/2019', dezenas: [3, 35, 38, 40, 57, 58], ufs: ['SP', 'MT', 'SC'] },
-            { concurso: 2110, data: '31/12/2018', dezenas: [5, 10, 12, 18, 25, 33], ufs: ['SP', 'RJ', 'MG', 'BA', 'PR'] },
-            { concurso: 2000, data: '31/12/2017', dezenas: [3, 6, 10, 17, 34, 37], ufs: ['SP', 'RJ', 'MG', 'BA', 'SC'] },
-            { concurso: 1890, data: '31/12/2016', dezenas: [5, 11, 22, 24, 51, 53], ufs: ['SP', 'MG', 'BA', 'CE', 'MS'] },
-            { concurso: 1775, data: '31/12/2015', dezenas: [2, 18, 31, 42, 51, 56], ufs: ['SP', 'ES', 'AL'] },
-            { concurso: 1665, data: '31/12/2014', dezenas: [1, 5, 11, 16, 20, 56], ufs: ['SP', 'DF', 'MT'] },
-            { concurso: 1560, data: '31/12/2013', dezenas: [20, 30, 36, 38, 47, 53], ufs: ['SP', 'PR', 'BA', 'AL'] },
-            { concurso: 1455, data: '31/12/2012', dezenas: [14, 32, 33, 36, 41, 52], ufs: ['SP', 'GO'] },
-            { concurso: 1350, data: '31/12/2011', dezenas: [3, 4, 29, 36, 45, 55], ufs: ['SP', 'DF', 'CE', 'BA', 'MG'] },
-            { concurso: 1245, data: '31/12/2010', dezenas: [2, 10, 34, 37, 43, 50], ufs: ['SP', 'MG', 'PR', 'ES'] },
-            { concurso: 1140, data: '31/12/2009', dezenas: [10, 27, 40, 46, 49, 58], ufs: ['SP', 'DF'] }
+            { concurso: 2955, data: '01/01/2026', dezenas: [9, 13, 21, 32, 33, 59], ufs: ['MS', 'PB', 'SP', 'MG', 'RJ'], ganhadores6: 6 },
+            { concurso: 2810, data: '31/12/2024', dezenas: [1, 17, 19, 29, 50, 57], ufs: ['SP', 'MG', 'PR', 'BA', 'DF'], ganhadores6: 8 },
+            { concurso: 2670, data: '31/12/2023', dezenas: [21, 24, 33, 41, 48, 56], ufs: ['SP', 'MG', 'SC', 'BA'], ganhadores6: 5 },
+            { concurso: 2550, data: '31/12/2022', dezenas: [4, 5, 10, 34, 58, 59], ufs: ['SP', 'MG', 'RJ', 'PR'], ganhadores6: 5 },
+            { concurso: 2440, data: '31/12/2021', dezenas: [12, 15, 23, 32, 33, 46], ufs: ['SP', 'RJ'], ganhadores6: 2 },
+            { concurso: 2330, data: '31/12/2020', dezenas: [17, 20, 22, 35, 41, 42], ufs: ['SP', 'AM'], ganhadores6: 2 },
+            { concurso: 2220, data: '31/12/2019', dezenas: [3, 35, 38, 40, 57, 58], ufs: ['SP', 'MT', 'SC'], ganhadores6: 4 },
+            { concurso: 2110, data: '31/12/2018', dezenas: [5, 10, 12, 18, 25, 33], ufs: ['SP', 'RJ', 'MG', 'BA', 'PR'], ganhadores6: 52 },
+            { concurso: 2000, data: '31/12/2017', dezenas: [3, 6, 10, 17, 34, 37], ufs: ['SP', 'RJ', 'MG', 'BA', 'SC'], ganhadores6: 17 },
+            { concurso: 1890, data: '31/12/2016', dezenas: [5, 11, 22, 24, 51, 53], ufs: ['SP', 'MG', 'BA', 'CE', 'MS'], ganhadores6: 6 },
+            { concurso: 1775, data: '31/12/2015', dezenas: [2, 18, 31, 42, 51, 56], ufs: ['SP', 'ES', 'AL'], ganhadores6: 6 },
+            { concurso: 1665, data: '31/12/2014', dezenas: [1, 5, 11, 16, 20, 56], ufs: ['SP', 'DF', 'MT'], ganhadores6: 4 },
+            { concurso: 1560, data: '31/12/2013', dezenas: [20, 30, 36, 38, 47, 53], ufs: ['SP', 'PR', 'BA', 'AL'], ganhadores6: 4 },
+            { concurso: 1455, data: '31/12/2012', dezenas: [14, 32, 33, 36, 41, 52], ufs: ['SP', 'GO'], ganhadores6: 3 },
+            { concurso: 1350, data: '31/12/2011', dezenas: [3, 4, 29, 36, 45, 55], ufs: ['SP', 'DF', 'CE', 'BA', 'MG'], ganhadores6: 5 },
+            { concurso: 1245, data: '31/12/2010', dezenas: [2, 10, 34, 37, 43, 50], ufs: ['SP', 'MG', 'PR', 'ES'], ganhadores6: 4 },
+            { concurso: 1140, data: '31/12/2009', dezenas: [10, 27, 40, 46, 49, 58], ufs: ['SP', 'DF'], ganhadores6: 2 }
         ];
 
         let chartParesInstance = null;
         let chartSomaInstance = null;
+
+        function extrairGanhadores6Acertos(row) {
+            if (!row || typeof row !== 'object') return 0;
+
+            const chavesPrioritarias = [
+                'Ganhadores 6 acertos',
+                'Ganhadores 6 Acertos',
+                'GANHADORES 6 ACERTOS',
+                'ganhadores 6 acertos',
+                'Ganhadores_6_acertos',
+                'ganhadores_6_acertos',
+                'ganhadores_sena',
+                'Ganhadores Sena',
+                'ganhadores6'
+            ];
+
+            for (const chave of chavesPrioritarias) {
+                if (row[chave] !== undefined && row[chave] !== null && String(row[chave]).trim() !== '') {
+                    const num = Number(String(row[chave]).replace(/[^\d]/g, ''));
+                    if (!Number.isNaN(num)) return num;
+                }
+            }
+
+            // Busca flexível por qualquer coluna da planilha .csv que contenha "ganhador" e "6" (ou "sena")
+            for (const [k, v] of Object.entries(row)) {
+                const kNorm = k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                if ((kNorm.includes('ganhador') && (kNorm.includes('6') || kNorm.includes('sena'))) || kNorm === 'ganhadores') {
+                    if (v !== undefined && v !== null && String(v).trim() !== '') {
+                        const num = Number(String(v).replace(/[^\d]/g, ''));
+                        if (!Number.isNaN(num)) return num;
+                    }
+                }
+            }
+
+            return 0;
+        }
 
         function extrairDezenasDeRegistro(row) {
             if (!row || typeof row !== 'object') return [];
@@ -1334,8 +1270,10 @@
             const cols = [
                 'Bola1', 'Bola2', 'Bola3', 'Bola4', 'Bola5', 'Bola6',
                 'bola1', 'bola2', 'bola3', 'bola4', 'bola5', 'bola6',
+                'Bola 1', 'Bola 2', 'Bola 3', 'Bola 4', 'Bola 5', 'Bola 6',
                 'd1', 'd2', 'd3', 'd4', 'd5', 'd6',
                 'dezena1', 'dezena2', 'dezena3', 'dezena4', 'dezena5', 'dezena6',
+                'Dezena 1', 'Dezena 2', 'Dezena 3', 'Dezena 4', 'Dezena 5', 'Dezena 6',
                 'num1', 'num2', 'num3', 'num4', 'num5', 'num6'
             ];
             const extraidas = [];
@@ -1352,13 +1290,23 @@
             for (const chave of chavesOrdenadas) {
                 const chLower = chave.toLowerCase();
                 if (
-                    chLower.includes('concurso') || chLower.includes('data') || chLower.includes('id') ||
-                    chLower.includes('uf') || chLower.includes('estado') || chLower.includes('cidade') ||
-                    chLower.includes('premio') || chLower.includes('prêmio') || chLower.includes('ganhador') ||
-                    chLower.includes('arrecad') || chLower.includes('rateio') || chLower.includes('acumulado') ||
-                    chLower.includes('estimativa') || chLower.includes('acertos')
-                ) continue;
-
+                    chLower.includes('concurso') ||
+                    chLower.includes('data') ||
+                    chLower.includes('id') ||
+                    chLower.includes('uf') ||
+                    chLower.includes('estado') ||
+                    chLower.includes('cidade') ||
+                    chLower.includes('premio') ||
+                    chLower.includes('prêmio') ||
+                    chLower.includes('ganhador') ||
+                    chLower.includes('arrecad') ||
+                    chLower.includes('rateio') ||
+                    chLower.includes('acumulado') ||
+                    chLower.includes('estimativa') ||
+                    chLower.includes('acertos')
+                ) {
+                    continue;
+                }
                 const v = row[chave];
                 if (typeof v === 'number' && Number.isInteger(v) && v >= 1 && v <= 60) {
                     genericNums.push(v);
@@ -1372,18 +1320,15 @@
         function normalizarConcursosSupabase(rows) {
             if (!Array.isArray(rows) || !rows.length) return [];
 
-            // Suporta tanto linhas diretas quanto array JSON armazenado na coluna "Sorteios"
-            const registrosPlanos = [];
-            for (const r of rows) {
-                if (Array.isArray(r?.Sorteios)) {
-                    registrosPlanos.push(...r.Sorteios);
-                } else if (typeof r?.Sorteios === 'string') {
-                    try {
-                        const parsed = JSON.parse(r.Sorteios);
-                        if (Array.isArray(parsed)) registrosPlanos.push(...parsed);
-                    } catch (_) {}
+            // Desempacota caso a tabela salve o array JSON dentro da coluna "Sorteios"
+            let registrosPlanos = [];
+            for (const row of rows) {
+                if (Array.isArray(row?.Sorteios)) {
+                    registrosPlanos.push(...row.Sorteios);
+                } else if (Array.isArray(row?.sorteios)) {
+                    registrosPlanos.push(...row.sorteios);
                 } else {
-                    registrosPlanos.push(r);
+                    registrosPlanos.push(row);
                 }
             }
 
@@ -1393,7 +1338,7 @@
                 if (dz.length >= 6) {
                     let ufs = [];
                     if (Array.isArray(row.cidades_uf) && row.cidades_uf.length > 0) {
-                        ufs = row.cidades_uf.join(' ').match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/gi) || [];
+                        ufs = row.cidades_uf;
                     } else if (Array.isArray(row.ufs) && row.ufs.length > 0) {
                         ufs = row.ufs;
                     } else {
@@ -1405,40 +1350,48 @@
 
                     const concursoNum = row.Concurso ?? row.concurso ?? row.numero ?? row.num_concurso ?? row.cod_concurso ?? row.id ?? '---';
                     const dataSorteio = row['Data do Sorteio'] ?? row.data_do_sorteio ?? row.data ?? row.data_sorteio ?? row.dt_sorteio ?? row.dt_apuracao ?? '--/--/----';
+                    const ganhadores6 = extrairGanhadores6Acertos(row);
 
                     lista.push({
                         concurso: concursoNum,
                         data: dataSorteio,
                         dezenas: dz.slice(0, 6),
-                        ufs: ufs.map(u => String(u).trim().toUpperCase())
+                        ufs: ufs.map(u => String(u).trim().toUpperCase()),
+                        ganhadores6
                     });
                 }
             }
             return lista;
         }
 
-        function popularEstatisticas(concursos, origemLabel = 'Base Oficial') {
+        function popularEstatisticas(concursos) {
             if (!concursos || !concursos.length) return;
             const ultimo = concursos[0];
-            const elNum = document.getElementById('ultimoConcursoNum');
-            const elData = document.getElementById('ultimoConcursoData');
-            const elBolas = document.getElementById('ultimoConcursoBolas');
-            const elInfo = document.getElementById('ultimoConcursoInfo');
-            const elBadge = document.getElementById('totalConcursosBadge');
+            document.getElementById('ultimoConcursoNum').textContent = ultimo.concurso;
+            document.getElementById('ultimoConcursoData').textContent = `Data: ${ultimo.data}`;
+            document.getElementById('ultimoConcursoBolas').innerHTML = ultimo.dezenas
+                .map(d => `<span class="mega-ball">${String(d).padStart(2, '0')}</span>`)
+                .join('');
 
-            if (elNum) elNum.textContent = ultimo.concurso;
-            if (elData) elData.textContent = `Data: ${ultimo.data}`;
-            if (elBolas) {
-                elBolas.innerHTML = ultimo.dezenas
-                    .map(d => `<span class="mega-ball">${String(d).padStart(2, '0')}</span>`)
-                    .join('');
+            // Exibição baseada exclusivamente no campo "Ganhadores 6 acertos"
+            const qtdGanhadores6 = Number(ultimo.ganhadores6 || 0);
+            const infoEl = document.getElementById('ultimoConcursoInfo');
+            if (infoEl) {
+                if (qtdGanhadores6 > 0) {
+                    const textoGanhadores = qtdGanhadores6 === 1
+                        ? '1 Ganhador'
+                        : `${qtdGanhadores6.toLocaleString('pt-BR')} Ganhadores`;
+                    infoEl.innerHTML = `<span class="badge px-3 py-2 fs-6 fw-bold" style="background: var(--emerald-light); color: var(--emerald-soft); border: 1px solid #b5d8c5;">
+                        <i class="bi bi-trophy-fill me-1" style="color: var(--amber-soft);"></i> ${textoGanhadores}
+                    </span>`;
+                } else {
+                    infoEl.innerHTML = `<span class="badge px-3 py-2 fs-6 fw-bold" style="background: var(--amber-light); color: var(--amber-soft); border: 1px solid #e6c582;">
+                        <i class="bi bi-exclamation-circle-fill me-1"></i> Nenhum Ganhador
+                    </span>`;
+                }
             }
-            if (elInfo) {
-                elInfo.textContent = `Dezenas sorteadas no último concurso • ${origemLabel} (${concursos.length} concursos analisados)`;
-            }
-            if (elBadge) {
-                elBadge.textContent = `${concursos.length} concursos analisados`;
-            }
+
+            document.getElementById('totalConcursosBadge').textContent = `${concursos.length} concursos analisados`;
 
             const freq = Array(61).fill(0);
             const distPares = { '0 Pares': 0, '1 Par': 0, '2 Pares': 0, '3 Pares': 0, '4 Pares': 0, '5 Pares': 0, '6 Pares': 0 };
@@ -1448,7 +1401,7 @@
             let somaGeral = 0;
 
             concursos.forEach(c => {
-                const dz = [...c.dezenas].map(Number).sort((a, b) => a - b);
+                const dz = [...c.dezenas].map(Number).filter(n => n >= 1 && n <= 60).sort((a, b) => a - b);
                 let pares = 0;
                 let soma = 0;
                 for (let i = 0; i < dz.length; i++) {
@@ -1458,7 +1411,9 @@
                     if (i > 0 && dz[i] === dz[i - 1] + 1) totalConsecutivos++;
                 }
                 somaGeral += soma;
-                distPares[`${pares} ${pares === 1 ? 'Par' : 'Pares'}`]++;
+                const chavePar = `${pares} ${pares === 1 ? 'Par' : 'Pares'}`;
+                if (distPares[chavePar] !== undefined) distPares[chavePar]++;
+
                 if (soma <= 120) faixasSoma['Até 120']++;
                 else if (soma <= 150) faixasSoma['121 a 150']++;
                 else if (soma <= 180) faixasSoma['151 a 180']++;
@@ -1497,96 +1452,71 @@
                 `).join('');
             }
 
-            const elUfs = document.getElementById('listaEstadosGanhadores');
-            if (elUfs) {
-                const topUfs = Object.entries(ufsCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
-                elUfs.innerHTML = topUfs.length
-                    ? topUfs.map(([uf, qtd]) => `
-                        <div class="dezena-pill">
-                            <span class="fw-bold"><i class="bi bi-award-fill text-warning me-1"></i> ${uf}</span>
-                            <span class="badge bg-success">${qtd} ${qtd === 1 ? 'prêmio' : 'prêmios'}</span>
-                        </div>
-                    `).join('')
-                    : `<div class="dezena-pill"><span class="text-secondary">Sem registros de UFs na base</span></div>`;
-            }
+            const topUfs = Object.entries(ufsCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            document.getElementById('listaEstadosGanhadores').innerHTML = topUfs.length
+                ? topUfs.map(([uf, qtd]) => `
+                    <div class="dezena-pill">
+                        <span class="fw-bold"><i class="bi bi-award-fill text-warning me-1"></i> ${uf}</span>
+                        <span class="badge bg-success">${qtd} ${qtd === 1 ? 'prêmio' : 'prêmios'}</span>
+                    </div>
+                `).join('')
+                : `<div class="dezena-pill"><span class="text-secondary">Sem registros de UFs na base</span></div>`;
 
-            const elExtras = document.getElementById('listaExtras');
-            if (elExtras) {
-                const mediaSoma = (somaGeral / concursos.length).toFixed(1);
-                elExtras.innerHTML = `
-                    <li class="dezena-pill"><span>Média histórica da soma das 6 dezenas:</span><strong>${mediaSoma}</strong></li>
-                    <li class="dezena-pill"><span>Concursos com dezenas consecutivas:</span><strong>${totalConsecutivos} ocorrências</strong></li>
-                    <li class="dezena-pill"><span>Dezena mais sorteada na série:</span><strong>${String(quentes[0].num).padStart(2, '0')} (${quentes[0].qtd}x)</strong></li>
-                    <li class="dezena-pill"><span>Dezena menos sorteada na série:</span><strong>${String(frias[0].num).padStart(2, '0')} (${frias[0].qtd}x)</strong></li>
-                `;
-            }
+            const mediaSoma = (somaGeral / concursos.length).toFixed(1);
+            document.getElementById('listaExtras').innerHTML = `
+                <li class="dezena-pill"><span>Média histórica da soma das 6 dezenas:</span><strong>${mediaSoma}</strong></li>
+                <li class="dezena-pill"><span>Concursos com dezenas consecutivas:</span><strong>${totalConsecutivos} ocorrências</strong></li>
+                <li class="dezena-pill"><span>Dezena mais sorteada em todos os sorteios:</span><strong>${String(quentes[0].num).padStart(2, '0')} (${quentes[0].qtd}x)</strong></li>
+                <li class="dezena-pill"><span>Dezena menos sorteada em todos os sorteios:</span><strong>${String(frias[0].num).padStart(2, '0')} (${frias[0].qtd}x)</strong></li>
+            `;
 
             if (window.Chart) {
                 const ctxPares = document.getElementById('chartParesImpares');
-                if (ctxPares) {
-                    if (chartParesInstance) chartParesInstance.destroy();
-                    chartParesInstance = new Chart(ctxPares, {
-                        type: 'doughnut',
-                        data: {
-                            labels: Object.keys(distPares),
-                            datasets: [{
-                                data: Object.values(distPares),
-                                backgroundColor: ['#94a3b8', '#60a5fa', '#34d399', '#1f7a4c', '#f59e0b', '#f97316', '#ef4444'],
-                                borderWidth: 1
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
-                        }
-                    });
-                }
-
-                const elResumoPares = document.getElementById('resumoParesImpares');
-                if (elResumoPares) {
-                    elResumoPares.textContent = 'O equilíbrio entre 2, 3 e 4 dezenas pares concentra a maioria absoluta dos resultados.';
-                }
+                if (chartParesInstance) chartParesInstance.destroy();
+                chartParesInstance = new Chart(ctxPares, {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(distPares),
+                        datasets: [{
+                            data: Object.values(distPares),
+                            backgroundColor: ['#94a3b8', '#60a5fa', '#34d399', '#1f7a4c', '#f59e0b', '#f97316', '#ef4444'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
+                    }
+                });
+                document.getElementById('resumoParesImpares').textContent =
+                    'O equilíbrio entre 2, 3 e 4 dezenas pares concentra a maioria absoluta dos resultados.';
 
                 const ctxSoma = document.getElementById('chartSoma');
-                if (ctxSoma) {
-                    if (chartSomaInstance) chartSomaInstance.destroy();
-                    chartSomaInstance = new Chart(ctxSoma, {
-                        type: 'bar',
-                        data: {
-                            labels: Object.keys(faixasSoma),
-                            datasets: [{
-                                label: 'Concursos',
-                                data: Object.values(faixasSoma),
-                                backgroundColor: '#1f7a4c',
-                                borderRadius: 6
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { display: false } },
-                            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
-                        }
-                    });
-                }
+                if (chartSomaInstance) chartSomaInstance.destroy();
+                chartSomaInstance = new Chart(ctxSoma, {
+                    type: 'bar',
+                    data: {
+                        labels: Object.keys(faixasSoma),
+                        datasets: [{
+                            label: 'Concursos',
+                            data: Object.values(faixasSoma),
+                            backgroundColor: '#1f7a4c',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                    }
+                });
             }
         }
 
-        function ordenarEPopularConcursos(lista, origemLabel) {
-            lista.sort((a, b) => {
-                const numA = Number(a.concurso);
-                const numB = Number(b.concurso);
-                if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
-                    return numB - numA;
-                }
-                return 0;
-            });
-            popularEstatisticas(lista, origemLabel);
-        }
-
         // =====================================================================
-        // 3. PAGAMENTO PIX BLINDADO (SHADOW DOM FECHADO + BR CODE CRC16-CCITT)
+        // PAGAMENTO PIX (EXIBE CHAVE E VALOR CONFIGURADOS NA PG_ADMIN)
         // =====================================================================
         function gerarPayloadPixBRCode(chave, valor) {
             const formatField = (id, val) => id + String(val.length).padStart(2, '0') + val;
@@ -1616,26 +1546,17 @@
         }
 
         const hostPix = document.getElementById('pix-blindado-host');
-        const shadowPix = hostPix ? hostPix.attachShadow({ mode: 'closed' }) : null;
-
-        function sincronizarValorHeroPix(valorFormatado) {
-            const heroPixEl = document.getElementById('heroPixValue');
-            if (heroPixEl && valorFormatado) {
-                heroPixEl.textContent = valorFormatado;
-            }
-        }
+        const shadowPix = hostPix.attachShadow({ mode: 'closed' });
 
         function renderizarShadowPix(pixRegistro) {
-            if (!shadowPix) return;
-
             if (!pixRegistro || !pixRegistro.chave_pix) {
                 shadowPix.innerHTML = `
                     <style>
                         .box { text-align: center; background: #f4f8f5; padding: 20px; border-radius: 14px; border: 1px solid #d6e1da; font-family: 'Montserrat', sans-serif; color: #5b6d62; }
                     </style>
                     <div class="box">
-                        <div style="font-weight: 700; font-size: 0.92rem; color: #1d2c23;">Aguardando liberação da Chave PIX pelo Administrador</div>
-                        <div style="font-size: 0.78rem; margin-top: 6px;">Acesse <strong>Admin Area</strong> e clique em <em>"Tornar visível Chave PIX"</em> para publicar o QR Code oficial.</div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Nenhuma chave PIX tornada visível no momento</div>
+                        <div style="font-size: 0.78rem; margin-top: 4px;">Cadastre e clique em "Tornar visível Chave PIX" na área administrativa (pg_admin.html).</div>
                     </div>
                 `;
                 return;
@@ -1649,78 +1570,47 @@
                 valorFormatado
             });
 
-            sincronizarValorHeroPix(valorFormatado);
-
+            const bannerValorEl = document.getElementById('bannerValorPix');
+            if (bannerValorEl) bannerValorEl.textContent = valorFormatado;
             const brCode = gerarPayloadPixBRCode(pixSeguro.chave, pixSeguro.valor);
 
             shadowPix.innerHTML = `
                 <style>
                     .box { text-align: center; background: #f4f8f5; padding: 16px; border-radius: 14px; border: 1px solid #d6e1da; font-family: 'Montserrat', sans-serif; color: #1d2c23; }
                     .valor-pix-badge { display: inline-block; background: #fdf4e2; border: 1px solid #e6c582; color: #b57910; font-weight: 800; font-size: 0.95rem; padding: 6px 16px; border-radius: 999px; margin-bottom: 12px; }
-                    #qr { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 12px; border: 1px solid #e2ebe5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-                    .chave-box { background: #ffffff; border: 1px solid #c3d6ca; padding: 10px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; word-break: break-all; color: #1f7a4c; font-weight: 700; margin-bottom: 10px; }
-                    .btn-group-pix { display: flex; flex-direction: column; gap: 8px; }
-                    button { width: 100%; background: #1f7a4c; color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.88rem; transition: background 0.15s ease; }
+                    #qr { background: #ffffff; padding: 12px; border-radius: 12px; display: inline-block; margin-bottom: 12px; border: 1px solid #e2ebe5; }
+                    .chave-box { background: #ffffff; border: 1px solid #c3d6ca; padding: 10px; border-radius: 10px; font-family: monospace; font-size: 0.88rem; word-break: break-all; color: #1f7a4c; font-weight: 700; margin-bottom: 10px; user-select: none; }
+                    button { width: 100%; background: #1f7a4c; color: #ffffff; border: none; padding: 11px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 0.9rem; }
                     button:hover { background: #17603b; }
-                    button.secondary { background: #b57910; }
-                    button.secondary:hover { background: #97640b; }
-                    .msg { font-size: 0.8rem; color: #1f7a4c; font-weight: 700; margin-top: 8px; min-height: 18px; }
+                    .msg { font-size: 0.8rem; color: #1f7a4c; font-weight: 600; margin-top: 8px; height: 18px; }
                 </style>
                 <div class="box">
-                    <div class="valor-pix-badge">Valor da Cota PIX: ${pixSeguro.valorFormatado}</div>
-                    <div><div id="qr"></div></div>
-                    <div style="font-size: 0.72rem; color: #5b6d62; font-weight: 700; letter-spacing: 0.5px;">CHAVE PIX OFICIAL</div>
+                    <div class="valor-pix-badge">Valor PIX: ${pixSeguro.valorFormatado}</div>
+                    <div id="qr"></div>
+                    <div style="font-size: 0.74rem; color: #5b6d62;">CHAVE PIX OFICIAL</div>
                     <div class="chave-box">${pixSeguro.chave}</div>
-                    <div class="btn-group-pix">
-                        <button id="btnCopiarChave">Copiar chave PIX</button>
-                        <button id="btnCopiarBrCode" class="secondary">Copiar PIX Copia e Cola (com Valor)</button>
-                    </div>
+                    <button id="btnCopiar">Copiar chave PIX</button>
                     <div class="msg" id="copyMsg"></div>
                 </div>
             `;
 
-            const qrContainer = shadowPix.getElementById('qr');
-            if (qrContainer && window.QRCode) {
-                new QRCode(qrContainer, {
-                    text: brCode,
-                    width: 170,
-                    height: 170,
-                    colorDark: "#1d2c23",
-                    colorLight: "#ffffff"
-                });
-            }
+            new QRCode(shadowPix.getElementById('qr'), {
+                text: brCode,
+                width: 170,
+                height: 170,
+                colorDark: "#1d2c23",
+                colorLight: "#ffffff"
+            });
 
-            const btnChave = shadowPix.getElementById('btnCopiarChave');
-            if (btnChave) {
-                btnChave.addEventListener('click', () => {
-                    copiarTextoSeguro(pixSeguro.chave);
-                    const msg = shadowPix.getElementById('copyMsg');
-                    if (msg) {
-                        msg.textContent = "✓ Chave PIX copiada para a área de transferência!";
-                        setTimeout(() => { msg.textContent = ""; }, 3000);
-                    }
-                    showGlobalToast("Chave PIX copiada!");
-                });
-            }
-
-            const btnBrCode = shadowPix.getElementById('btnCopiarBrCode');
-            if (btnBrCode) {
-                btnBrCode.addEventListener('click', () => {
-                    copiarTextoSeguro(brCode);
-                    const msg = shadowPix.getElementById('copyMsg');
-                    if (msg) {
-                        msg.textContent = "✓ Código PIX Copia e Cola (com valor) copiado!";
-                        setTimeout(() => { msg.textContent = ""; }, 3000);
-                    }
-                    showGlobalToast("PIX Copia e Cola copiado!");
-                });
-            }
+            shadowPix.getElementById('btnCopiar').addEventListener('click', () => {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(pixSeguro.chave).catch(() => {});
+                }
+                const msg = shadowPix.getElementById('copyMsg');
+                msg.textContent = "✓ Chave PIX copiada!";
+                setTimeout(() => msg.textContent = "", 3000);
+            });
         }
-
-        // =====================================================================
-        // 4. CONEXÃO SUPABASE (SORTEIOS + PIX ATIVO)
-        // =====================================================================
-        let supabaseClient = null;
 
         async function buscarTodosSorteiosSupabase(sb, tabela) {
             const todosRows = [];
@@ -1733,78 +1623,86 @@
                     .select('*')
                     .range(from, from + pageSize - 1);
 
-                if (error) return { data: null, error };
-                if (!Array.isArray(data) || data.length === 0) break;
+                if (error) {
+                    return { data: null, error };
+                }
+                if (!Array.isArray(data) || data.length === 0) {
+                    break;
+                }
 
                 todosRows.push(...data);
-                if (data.length < pageSize) break;
+                if (data.length < pageSize) {
+                    break;
+                }
                 from += pageSize;
             }
+
             return { data: todosRows, error: null };
         }
 
-        async function inicializarSupabaseDados() {
-            // Renderiza imediatamente o fallback histórico para nunca deixar a tela vazia
-            ordenarEPopularConcursos([...CONCURSOS_FALLBACK], 'Série Histórica Mega da Virada');
+        function ordenarEPopularConcursos(lista) {
+            lista.sort((a, b) => {
+                const numA = Number(a.concurso);
+                const numB = Number(b.concurso);
+                if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
+                    return numB - numA;
+                }
+                return 0;
+            });
+            popularEstatisticas(lista);
+        }
 
-            const cfg = window.SUPABASE_CONFIG;
-            if (!window.supabase || !cfg || !cfg.URL || !cfg.ANON_KEY) {
+        async function inicializarSupabaseDados() {
+            // Preenche imediatamente com os dados oficiais de fallback para nunca deixar os cards vazios
+            ordenarEPopularConcursos([...CONCURSOS_FALLBACK]);
+
+            if (!window.supabase || typeof SUPABASE_CONFIG === 'undefined' || !SUPABASE_CONFIG.URL || !SUPABASE_CONFIG.ANON_KEY) {
                 renderizarShadowPix(null);
                 return;
             }
 
             try {
-                supabaseClient = window.supabase.createClient(cfg.URL, cfg.ANON_KEY);
+                const sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
 
-                // 1) Carrega Sorteios de Config_Sorteios
-                const { data: rowsConcursos, error: errConcursos } = await buscarTodosSorteiosSupabase(supabaseClient, 'Config_Sorteios');
+                const { data: rowsConcursos, error: errConcursos } = await buscarTodosSorteiosSupabase(sb, 'Config_Sorteios');
+
                 if (!errConcursos && Array.isArray(rowsConcursos) && rowsConcursos.length > 0) {
                     const normalizados = normalizarConcursosSupabase(rowsConcursos);
                     if (normalizados.length > 0) {
-                        ordenarEPopularConcursos(normalizados, 'Banco Supabase Oficial');
+                        ordenarEPopularConcursos(normalizados);
                     }
                 }
 
-                // 2) Carrega Chave PIX marcada como visível
-                const { data: pixData, error: errPix } = await supabaseClient
+                const { data: pixData } = await sb
                     .from('Config_Pix')
                     .select('id, chave_pix, valor_pix, visivel')
                     .eq('visivel', true)
                     .order('id', { ascending: false })
                     .limit(1);
-
-                if (!errPix) {
-                    renderizarShadowPix(pixData?.[0] || null);
-                } else {
-                    renderizarShadowPix(null);
-                }
+                renderizarShadowPix(pixData?.[0] || null);
             } catch (err) {
-                console.warn('Aviso ao conectar Supabase:', err);
+                console.error('Erro ao conectar/ler dados do Supabase:', err);
                 renderizarShadowPix(null);
             }
         }
 
-        // Proteção contra remoção acidental do container Shadow DOM
-        if (hostPix) {
-            const observerPix = new MutationObserver(() => {
-                if (!document.body.contains(hostPix)) {
-                    const card = document.querySelector('#secao-pix .stat-card');
-                    if (card) card.appendChild(hostPix);
-                }
-            });
-            observerPix.observe(document.body, { childList: true, subtree: true });
-        }
+        const observerPix = new MutationObserver(() => {
+            if (!document.body.contains(hostPix)) {
+                document.querySelector('#secao-pix .stat-card').appendChild(hostPix);
+            }
+        });
+        observerPix.observe(document.body, { childList: true, subtree: true });
+
+        inicializarSupabaseDados();
 
         // =====================================================================
-        // 5. SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO (60 ESFERAS)
+        // SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO (60 ESFERAS)
         // =====================================================================
         (() => {
             'use strict';
 
             const canvas = document.getElementById('globeCanvas');
-            if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            if (!ctx) return;
 
             const sliderDrawCount = document.getElementById('sliderDrawCount');
             const valDrawCount = document.getElementById('valDrawCount');
@@ -1876,7 +1774,9 @@
             const telKinetic = document.getElementById('telKinetic');
             const telCollisions = document.getElementById('telCollisions');
 
-            // Constantes Físicas & Padrão Francês (Ryo-Catteau / FDJ)
+            const toastBanner = document.getElementById('toastBanner');
+            const toastMessage = document.getElementById('toastMessage');
+
             const PHYS = {
                 GLOBE_RADIUS_M: 0.34,
                 DEFAULT_MASS_G: 66,
@@ -1920,7 +1820,7 @@
                 ballDensityGcm3: 1.008,
                 isAutoDrawing: false,
                 autoDrawTimer: 0,
-                autoDrawInterval: 2.1,
+                autoDrawInterval: 2.3,
                 globeAngle: Math.PI * 0.5,
                 paddleAngle: Math.PI * 0.5,
                 isGlobeRotating: true,
@@ -1951,6 +1851,14 @@
                 }
             };
 
+            let toastTimeout = null;
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toastBanner.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => toastBanner.classList.remove('show'), 2600);
+            }
+
             function ensureAudio() {
                 if (!state.audioEnabled) return null;
                 if (!state.audioCtx) {
@@ -1966,7 +1874,7 @@
             function playCollisionSound(impactSpeed, isWall = false) {
                 if (!state.audioEnabled || impactSpeed < 0.35) return;
                 const now = performance.now();
-                if (now - state.lastSoundTime < 28) return;
+                if (now - state.lastSoundTime < 26) return;
                 state.lastSoundTime = now;
                 const ctxAudio = ensureAudio();
                 if (!ctxAudio) return;
@@ -1983,7 +1891,7 @@
                     osc.frequency.setValueAtTime(baseFreq, t);
                     osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.42, t + 0.032);
 
-                    gain.gain.setValueAtTime(0.038 * intensity, t);
+                    gain.gain.setValueAtTime(0.042 * intensity, t);
                     gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.035);
 
                     osc.connect(gain);
@@ -2005,7 +1913,7 @@
                         const gain = ctxAudio.createGain();
                         osc.type = 'triangle';
                         osc.frequency.setValueAtTime(freq + (ballNumber % 5) * 8, t + idx * 0.055);
-                        gain.gain.setValueAtTime(0.065, t + idx * 0.055);
+                        gain.gain.setValueAtTime(0.07, t + idx * 0.055);
                         gain.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.055 + 0.24);
                         osc.connect(gain);
                         gain.connect(ctxAudio.destination);
@@ -2050,7 +1958,7 @@
                 }
 
                 if (showFeedback) {
-                    showGlobalToast(`Bolas atualizadas: ${clampedMassG}g e Ø ${clampedDiamMm}mm (ρ = ${state.ballDensityGcm3.toFixed(2)} g/cm³).`);
+                    showToast(`Bolas atualizadas: ${clampedMassG}g e Ø ${clampedDiamMm}mm (ρ = ${state.ballDensityGcm3.toFixed(2)} g/cm³).`);
                 }
             }
 
@@ -2060,10 +1968,8 @@
                 state.exitingBall = null;
                 state.valveOpenAmount = 0;
                 state.collisionCount = 0;
-                if (badgeValveStatus) {
-                    badgeValveStatus.textContent = 'FECHADA';
-                    badgeValveStatus.className = 'badge bg-secondary font-mono';
-                }
+                badgeValveStatus.textContent = 'FECHADA';
+                badgeValveStatus.className = 'badge bg-secondary font-mono';
 
                 const maxR = PHYS.GLOBE_RADIUS_M - state.ballRadiusM - 0.006;
                 const spacing = state.ballRadiusM * 2.12;
@@ -2121,7 +2027,7 @@
                 if (state.exitingBall) return false;
                 if (state.drawnBalls.length >= state.targetDrawCount) {
                     stopAutoDraw();
-                    showGlobalToast(`Limite da rodada (${state.targetDrawCount} bolas) já atingido!`);
+                    showToast(`Limite da rodada (${state.targetDrawCount} bolas) já atingido!`);
                     return false;
                 }
                 if (state.balls.length === 0) {
@@ -2152,10 +2058,8 @@
                     startY: chosen.y
                 };
 
-                if (badgeValveStatus) {
-                    badgeValveStatus.textContent = 'ABERTA';
-                    badgeValveStatus.className = 'badge bg-success font-mono';
-                }
+                badgeValveStatus.textContent = 'ABERTA';
+                badgeValveStatus.className = 'badge bg-success font-mono';
                 updateHudCounts();
                 return true;
             }
@@ -2166,20 +2070,18 @@
                 renderDrawnTray();
                 updateHudCounts();
 
-                if (badgeValveStatus) {
-                    badgeValveStatus.textContent = 'FECHADA';
-                    badgeValveStatus.className = 'badge bg-secondary font-mono';
-                }
+                badgeValveStatus.textContent = 'FECHADA';
+                badgeValveStatus.className = 'badge bg-secondary font-mono';
 
                 if (state.drawnBalls.length >= state.targetDrawCount) {
                     stopAutoDraw();
-                    showGlobalToast(`Sorteio concluído! ${state.targetDrawCount} bolas sorteadas.`);
+                    showToast(`Sorteio concluído! ${state.targetDrawCount} bolas sorteadas.`);
                 }
             }
 
             function startAutoDraw() {
                 if (state.drawnBalls.length >= state.targetDrawCount) {
-                    showGlobalToast('Rodada já completa! Clique em Reiniciar para um novo sorteio.');
+                    showToast('Rodada já completa! Clique em Reiniciar para um novo sorteio.');
                     return;
                 }
                 ensureAudio();
@@ -2194,18 +2096,16 @@
             }
 
             function updateAutoButtonUI() {
-                if (!btnStartAuto || !btnStartAutoText) return;
-                const icon = btnStartAuto.querySelector('i');
                 if (state.isAutoDrawing) {
                     btnStartAuto.classList.remove('btn-glow-primary');
                     btnStartAuto.classList.add('btn-warning', 'text-dark', 'fw-bold');
                     btnStartAutoText.textContent = 'Pausar Automático';
-                    if (icon) icon.className = 'bi bi-pause-fill fs-5';
+                    btnStartAuto.querySelector('i').className = 'bi bi-pause-fill fs-5';
                 } else {
                     btnStartAuto.classList.add('btn-glow-primary');
                     btnStartAuto.classList.remove('btn-warning', 'text-dark', 'fw-bold');
                     btnStartAutoText.textContent = 'Sorteio Automático';
-                    if (icon) icon.className = 'bi bi-play-fill fs-5';
+                    btnStartAuto.querySelector('i').className = 'bi bi-play-fill fs-5';
                 }
             }
 
@@ -2223,9 +2123,9 @@
                 const closestX = Math.max(-halfX, Math.min(halfX, localX));
                 const closestY = Math.max(-halfY, Math.min(halfY, localY));
 
-                const distLocalX = localX - closestX;
-                const distLocalY = localY - closestY;
-                const distSq = distLocalX * distLocalX + distLocalY * distLocalY;
+                let distLocalX = localX - closestX;
+                let distLocalY = localY - closestY;
+                let distSq = distLocalX * distLocalX + distLocalY * distLocalY;
 
                 if (distSq >= ball.r * ball.r) return false;
 
@@ -2313,10 +2213,10 @@
                     state.globeAngle += omega * dt;
                 }
 
-                const useGravity = chkGravity ? chkGravity.checked : true;
-                const useAir = chkInternalAir ? chkInternalAir.checked : true;
-                const useGalactic = chkGalacticMotion ? chkGalacticMotion.checked : true;
-                const cosmicScale = Math.pow(10, Number(sliderCosmicAmp ? sliderCosmicAmp.value : 4));
+                const useGravity = chkGravity.checked;
+                const useAir = chkInternalAir && chkInternalAir.checked;
+                const useGalactic = chkGalacticMotion && chkGalacticMotion.checked;
+                const cosmicScale = Math.pow(10, Number(sliderCosmicAmp.value));
                 const entropyActive = isMoving && state.entropyLevel > 0.001;
                 const chaosScale = state.entropyLevel;
 
@@ -2338,7 +2238,7 @@
                 const n = balls.length;
                 const globeR = PHYS.GLOBE_RADIUS_M;
 
-                const useSquarePaddle = chkSquarePaddle ? chkSquarePaddle.checked : true;
+                const useSquarePaddle = chkSquarePaddle.checked;
                 const paddleRadialDist = globeR - Math.max(state.paddleHalfX, state.paddleHalfY) - 0.006;
 
                 let sumCentrifugal = 0;
@@ -2664,7 +2564,6 @@
                 ctx.save();
                 ctx.translate(cx, cy);
 
-                // Base Estrutural do Globo
                 const pedTopY = rPx * 0.94;
                 const pedBotY = rPx * 1.15;
                 const pedGrad = ctx.createLinearGradient(-rPx * 0.52, pedTopY, rPx * 0.52, pedBotY);
@@ -2683,7 +2582,6 @@
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
 
-                // Tubo de Saída Inferior (6 horas)
                 const chuteHalfW = Math.max(state.ballRadiusM * scale * 1.16, 13);
                 const chuteTopY = rPx * 0.92;
                 const chuteBotY = rPx * 1.16;
@@ -2701,7 +2599,6 @@
                 ctx.lineWidth = 1.5;
                 ctx.strokeRect(-chuteHalfW, chuteTopY, chuteHalfW * 2, chuteBotY - chuteTopY);
 
-                // Câmara Acrílica Esférica
                 ctx.beginPath();
                 ctx.arc(0, 0, rPx, 0, Math.PI * 2);
                 const chamberGrad = ctx.createRadialGradient(-rPx * 0.25, -rPx * 0.25, rPx * 0.05, 0, 0, rPx);
@@ -2716,7 +2613,6 @@
                 ctx.arc(0, 0, rPx, 0, Math.PI * 2);
                 ctx.clip();
 
-                // Linhas Meridianas Rotativas do Globo
                 ctx.save();
                 ctx.rotate(state.globeAngle);
                 ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
@@ -2735,8 +2631,7 @@
                 ctx.stroke();
                 ctx.restore();
 
-                // Pá Interna Quadrada Única
-                if (!chkSquarePaddle || chkSquarePaddle.checked) {
+                if (chkSquarePaddle.checked) {
                     const paddleRadialDist = PHYS.GLOBE_RADIUS_M - Math.max(state.paddleHalfX, state.paddleHalfY) - 0.006;
                     const paddleCx = Math.cos(state.paddleAngle) * paddleRadialDist * scale;
                     const paddleCy = Math.sin(state.paddleAngle) * paddleRadialDist * scale;
@@ -2763,13 +2658,11 @@
                     ctx.restore();
                 }
 
-                // Desenhar as Bolas no Interior do Globo
                 for (let i = 0; i < state.balls.length; i++) {
                     const b = state.balls[i];
                     drawSingleBallEntity(b, b.x * scale, b.y * scale, b.r * scale);
                 }
 
-                // Brilho Especular Acrílico
                 const glassShine = ctx.createRadialGradient(-rPx * 0.38, -rPx * 0.42, 4, -rPx * 0.25, -rPx * 0.3, rPx * 0.65);
                 glassShine.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
                 glassShine.addColorStop(0.5, 'rgba(255, 255, 255, 0.06)');
@@ -2781,7 +2674,6 @@
 
                 ctx.restore();
 
-                // Bola Saindo pelo Tubo Inferior
                 if (state.exitingBall) {
                     const eb = state.exitingBall;
                     const t = eb.progress;
@@ -2791,21 +2683,18 @@
                     drawSingleBallEntity(eb.ball, curX, curY, eb.ball.r * scale);
                 }
 
-                // Comporta Bipartida na Base (6 horas)
                 const gateGap = chuteHalfW * state.valveOpenAmount;
                 ctx.fillStyle = state.valveOpenAmount > 0.1 ? '#10b981' : '#f59e0b';
                 ctx.fillRect(-chuteHalfW, rPx * 0.935, Math.max(2, chuteHalfW - gateGap), 5);
                 ctx.fillRect(gateGap, rPx * 0.935, Math.max(2, chuteHalfW - gateGap), 5);
 
-                // Aro Externo de Acrílico
                 ctx.beginPath();
                 ctx.arc(0, 0, rPx, 0, Math.PI * 2);
                 ctx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
                 ctx.lineWidth = 3;
                 ctx.stroke();
 
-                // Vetores de Força Opcionais
-                if (chkShowVectors && chkShowVectors.checked) {
+                if (chkShowVectors.checked) {
                     const drawArrow = (x1, y1, x2, y2, color, label) => {
                         const ang = Math.atan2(y2 - y1, x2 - x1);
                         ctx.save();
@@ -2826,10 +2715,10 @@
                         ctx.fillText(label, x2 + 6, y2 + 4);
                         ctx.restore();
                     };
-                    if (chkGravity && chkGravity.checked) {
+                    if (chkGravity.checked) {
                         drawArrow(-rPx * 0.78, -rPx * 0.65, -rPx * 0.78, -rPx * 0.35, '#38bdf8', 'g');
                     }
-                    if (chkGalacticMotion && chkGalacticMotion.checked) {
+                    if (chkGalacticMotion.checked) {
                         drawArrow(rPx * 0.42, -rPx * 0.72, rPx * 0.74, -rPx * 0.72, '#10b981', 'Via Láctea');
                     }
                 }
@@ -2838,19 +2727,18 @@
             }
 
             function renderDrawnTray() {
-                if (!drawnTray) return;
                 drawnTray.innerHTML = '';
                 if (state.drawnBalls.length === 0) {
                     const span = document.createElement('span');
                     span.className = 'text-secondary small fst-italic';
                     span.textContent = 'Nenhuma bola sorteada ainda. Clique em "Sortear 1 Bola" ou "Sorteio Automático"!';
                     drawnTray.appendChild(span);
-                    if (btnCopyResults) btnCopyResults.disabled = true;
+                    btnCopyResults.disabled = true;
                     return;
                 }
 
-                if (btnCopyResults) btnCopyResults.disabled = false;
-                const list = chkSortAscending && chkSortAscending.checked
+                btnCopyResults.disabled = false;
+                const list = chkSortAscending.checked
                     ? [...state.drawnBalls].sort((a, b) => a.num - b.num)
                     : state.drawnBalls;
 
@@ -2867,37 +2755,35 @@
             }
 
             function updateHudCounts() {
-                if (hudRemaining) hudRemaining.textContent = state.balls.length;
-                if (hudDrawnCount) hudDrawnCount.textContent = state.drawnBalls.length;
-                if (hudTargetCount) hudTargetCount.textContent = state.targetDrawCount;
-                if (hudRpm) hudRpm.textContent = state.isGlobePaused ? 0 : state.globeRpm;
+                hudRemaining.textContent = state.balls.length;
+                hudDrawnCount.textContent = state.drawnBalls.length;
+                hudTargetCount.textContent = state.targetDrawCount;
+                hudRpm.textContent = state.isGlobePaused ? 0 : state.globeRpm;
             }
 
             function updateTelemetryUI() {
-                if (telGravity) telGravity.textContent = `${state.telemetry.gEff.toFixed(3)} m/s²`;
-                if (telCentrifugal) telCentrifugal.textContent = `${state.telemetry.centrifugal.toFixed(2)} m/s²`;
-                if (telCoriolis) telCoriolis.textContent = `${state.telemetry.coriolis.toExponential(2)} m/s²`;
-                if (telGalactic) telGalactic.textContent = `${state.telemetry.galacticSpeedKms.toFixed(1)} km/s`;
-                if (telKinetic) telKinetic.textContent = `${state.telemetry.kineticEnergy.toFixed(3)} J`;
-                if (telCollisions) telCollisions.textContent = state.collisionCount.toLocaleString('pt-BR');
+                telGravity.textContent = `${state.telemetry.gEff.toFixed(3)} m/s²`;
+                telCentrifugal.textContent = `${state.telemetry.centrifugal.toFixed(2)} m/s²`;
+                telCoriolis.textContent = `${state.telemetry.coriolis.toExponential(2)} m/s²`;
+                telGalactic.textContent = `${state.telemetry.galacticSpeedKms.toFixed(1)} km/s`;
+                telKinetic.textContent = `${state.telemetry.kineticEnergy.toFixed(3)} J`;
+                telCollisions.textContent = state.collisionCount.toLocaleString('pt-BR');
             }
 
             function updateEntropyUI() {
                 const pct = Math.round(state.entropyLevel * 100);
-                if (valEntropyLevel) valEntropyLevel.textContent = `${pct}%`;
-                if (entropyProgressBar) entropyProgressBar.style.width = `${pct}%`;
-                if (entropyStatusTag) {
-                    const isMoving = !state.isGlobePaused && state.globeRpm > 0;
-                    if (!isMoving) {
-                        entropyStatusTag.textContent = 'Suspenso (Globo Parado)';
-                        entropyStatusTag.className = 'text-secondary';
-                    } else if (pct === 0) {
-                        entropyStatusTag.textContent = 'Desligado (0%)';
-                        entropyStatusTag.className = 'text-warning';
-                    } else {
-                        entropyStatusTag.textContent = `Ativo (${pct}%)`;
-                        entropyStatusTag.className = 'text-info';
-                    }
+                valEntropyLevel.textContent = `${pct}%`;
+                entropyProgressBar.style.width = `${pct}%`;
+                const isMoving = !state.isGlobePaused && state.globeRpm > 0;
+                if (!isMoving) {
+                    entropyStatusTag.textContent = 'Suspenso (Globo Parado)';
+                    entropyStatusTag.className = 'text-secondary';
+                } else if (pct === 0) {
+                    entropyStatusTag.textContent = 'Desligado (0%)';
+                    entropyStatusTag.className = 'text-warning';
+                } else {
+                    entropyStatusTag.textContent = `Ativo (${pct}%)`;
+                    entropyStatusTag.className = 'text-info';
                 }
             }
 
@@ -2905,9 +2791,9 @@
                 const cmX = (state.paddleHalfX * 200).toFixed(1);
                 const cmY = (state.paddleHalfY * 200).toFixed(1);
                 const areaCm2 = (Number(cmX) * Number(cmY)).toFixed(1);
-                if (valPaddleX) valPaddleX.textContent = `${cmX}cm`;
-                if (valPaddleY) valPaddleY.textContent = `${cmY}cm`;
-                if (valPaddleArea) valPaddleArea.textContent = `${areaCm2} cm²`;
+                valPaddleX.textContent = `${cmX}cm`;
+                valPaddleY.textContent = `${cmY}cm`;
+                valPaddleArea.textContent = `${areaCm2} cm²`;
             }
 
             function resizeCanvas() {
@@ -2928,201 +2814,163 @@
                 state.scalePxPerM = (size * 0.395) / PHYS.GLOBE_RADIUS_M;
             }
 
-            // Event Listeners
-            if (sliderDrawCount) {
-                sliderDrawCount.addEventListener('input', () => {
-                    state.targetDrawCount = Number(sliderDrawCount.value);
-                    if (valDrawCount) valDrawCount.textContent = `${state.targetDrawCount} bolas`;
-                    updateHudCounts();
-                });
-            }
+            sliderDrawCount.addEventListener('input', () => {
+                state.targetDrawCount = Number(sliderDrawCount.value);
+                valDrawCount.textContent = `${state.targetDrawCount} bolas`;
+                updateHudCounts();
+            });
 
-            if (inputBallMass) {
-                inputBallMass.addEventListener('change', () => {
-                    updateBallPhysicalProperties(inputBallMass.value, state.ballDiameterMm, true);
-                });
-            }
+            inputBallMass.addEventListener('change', () => {
+                updateBallPhysicalProperties(inputBallMass.value, state.ballDiameterMm, true);
+            });
 
-            if (inputBallDiameter) {
-                inputBallDiameter.addEventListener('change', () => {
-                    updateBallPhysicalProperties(state.ballMassGrams, inputBallDiameter.value, true);
-                });
-            }
+            inputBallDiameter.addEventListener('change', () => {
+                updateBallPhysicalProperties(state.ballMassGrams, inputBallDiameter.value, true);
+            });
 
-            if (btnPresetFrenchRubber) {
-                btnPresetFrenchRubber.addEventListener('click', () => {
-                    updateBallPhysicalProperties(PHYS.DEFAULT_MASS_G, PHYS.DEFAULT_DIAMETER_MM, true);
-                });
-            }
+            btnPresetFrenchRubber.addEventListener('click', () => {
+                updateBallPhysicalProperties(PHYS.DEFAULT_MASS_G, PHYS.DEFAULT_DIAMETER_MM, true);
+            });
 
-            if (sliderRotorRpm) {
-                sliderRotorRpm.addEventListener('input', () => {
-                    state.globeRpm = Number(sliderRotorRpm.value);
-                    if (valRotorRpm) valRotorRpm.textContent = `${state.globeRpm} RPM`;
-                    updateHudCounts();
-                    updateEntropyUI();
-                });
-            }
+            sliderRotorRpm.addEventListener('input', () => {
+                state.globeRpm = Number(sliderRotorRpm.value);
+                valRotorRpm.textContent = `${state.globeRpm} RPM`;
+                updateHudCounts();
+                updateEntropyUI();
+            });
 
-            if (btnToggleGlobeSpin) {
-                btnToggleGlobeSpin.addEventListener('click', () => {
-                    state.isGlobeRotating = !state.isGlobeRotating;
-                    if (state.isGlobeRotating) {
-                        btnToggleGlobeSpin.className = 'btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold';
-                        if (labelGlobeSpin) labelGlobeSpin.textContent = 'Globo: ON';
-                        showGlobalToast('Rotação da esfera do globo ativada.');
-                    } else {
-                        btnToggleGlobeSpin.className = 'btn btn-outline-secondary btn-sm py-0 px-2 rounded-2 font-mono';
-                        if (labelGlobeSpin) labelGlobeSpin.textContent = 'Globo: OFF';
-                        showGlobalToast('Esfera do globo parada — apenas a pá interna gira.');
-                    }
-                });
-            }
+            btnToggleGlobeSpin.addEventListener('click', () => {
+                state.isGlobeRotating = !state.isGlobeRotating;
+                if (state.isGlobeRotating) {
+                    btnToggleGlobeSpin.className = 'btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold';
+                    labelGlobeSpin.textContent = 'Globo: ON';
+                    showToast('Rotação da esfera do globo ativada.');
+                } else {
+                    btnToggleGlobeSpin.className = 'btn btn-outline-secondary btn-sm py-0 px-2 rounded-2 font-mono';
+                    labelGlobeSpin.textContent = 'Globo: OFF';
+                    showToast('Esfera do globo parada — apenas a pá interna gira.');
+                }
+            });
 
-            if (btnTogglePauseGlobe) {
-                btnTogglePauseGlobe.addEventListener('click', () => {
-                    state.isGlobePaused = !state.isGlobePaused;
-                    if (state.isGlobePaused) {
-                        if (iconPauseGlobe) iconPauseGlobe.className = 'bi bi-play-fill';
-                        if (labelPauseGlobe) labelPauseGlobe.textContent = 'Pausado';
-                    } else {
-                        if (iconPauseGlobe) iconPauseGlobe.className = 'bi bi-pause-fill';
-                        if (labelPauseGlobe) labelPauseGlobe.textContent = 'Ativo';
-                    }
-                    updateHudCounts();
-                    updateEntropyUI();
-                });
-            }
+            btnTogglePauseGlobe.addEventListener('click', () => {
+                state.isGlobePaused = !state.isGlobePaused;
+                if (state.isGlobePaused) {
+                    iconPauseGlobe.className = 'bi bi-play-fill';
+                    labelPauseGlobe.textContent = 'Pausado';
+                } else {
+                    iconPauseGlobe.className = 'bi bi-pause-fill';
+                    labelPauseGlobe.textContent = 'Ativo';
+                }
+                updateHudCounts();
+                updateEntropyUI();
+            });
 
-            if (btnDecPaddleX) {
-                btnDecPaddleX.addEventListener('click', () => {
-                    state.paddleHalfX = Math.max(0.015, state.paddleHalfX - 0.006);
-                    updatePaddleSizeUI();
-                });
-            }
+            btnDecPaddleX.addEventListener('click', () => {
+                state.paddleHalfX = Math.max(0.015, state.paddleHalfX - 0.006);
+                updatePaddleSizeUI();
+            });
 
-            if (btnIncPaddleX) {
-                btnIncPaddleX.addEventListener('click', () => {
-                    state.paddleHalfX = Math.min(0.11, state.paddleHalfX + 0.006);
-                    updatePaddleSizeUI();
-                });
-            }
+            btnIncPaddleX.addEventListener('click', () => {
+                state.paddleHalfX = Math.min(0.11, state.paddleHalfX + 0.006);
+                updatePaddleSizeUI();
+            });
 
-            if (btnDecPaddleY) {
-                btnDecPaddleY.addEventListener('click', () => {
-                    state.paddleHalfY = Math.max(0.015, state.paddleHalfY - 0.006);
-                    updatePaddleSizeUI();
-                });
-            }
+            btnDecPaddleY.addEventListener('click', () => {
+                state.paddleHalfY = Math.max(0.015, state.paddleHalfY - 0.006);
+                updatePaddleSizeUI();
+            });
 
-            if (btnIncPaddleY) {
-                btnIncPaddleY.addEventListener('click', () => {
-                    state.paddleHalfY = Math.min(0.11, state.paddleHalfY + 0.006);
-                    updatePaddleSizeUI();
-                });
-            }
+            btnIncPaddleY.addEventListener('click', () => {
+                state.paddleHalfY = Math.min(0.11, state.paddleHalfY + 0.006);
+                updatePaddleSizeUI();
+            });
 
-            if (btnDecreaseEntropy) {
-                btnDecreaseEntropy.addEventListener('click', () => {
-                    state.entropyLevel = Math.max(0, Math.round((state.entropyLevel - 0.1) * 10) / 10);
-                    updateEntropyUI();
-                });
-            }
+            btnDecreaseEntropy.addEventListener('click', () => {
+                state.entropyLevel = Math.max(0, Math.round((state.entropyLevel - 0.1) * 10) / 10);
+                updateEntropyUI();
+            });
 
-            if (btnIncreaseEntropy) {
-                btnIncreaseEntropy.addEventListener('click', () => {
-                    state.entropyLevel = Math.min(1, Math.round((state.entropyLevel + 0.1) * 10) / 10);
-                    updateEntropyUI();
-                });
-            }
+            btnIncreaseEntropy.addEventListener('click', () => {
+                state.entropyLevel = Math.min(1, Math.round((state.entropyLevel + 0.1) * 10) / 10);
+                updateEntropyUI();
+            });
 
-            if (sliderAirDensity) {
-                sliderAirDensity.addEventListener('input', () => {
-                    state.airDensity = Number(sliderAirDensity.value);
-                    if (valAirDensity) valAirDensity.textContent = `${state.airDensity.toFixed(2)} kg/m³`;
-                });
-            }
+            sliderAirDensity.addEventListener('input', () => {
+                state.airDensity = Number(sliderAirDensity.value);
+                valAirDensity.textContent = `${state.airDensity.toFixed(2)} kg/m³`;
+            });
 
-            if (sliderCosmicAmp) {
-                sliderCosmicAmp.addEventListener('input', () => {
-                    const exp = Number(sliderCosmicAmp.value);
-                    const labels = ['1×', '10×', '10²×', '10³×', '10⁴×', '10⁵×'];
-                    if (valCosmicAmp) valCosmicAmp.textContent = labels[exp] || '10⁴×';
-                });
-            }
+            sliderCosmicAmp.addEventListener('input', () => {
+                const exp = Number(sliderCosmicAmp.value);
+                const labels = ['1×', '10×', '10²×', '10³×', '10⁴×', '10⁵×'];
+                valCosmicAmp.textContent = labels[exp] || '10⁴×';
+            });
 
-            if (btnStartAuto) {
-                btnStartAuto.addEventListener('click', () => {
-                    if (state.isAutoDrawing) stopAutoDraw();
-                    else startAutoDraw();
-                });
-            }
+            btnStartAuto.addEventListener('click', () => {
+                if (state.isAutoDrawing) stopAutoDraw();
+                else startAutoDraw();
+            });
 
-            if (btnDrawOne) {
-                btnDrawOne.addEventListener('click', () => {
+            btnDrawOne.addEventListener('click', () => {
+                ensureAudio();
+                triggerSingleDraw();
+            });
+
+            btnReset.addEventListener('click', () => {
+                stopAutoDraw();
+                initBalls();
+                showToast('Globo reiniciado com as 60 bolas numeradas.');
+            });
+
+            chkSortAscending.addEventListener('change', renderDrawnTray);
+
+            btnCopyResults.addEventListener('click', () => {
+                if (state.drawnBalls.length === 0) return;
+                const list = chkSortAscending.checked
+                    ? [...state.drawnBalls].sort((a, b) => a.num - b.num)
+                    : state.drawnBalls;
+                const text = list.map(b => String(b.num).padStart(2, '0')).join(' - ');
+                const tmp = document.createElement('textarea');
+                tmp.value = text;
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand('copy');
+                document.body.removeChild(tmp);
+                showToast(`Números copiados: ${text}`);
+            });
+
+            btnToggleAudio.addEventListener('click', () => {
+                state.audioEnabled = !state.audioEnabled;
+                if (state.audioEnabled) {
                     ensureAudio();
-                    triggerSingleDraw();
-                });
-            }
-
-            if (btnReset) {
-                btnReset.addEventListener('click', () => {
-                    stopAutoDraw();
-                    initBalls();
-                    showGlobalToast('Globo reiniciado com as 60 bolas numeradas.');
-                });
-            }
-
-            if (chkSortAscending) {
-                chkSortAscending.addEventListener('change', renderDrawnTray);
-            }
-
-            if (btnCopyResults) {
-                btnCopyResults.addEventListener('click', () => {
-                    if (state.drawnBalls.length === 0) return;
-                    const list = chkSortAscending && chkSortAscending.checked
-                        ? [...state.drawnBalls].sort((a, b) => a.num - b.num)
-                        : state.drawnBalls;
-                    const text = list.map(b => String(b.num).padStart(2, '0')).join(' - ');
-                    copiarTextoSeguro(text);
-                    showGlobalToast(`Números sorteados copiados: ${text}`);
-                });
-            }
-
-            if (btnToggleAudio) {
-                btnToggleAudio.addEventListener('click', () => {
-                    state.audioEnabled = !state.audioEnabled;
-                    if (state.audioEnabled) {
-                        ensureAudio();
-                        if (audioIcon) audioIcon.className = 'bi bi-volume-up-fill';
-                        if (audioLabel) audioLabel.textContent = 'Som';
-                    } else {
-                        if (audioIcon) audioIcon.className = 'bi bi-volume-mute-fill text-danger';
-                        if (audioLabel) audioLabel.textContent = 'Mudo';
-                    }
-                });
-            }
+                    audioIcon.className = 'bi bi-volume-up-fill';
+                    audioLabel.textContent = 'Som';
+                } else {
+                    audioIcon.className = 'bi bi-volume-mute-fill text-danger';
+                    audioLabel.textContent = 'Mudo';
+                }
+            });
 
             if (simWindowBody) {
                 simWindowBody.addEventListener('shown.bs.collapse', () => {
-                    if (iconCollapseSim) iconCollapseSim.className = 'bi bi-dash-square';
-                    if (labelCollapseSim) labelCollapseSim.textContent = 'Minimizar';
+                    iconCollapseSim.className = 'bi bi-dash-square';
+                    labelCollapseSim.textContent = 'Minimizar';
                     resizeCanvas();
                 });
                 simWindowBody.addEventListener('hidden.bs.collapse', () => {
-                    if (iconCollapseSim) iconCollapseSim.className = 'bi bi-window-fullscreen';
-                    if (labelCollapseSim) labelCollapseSim.textContent = 'Expandir';
+                    iconCollapseSim.className = 'bi bi-window-fullscreen';
+                    labelCollapseSim.textContent = 'Expandir';
                 });
             }
 
             if (simAdvancedParamsPanel) {
                 simAdvancedParamsPanel.addEventListener('shown.bs.collapse', () => {
-                    if (iconToggleSimParams) iconToggleSimParams.className = 'bi bi-chevron-up';
-                    if (labelToggleSimParams) labelToggleSimParams.textContent = 'Ocultar';
+                    iconToggleSimParams.className = 'bi bi-chevron-up';
+                    labelToggleSimParams.textContent = 'Ocultar';
                 });
                 simAdvancedParamsPanel.addEventListener('hidden.bs.collapse', () => {
-                    if (iconToggleSimParams) iconToggleSimParams.className = 'bi bi-chevron-down';
-                    if (labelToggleSimParams) labelToggleSimParams.textContent = 'Parâmetros';
+                    iconToggleSimParams.className = 'bi bi-chevron-down';
+                    labelToggleSimParams.textContent = 'Parâmetros';
                 });
             }
 
@@ -3148,17 +2996,15 @@
                 requestAnimationFrame(mainLoop);
             }
 
-            // Inicialização do Globo e do Banco
-            updateBallPhysicalProperties(PHYS.DEFAULT_MASS_G, PHYS.DEFAULT_DIAMETER_MM, false);
-            updatePaddleSizeUI();
-            updateEntropyUI();
-            initBalls();
-            resizeCanvas();
-            requestAnimationFrame(mainLoop);
+            window.addEventListener('load', () => {
+                updateBallPhysicalProperties(PHYS.DEFAULT_MASS_G, PHYS.DEFAULT_DIAMETER_MM, false);
+                updatePaddleSizeUI();
+                updateEntropyUI();
+                initBalls();
+                resizeCanvas();
+                requestAnimationFrame(mainLoop);
+            });
         })();
-
-        // Dispara carregamento dos dados do Supabase e Estatísticas
-        inicializarSupabaseDados();
     </script>
 </body>
 </html>

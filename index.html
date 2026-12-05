@@ -22,14 +22,17 @@
             --text-main: #1d2c23;
             --text-muted: #5b6d62;
             --emerald-soft: #1f7a4c;
+            --emerald-dark: #165c39;
             --emerald-light: #e3f1ea;
             --amber-soft: #b57910;
+            --amber-dark: #97640b;
             --amber-light: #fdf4e2;
             --border-soft: #d6e1da;
-            --sim-bg-deep: #070b14;
-            --sim-panel-bg: rgba(16, 24, 42, 0.88);
-            --sim-panel-border: rgba(99, 148, 255, 0.25);
-            --sim-accent-cyan: #38bdf8;
+            --sim-bg-deep: #f4f8f5;
+            --sim-panel-bg: rgba(252, 253, 251, 0.96);
+            --sim-panel-border: #d6e1da;
+            --sim-accent-emerald: #1f7a4c;
+            --sim-accent-amber: #b57910;
         }
 
         body {
@@ -202,26 +205,52 @@
         }
 
         .btn-soft-gold:hover {
-            background-color: #97640b;
+            background-color: var(--amber-dark);
             color: #ffffff;
         }
 
         /* =====================================================================
-           JANELA DO SIMULADOR DE GLOBO SORTEADOR
+           JANELA DO SIMULADOR DE GLOBO SORTEADOR (PALETA CLARA DO SITE)
            ===================================================================== */
         .sim-window-frame {
+            position: relative;
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at 20% 15%, #111d38 0%, #070b14 60%, #04060c 100%);
-            color: #e2e8f0;
+            background: linear-gradient(180deg, #f6faf7 0%, #ebf2ed 100%);
+            color: var(--text-main);
             border-radius: 20px;
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            box-shadow: 0 18px 42px rgba(7, 11, 20, 0.28);
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 12px 30px rgba(29, 44, 35, 0.08);
             overflow: hidden;
         }
 
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2050;
+            display: none;
+        }
+
+        .congrats-banner {
+            background: linear-gradient(135deg, var(--emerald-light) 0%, var(--amber-light) 100%);
+            border: 1px solid #e6c582;
+            color: var(--text-main);
+            border-radius: 14px;
+            padding: 1rem 1.15rem;
+            box-shadow: 0 10px 26px rgba(181, 121, 16, 0.16);
+            animation: pulseGlow 1.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 6px 18px rgba(31, 122, 76, 0.14); }
+            100% { box-shadow: 0 12px 28px rgba(181, 121, 16, 0.25); }
+        }
+
         .sim-window-titlebar {
-            background: linear-gradient(90deg, #0b1326 0%, #142240 50%, #0b1326 100%);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+            background: var(--surface-card);
+            border-bottom: 1px solid var(--border-soft);
             padding: 0.75rem 1.15rem;
             display: flex;
             flex-wrap: wrap;
@@ -249,11 +278,10 @@
 
         .sim-window-frame .glass-card {
             background: var(--sim-panel-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--sim-panel-border);
             border-radius: 1rem;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 6px 20px rgba(29, 44, 35, 0.05);
+            color: var(--text-main);
         }
 
         .sim-window-frame #canvasWrapper {
@@ -264,10 +292,10 @@
             max-height: 540px;
             margin: 0 auto;
             border-radius: 1rem;
-            background: radial-gradient(circle at 50% 42%, #13213d 0%, #09101f 75%, #050811 100%);
-            border: 1px solid rgba(148, 163, 184, 0.18);
+            background: radial-gradient(circle at 50% 42%, #ffffff 0%, #ebf3ee 72%, #dceae1 100%);
+            border: 1px solid var(--border-soft);
             overflow: hidden;
-            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.75);
+            box-shadow: inset 0 0 28px rgba(31, 122, 76, 0.09);
         }
 
         .sim-window-frame canvas#globeCanvas {
@@ -279,8 +307,8 @@
 
         .sim-window-frame .drawn-tray {
             min-height: 74px;
-            background: rgba(8, 13, 26, 0.85);
-            border: 1px dashed rgba(148, 163, 184, 0.3);
+            background: var(--surface-tint);
+            border: 1px dashed #b6c9bd;
             border-radius: 0.85rem;
             padding: 0.65rem;
             display: flex;
@@ -299,12 +327,12 @@
             justify-content: center;
             font-weight: 800;
             font-size: 0.96rem;
-            color: #0f172a;
+            color: #1d2c23;
             position: relative;
             box-shadow:
-                inset -4px -5px 10px rgba(0, 0, 0, 0.45),
-                inset 3px 3px 8px rgba(255, 255, 255, 0.65),
-                0 4px 10px rgba(0, 0, 0, 0.5);
+                inset -3px -4px 8px rgba(29, 44, 35, 0.25),
+                inset 3px 3px 7px rgba(255, 255, 255, 0.85),
+                0 4px 10px rgba(29, 44, 35, 0.14);
             animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
             user-select: none;
         }
@@ -315,7 +343,7 @@
             width: 26px;
             height: 26px;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 90%);
+            background: radial-gradient(circle at 35% 35%, #ffffff 0%, #edf3ef 90%);
             z-index: 1;
         }
 
@@ -324,6 +352,7 @@
             z-index: 2;
             font-family: 'Inter', sans-serif;
             letter-spacing: -0.03em;
+            color: #1d2c23;
         }
 
         @keyframes popIn {
@@ -333,13 +362,13 @@
         }
 
         .sim-window-frame .form-range::-webkit-slider-thumb {
-            background: var(--sim-accent-cyan);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+            background: var(--emerald-soft);
+            box-shadow: 0 0 8px rgba(31, 122, 76, 0.4);
         }
 
         .sim-window-frame .telemetry-box {
-            background: rgba(9, 14, 28, 0.75);
-            border: 1px solid rgba(71, 85, 105, 0.35);
+            background: var(--surface-tint);
+            border: 1px solid var(--border-soft);
             border-radius: 0.75rem;
             padding: 0.65rem 0.8rem;
         }
@@ -348,42 +377,42 @@
             font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #94a3b8;
+            color: var(--text-muted);
         }
 
         .sim-window-frame .telemetry-val {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.88rem;
-            font-weight: 600;
-            color: #f8fafc;
+            font-weight: 700;
+            color: var(--text-main);
         }
 
         .sim-window-frame .btn-glow-primary {
-            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            background: linear-gradient(135deg, #248a57 0%, #1f7a4c 100%);
             border: none;
             color: #fff;
-            font-weight: 600;
-            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(31, 122, 76, 0.25);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
         .sim-window-frame .btn-glow-primary:hover:not(:disabled) {
             transform: translateY(-1px);
-            box-shadow: 0 6px 22px rgba(14, 165, 233, 0.55);
+            box-shadow: 0 6px 18px rgba(31, 122, 76, 0.35);
             color: #fff;
         }
 
         .sim-window-frame .btn-glow-emerald {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            background: linear-gradient(135deg, #c98916 0%, #b57910 100%);
             border: none;
             color: #fff;
-            font-weight: 600;
-            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(181, 121, 16, 0.25);
         }
 
         .sim-window-frame .btn-glow-emerald:hover:not(:disabled) {
             transform: translateY(-1px);
-            box-shadow: 0 6px 22px rgba(16, 185, 129, 0.55);
+            box-shadow: 0 6px 18px rgba(181, 121, 16, 0.35);
             color: #fff;
         }
 
@@ -399,13 +428,29 @@
         }
 
         .sim-window-frame .hud-pill {
-            background: rgba(7, 11, 20, 0.72);
+            background: rgba(252, 253, 251, 0.9);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(148, 163, 184, 0.22);
+            border: 1px solid var(--border-soft);
             border-radius: 0.6rem;
             padding: 0.3rem 0.65rem;
             font-size: 0.75rem;
-            color: #cbd5e1;
+            color: var(--text-main);
+            box-shadow: 0 2px 8px rgba(29, 44, 35, 0.06);
+        }
+
+        .sim-window-frame .param-box-emerald {
+            background: var(--emerald-light);
+            border: 1px solid #b8d8c7;
+        }
+
+        .sim-window-frame .param-box-amber {
+            background: var(--amber-light);
+            border: 1px solid #e8cb8d;
+        }
+
+        .sim-window-frame .param-box-neutral {
+            background: var(--surface-tint);
+            border: 1px solid var(--border-soft);
         }
 
         .toast-banner {
@@ -413,12 +458,12 @@
             bottom: 18px;
             right: 18px;
             z-index: 1055;
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            color: #f8fafc;
+            background: var(--surface-card);
+            border: 1px solid var(--emerald-soft);
+            color: var(--text-main);
             padding: 0.75rem 1.1rem;
             border-radius: 0.75rem;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 10px 26px rgba(29, 44, 35, 0.16);
             transform: translateY(130%);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -430,14 +475,17 @@
 </head>
 <body>
 
+    <!-- Canvas de Confetes para comemoração quando há correspondência no JSON -->
+    <canvas id="confettiCanvas"></canvas>
+
     <nav class="navbar navbar-custom sticky-top py-3">
         <div class="container d-flex justify-content-between align-items-center">
             <a href="login.html" class="btn btn-outline-success btn-sm fw-bold rounded-pill px-3">
                 <i class="bi bi-shield-lock-fill me-1"></i> Admin Area
             </a>
             <div class="d-flex align-items-center gap-2">
-                <a href="#janela-simulador" class="btn btn-outline-dark btn-sm fw-bold rounded-pill px-3 d-none d-md-inline-flex align-items-center gap-1">
-                    <i class="bi bi-globe2 text-primary"></i> Globo Sorteador
+                <a href="#janela-simulador" class="btn btn-outline-success btn-sm fw-bold rounded-pill px-3 d-none d-md-inline-flex align-items-center gap-1">
+                    <i class="bi bi-globe2" style="color: var(--amber-soft);"></i> Globo Sorteador
                 </a>
                 <a class="navbar-brand brand-logo m-0 d-flex align-items-center gap-2" href="index.html">
                     <span>MEGA DA VIRADA</span>
@@ -611,29 +659,29 @@
         </section>
 
         <!-- =====================================================================
-             JANELA DO SIMULADOR DE GLOBO SORTEADOR (POSICIONADA ANTES DO PIX)
+             JANELA DO SIMULADOR DE GLOBO SORTEADOR + CONFERÊNCIA NO JSON
              ===================================================================== -->
         <section class="mb-5" id="janela-simulador">
-            <div class="sim-window-frame" data-bs-theme="dark">
+            <div class="sim-window-frame">
                 <div class="sim-window-titlebar">
                     <div class="d-flex align-items-center gap-3">
                         <div class="window-dots" aria-hidden="true">
-                            <span class="window-dot" style="background: #ff5f56;"></span>
-                            <span class="window-dot" style="background: #ffbd2e;"></span>
-                            <span class="window-dot" style="background: #27c93f;"></span>
+                            <span class="window-dot" style="background: #c84b31;"></span>
+                            <span class="window-dot" style="background: #b57910;"></span>
+                            <span class="window-dot" style="background: #1f7a4c;"></span>
                         </div>
                         <div class="d-flex align-items-center gap-2">
-                            <i class="bi bi-globe2 text-info"></i>
-                            <span class="fw-bold text-white small">Globo Sorteador Astrofísico — 60 Esferas (Borracha Maciça 66g / 50mm)</span>
+                            <i class="bi bi-globe2" style="color: var(--emerald-soft);"></i>
+                            <span class="fw-bold small" style="color: var(--text-main);">Globo Sorteador Astrofísico — 60 Esferas (Borracha Maciça 66g / 50mm)</span>
                         </div>
                     </div>
 
                     <div class="d-flex align-items-center gap-2">
-                        <button id="btnToggleAudio" class="btn btn-outline-secondary btn-sm rounded-3 py-0 px-2" title="Ativar/Silenciar Efeitos Sonoros">
+                        <button id="btnToggleAudio" class="btn btn-outline-success btn-sm rounded-3 py-0 px-2 fw-semibold" title="Ativar/Silenciar Efeitos Sonoros">
                             <i class="bi bi-volume-up-fill" id="audioIcon"></i>
                             <span class="d-none d-sm-inline" id="audioLabel">Som</span>
                         </button>
-                        <button class="btn btn-outline-info btn-sm rounded-3 py-0 px-2" type="button" data-bs-toggle="collapse" data-bs-target="#simWindowBody" aria-expanded="true" aria-controls="simWindowBody" id="btnCollapseSimWindow">
+                        <button class="btn btn-outline-success btn-sm rounded-3 py-0 px-2 fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#simWindowBody" aria-expanded="true" aria-controls="simWindowBody" id="btnCollapseSimWindow">
                             <i class="bi bi-dash-square" id="iconCollapseSim"></i>
                             <span class="d-none d-sm-inline" id="labelCollapseSim">Minimizar</span>
                         </button>
@@ -649,14 +697,14 @@
                                     <div id="canvasWrapper">
                                         <div class="overlay-hud">
                                             <div class="hud-pill font-mono">
-                                                <i class="bi bi-circle-fill text-success me-1" style="font-size: 0.55rem;"></i>
-                                                No Globo: <strong id="hudRemaining" class="text-white">60</strong>/60
+                                                <i class="bi bi-circle-fill me-1" style="font-size: 0.55rem; color: var(--emerald-soft);"></i>
+                                                No Globo: <strong id="hudRemaining" style="color: var(--emerald-soft);">60</strong>/60
                                             </div>
                                             <div class="hud-pill font-mono">
-                                                Sorteio: <strong id="hudDrawnCount" class="text-warning">0</strong> / <strong id="hudTargetCount" class="text-info">6</strong>
+                                                Sorteio: <strong id="hudDrawnCount" style="color: var(--amber-soft);">0</strong> / <strong id="hudTargetCount" style="color: var(--emerald-soft);">6</strong>
                                             </div>
                                             <div class="hud-pill font-mono d-none d-sm-block">
-                                                Globo: <strong id="hudRpm" class="text-info">80</strong> RPM
+                                                Globo: <strong id="hudRpm" style="color: var(--emerald-soft);">80</strong> RPM
                                             </div>
                                         </div>
                                         <canvas id="globeCanvas"></canvas>
@@ -682,7 +730,7 @@
                                             </button>
                                         </div>
                                         <div class="col-12 col-sm-3">
-                                            <button id="btnToggleSimParams" class="btn btn-outline-info w-100 py-2 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#simAdvancedParamsPanel" aria-expanded="false" aria-controls="simAdvancedParamsPanel">
+                                            <button id="btnToggleSimParams" class="btn btn-outline-success w-100 py-2 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2" type="button" data-bs-toggle="collapse" data-bs-target="#simAdvancedParamsPanel" aria-expanded="false" aria-controls="simAdvancedParamsPanel">
                                                 <i class="bi bi-chevron-down" id="iconToggleSimParams"></i>
                                                 <span id="labelToggleSimParams">Parâmetros</span>
                                             </button>
@@ -693,25 +741,31 @@
                                 <div class="glass-card p-3">
                                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                                         <div class="d-flex align-items-center gap-2">
-                                            <i class="bi bi-trophy-fill text-warning"></i>
-                                            <h3 class="h6 mb-0 fw-bold text-white">Bolas Sorteadas na Rodada</h3>
+                                            <i class="bi bi-trophy-fill" style="color: var(--amber-soft);"></i>
+                                            <h3 class="h6 mb-0 fw-bold" style="color: var(--emerald-soft);">Bolas Sorteadas na Rodada</h3>
                                         </div>
-                                        <div class="d-flex align-items-center gap-2">
+                                        <div class="d-flex flex-wrap align-items-center gap-2">
                                             <div class="form-check form-switch mb-0">
                                                 <input class="form-check-input" type="checkbox" id="chkSortAscending" />
-                                                <label class="form-check-label small text-secondary" for="chkSortAscending">Ordem Crescente</label>
+                                                <label class="form-check-label small" style="color: var(--text-muted);" for="chkSortAscending">Ordem Crescente</label>
                                             </div>
-                                            <button id="btnCopyResults" class="btn btn-sm btn-outline-info rounded-3 py-0 px-2" disabled>
+                                            <button id="btnCheckSimulationJson" class="btn btn-sm btn-soft-gold rounded-3 py-1 px-2" disabled>
+                                                <i class="bi bi-patch-check-fill"></i> Conferir no JSON
+                                            </button>
+                                            <button id="btnCopyResults" class="btn btn-sm btn-outline-success fw-semibold rounded-3 py-1 px-2" disabled>
                                                 <i class="bi bi-clipboard"></i> Copiar
                                             </button>
                                         </div>
                                     </div>
 
                                     <div id="drawnTray" class="drawn-tray">
-                                        <span class="text-secondary small fst-italic" id="emptyTrayMsg">
+                                        <span class="small fst-italic" style="color: var(--text-muted);" id="emptyTrayMsg">
                                             Nenhuma bola sorteada ainda. Clique em "Sortear 1 Bola" ou "Sorteio Automático"!
                                         </span>
                                     </div>
+
+                                    <!-- Painel de resultado da conferência contra o JSON dos sorteios realizados -->
+                                    <div id="simulationCheckResult" class="mt-3"></div>
                                 </div>
                             </div>
 
@@ -719,63 +773,63 @@
                                 <div class="row g-3 pt-1">
                                     <div class="col-12 col-lg-6">
                                         <div class="glass-card p-3 h-100">
-                                            <h3 class="h6 fw-bold text-white mb-3 d-flex align-items-center gap-2">
-                                                <i class="bi bi-sliders text-info"></i> Configuração do Sorteio & Mecanismo
+                                            <h3 class="h6 fw-bold mb-3 d-flex align-items-center gap-2" style="color: var(--emerald-soft);">
+                                                <i class="bi bi-sliders"></i> Configuração do Sorteio & Mecanismo
                                             </h3>
 
-                                            <div class="mb-3 p-3 rounded-3" style="background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(56, 189, 248, 0.25);">
+                                            <div class="mb-3 p-3 rounded-3 param-box-emerald">
                                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                                    <label for="sliderDrawCount" class="form-label mb-0 fw-semibold text-white">
+                                                    <label for="sliderDrawCount" class="form-label mb-0 fw-semibold" style="color: var(--text-main);">
                                                         Quantidade de Bolas Sorteadas
                                                     </label>
-                                                    <span class="badge bg-info text-dark fs-6 font-mono px-3 py-1 rounded-pill" id="valDrawCount">6 bolas</span>
+                                                    <span class="badge fs-6 font-mono px-3 py-1 rounded-pill" style="background: var(--emerald-soft); color: #fff;" id="valDrawCount">6 bolas</span>
                                                 </div>
                                                 <input type="range" class="form-range" id="sliderDrawCount" min="6" max="20" step="1" value="6" />
-                                                <div class="d-flex justify-content-between text-secondary" style="font-size: 0.72rem;">
+                                                <div class="d-flex justify-content-between" style="font-size: 0.72rem; color: var(--text-muted);">
                                                     <span>Mín: 6 (Mega-Sena)</span>
                                                     <span>15 (Lotofácil)</span>
                                                     <span>Máx: 20 (Lotomania)</span>
                                                 </div>
                                             </div>
 
-                                            <div class="mb-3 p-3 rounded-3" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);">
+                                            <div class="mb-3 p-3 rounded-3 param-box-neutral">
                                                 <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
-                                                    <span class="small fw-bold text-white">
-                                                        <i class="bi bi-vinyl-fill text-success me-1"></i> Especificação das Bolas (Borracha Maciça)
+                                                    <span class="small fw-bold" style="color: var(--text-main);">
+                                                        <i class="bi bi-vinyl-fill me-1" style="color: var(--emerald-soft);"></i> Especificação das Bolas (Borracha Maciça)
                                                     </span>
-                                                    <span class="badge bg-success bg-opacity-25 text-info font-mono" id="badgeBallDensity" style="font-size: 0.7rem;">
+                                                    <span class="badge font-mono" id="badgeBallDensity" style="font-size: 0.7rem; background: var(--emerald-light); color: var(--emerald-soft);">
                                                         ρ = 1.01 g/cm³ • I = 1.65e-5 kg·m²
                                                     </span>
                                                 </div>
 
                                                 <div class="row g-2 mb-2">
                                                     <div class="col-6">
-                                                        <label for="inputBallMass" class="form-label mb-1 small text-secondary">
+                                                        <label for="inputBallMass" class="form-label mb-1 small" style="color: var(--text-muted);">
                                                             Peso / Massa (gramas)
                                                         </label>
                                                         <div class="input-group input-group-sm">
-                                                            <input type="number" class="form-control bg-dark text-white border-secondary font-mono fw-semibold"
+                                                            <input type="number" class="form-control bg-white font-mono fw-semibold" style="color: var(--text-main); border-color: var(--border-soft);"
                                                                    id="inputBallMass" min="5" max="250" step="1" value="66" />
-                                                            <span class="input-group-text bg-secondary bg-opacity-25 text-light border-secondary font-mono">g</span>
+                                                            <span class="input-group-text font-mono" style="background: var(--surface-tint); color: var(--text-main); border-color: var(--border-soft);">g</span>
                                                         </div>
                                                     </div>
                                                     <div class="col-6">
-                                                        <label for="inputBallDiameter" class="form-label mb-1 small text-secondary">
+                                                        <label for="inputBallDiameter" class="form-label mb-1 small" style="color: var(--text-muted);">
                                                             Diâmetro (milímetros)
                                                         </label>
                                                         <div class="input-group input-group-sm">
-                                                            <input type="number" class="form-control bg-dark text-white border-secondary font-mono fw-semibold"
+                                                            <input type="number" class="form-control bg-white font-mono fw-semibold" style="color: var(--text-main); border-color: var(--border-soft);"
                                                                    id="inputBallDiameter" min="25" max="75" step="1" value="50" />
-                                                            <span class="input-group-text bg-secondary bg-opacity-25 text-light border-secondary font-mono">mm</span>
+                                                            <span class="input-group-text font-mono" style="background: var(--surface-tint); color: var(--text-main); border-color: var(--border-soft);">mm</span>
                                                         </div>
                                                     </div>
                                                 </div>
 
-                                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-1 pt-1 border-top border-secondary border-opacity-25" style="font-size: 0.7rem;">
-                                                    <span class="text-secondary">
-                                                        <i class="bi bi-award text-warning me-1"></i>Padrão Francês (<em>Ryo-Catteau / FDJ</em>): Borracha Natural Maciça Vulcanizada (Shore A 74)
+                                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-1 pt-1 border-top" style="font-size: 0.7rem; border-color: var(--border-soft) !important;">
+                                                    <span style="color: var(--text-muted);">
+                                                        <i class="bi bi-award me-1" style="color: var(--amber-soft);"></i>Padrão Francês (<em>Ryo-Catteau / FDJ</em>): Borracha Natural Maciça Vulcanizada (Shore A 74)
                                                     </span>
-                                                    <button type="button" id="btnPresetFrenchRubber" class="btn btn-link btn-sm text-info p-0 text-decoration-none font-mono" style="font-size: 0.7rem;">
+                                                    <button type="button" id="btnPresetFrenchRubber" class="btn btn-link btn-sm p-0 text-decoration-none font-mono fw-semibold" style="font-size: 0.7rem; color: var(--emerald-soft);">
                                                         [Restaurar 66g / 50mm]
                                                     </button>
                                                 </div>
@@ -783,92 +837,92 @@
 
                                             <div class="mb-3">
                                                 <div class="d-flex justify-content-between align-items-center mb-1 flex-wrap gap-1">
-                                                    <label for="sliderRotorRpm" class="form-label mb-0 small fw-semibold text-light">
-                                                        <i class="bi bi-arrow-repeat text-warning me-1"></i> Rotação (RPM)
+                                                    <label for="sliderRotorRpm" class="form-label mb-0 small fw-semibold" style="color: var(--text-main);">
+                                                        <i class="bi bi-arrow-repeat me-1" style="color: var(--amber-soft);"></i> Rotação (RPM)
                                                     </label>
                                                     <div class="d-flex align-items-center gap-1">
-                                                        <button id="btnToggleGlobeSpin" class="btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold" style="font-size: 0.71rem;" title="Ligar/Desligar rotação da esfera do globo (mantendo a pá girando)">
+                                                        <button id="btnToggleGlobeSpin" class="btn btn-success btn-sm py-0 px-2 rounded-2 font-mono fw-bold" style="font-size: 0.71rem;" title="Ligar/Desligar rotação da esfera do globo (mantendo a pá girando)">
                                                             <i class="bi bi-globe2" id="iconGlobeSpin"></i> <span id="labelGlobeSpin">Globo: ON</span>
                                                         </button>
-                                                        <button id="btnTogglePauseGlobe" class="btn btn-outline-warning btn-sm py-0 px-2 rounded-2 font-mono" style="font-size: 0.71rem;" title="Pausar/Retomar rotação geral">
+                                                        <button id="btnTogglePauseGlobe" class="btn btn-outline-warning btn-sm py-0 px-2 rounded-2 font-mono fw-semibold" style="font-size: 0.71rem; color: var(--amber-soft); border-color: var(--amber-soft);" title="Pausar/Retomar rotação geral">
                                                             <i class="bi bi-pause-fill" id="iconPauseGlobe"></i> <span id="labelPauseGlobe">Ativo</span>
                                                         </button>
-                                                        <span class="font-mono small text-warning fw-bold ms-1" id="valRotorRpm">80 RPM</span>
+                                                        <span class="font-mono small fw-bold ms-1" id="valRotorRpm" style="color: var(--amber-soft);">80 RPM</span>
                                                     </div>
                                                 </div>
                                                 <input type="range" class="form-range" id="sliderRotorRpm" min="0" max="80" step="1" value="80" />
-                                                <div class="d-flex justify-content-between text-secondary" style="font-size: 0.72rem;">
+                                                <div class="d-flex justify-content-between" style="font-size: 0.72rem; color: var(--text-muted);">
                                                     <span>0 RPM (Repouso)</span>
                                                     <span>28 RPM (Ideal)</span>
                                                     <span>80 RPM (Máximo)</span>
                                                 </div>
                                             </div>
 
-                                            <div class="mb-3 p-2 rounded-3" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28);">
+                                            <div class="mb-3 p-2 rounded-3 param-box-amber">
                                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                                    <span class="small fw-semibold text-white">
-                                                        <i class="bi bi-aspect-ratio text-warning me-1"></i> Área da Pá Interna (X × Y)
+                                                    <span class="small fw-semibold" style="color: var(--text-main);">
+                                                        <i class="bi bi-aspect-ratio me-1" style="color: var(--amber-soft);"></i> Área da Pá Interna (X × Y)
                                                     </span>
-                                                    <span class="badge bg-warning text-dark font-mono" id="valPaddleArea">77.4 cm²</span>
+                                                    <span class="badge font-mono" id="valPaddleArea" style="background: var(--amber-soft); color: #fff;">77.4 cm²</span>
                                                 </div>
                                                 <div class="row g-2">
                                                     <div class="col-6">
-                                                        <div class="d-flex align-items-center justify-content-between bg-dark bg-opacity-50 p-1 px-2 rounded-2 border border-secondary border-opacity-25">
-                                                            <span class="small text-secondary font-mono">Eixo X:</span>
+                                                        <div class="d-flex align-items-center justify-content-between bg-white p-1 px-2 rounded-2 border" style="border-color: var(--border-soft) !important;">
+                                                            <span class="small font-mono" style="color: var(--text-muted);">Eixo X:</span>
                                                             <div class="d-flex align-items-center gap-1">
-                                                                <button id="btnDecPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Diminuir largura X da pá">-</button>
-                                                                <span class="font-mono small text-white" id="valPaddleX" style="min-width: 44px; text-align: center;">8.8cm</span>
-                                                                <button id="btnIncPaddleX" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Aumentar largura X da pá">+</button>
+                                                                <button id="btnDecPaddleX" class="btn btn-sm btn-outline-success px-2 py-0 fw-bold font-mono" title="Diminuir largura X da pá">-</button>
+                                                                <span class="font-mono small fw-bold" id="valPaddleX" style="min-width: 44px; text-align: center; color: var(--text-main);">8.8cm</span>
+                                                                <button id="btnIncPaddleX" class="btn btn-sm btn-outline-success px-2 py-0 fw-bold font-mono" title="Aumentar largura X da pá">+</button>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="col-6">
-                                                        <div class="d-flex align-items-center justify-content-between bg-dark bg-opacity-50 p-1 px-2 rounded-2 border border-secondary border-opacity-25">
-                                                            <span class="small text-secondary font-mono">Eixo Y:</span>
+                                                        <div class="d-flex align-items-center justify-content-between bg-white p-1 px-2 rounded-2 border" style="border-color: var(--border-soft) !important;">
+                                                            <span class="small font-mono" style="color: var(--text-muted);">Eixo Y:</span>
                                                             <div class="d-flex align-items-center gap-1">
-                                                                <button id="btnDecPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Diminuir altura Y da pá">-</button>
-                                                                <span class="font-mono small text-white" id="valPaddleY" style="min-width: 44px; text-align: center;">8.8cm</span>
-                                                                <button id="btnIncPaddleY" class="btn btn-sm btn-outline-warning px-2 py-0 fw-bold font-mono" title="Aumentar altura Y da pá">+</button>
+                                                                <button id="btnDecPaddleY" class="btn btn-sm btn-outline-success px-2 py-0 fw-bold font-mono" title="Diminuir altura Y da pá">-</button>
+                                                                <span class="font-mono small fw-bold" id="valPaddleY" style="min-width: 44px; text-align: center; color: var(--text-main);">8.8cm</span>
+                                                                <button id="btnIncPaddleY" class="btn btn-sm btn-outline-success px-2 py-0 fw-bold font-mono" title="Aumentar altura Y da pá">+</button>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            <div class="mb-3 p-2 rounded-3" style="background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.32);">
+                                            <div class="mb-3 p-2 rounded-3 param-box-neutral">
                                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                                    <span class="small fw-semibold text-white">
-                                                        <i class="bi bi-shuffle text-info me-1"></i> Algoritmo de Caos / Entropia
+                                                    <span class="small fw-semibold" style="color: var(--text-main);">
+                                                        <i class="bi bi-shuffle me-1" style="color: var(--emerald-soft);"></i> Algoritmo de Caos / Entropia
                                                     </span>
                                                     <div class="d-flex align-items-center gap-1">
-                                                        <button id="btnDecreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono" title="Diminuir Caos/Entropia">
+                                                        <button id="btnDecreaseEntropy" class="btn btn-sm btn-outline-success px-2 py-0 fw-bold font-mono" title="Diminuir Caos/Entropia">
                                                             <i class="bi bi-dash-lg"></i>
                                                         </button>
-                                                        <span class="badge text-white font-mono px-2 py-1" id="valEntropyLevel" style="background-color: #7e22ce; min-width: 54px;">100%</span>
-                                                        <button id="btnIncreaseEntropy" class="btn btn-sm btn-outline-light px-2 py-0 fw-bold font-mono" title="Aumentar Caos/Entropia">
+                                                        <span class="badge text-white font-mono px-2 py-1" id="valEntropyLevel" style="background-color: var(--emerald-soft); min-width: 54px;">100%</span>
+                                                        <button id="btnIncreaseEntropy" class="btn btn-sm btn-outline-success px-2 py-0 fw-bold font-mono" title="Aumentar Caos/Entropia">
                                                             <i class="bi bi-plus-lg"></i>
                                                         </button>
                                                     </div>
                                                 </div>
-                                                <div class="progress bg-dark" style="height: 6px;">
-                                                    <div id="entropyProgressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%; background: linear-gradient(90deg, #38bdf8, #a855f7, #ec4899);"></div>
+                                                <div class="progress bg-white border" style="height: 7px; border-color: var(--border-soft) !important;">
+                                                    <div id="entropyProgressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%; background: linear-gradient(90deg, #1f7a4c, #b57910);"></div>
                                                 </div>
-                                                <div class="d-flex justify-content-between text-secondary mt-1" style="font-size: 0.69rem;">
+                                                <div class="d-flex justify-content-between mt-1" style="font-size: 0.69rem; color: var(--text-muted);">
                                                     <span>Mapa Logístico + Perturbação Estocástica</span>
-                                                    <span id="entropyStatusTag" class="text-info">Ativo (100%)</span>
+                                                    <span id="entropyStatusTag" class="fw-semibold" style="color: var(--emerald-soft);">Ativo (100%)</span>
                                                 </div>
                                             </div>
 
                                             <div class="row g-2">
                                                 <div class="col-6">
-                                                    <div class="form-check form-switch p-2 ps-5 rounded-3 border border-secondary border-opacity-25 bg-dark bg-opacity-50">
+                                                    <div class="form-check form-switch p-2 ps-5 rounded-3 border param-box-neutral">
                                                         <input class="form-check-input" type="checkbox" id="chkSquarePaddle" checked />
-                                                        <label class="form-check-label small fw-medium" for="chkSquarePaddle">Pá Quadrada Única</label>
+                                                        <label class="form-check-label small fw-medium" style="color: var(--text-main);" for="chkSquarePaddle">Pá Quadrada Única</label>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
-                                                    <div class="p-2 rounded-3 border border-secondary border-opacity-25 bg-dark bg-opacity-50 d-flex align-items-center justify-content-between">
-                                                        <span class="small text-secondary">Válvula Inferior:</span>
+                                                    <div class="p-2 rounded-3 border param-box-neutral d-flex align-items-center justify-content-between h-100">
+                                                        <span class="small" style="color: var(--text-muted);">Válvula Inferior:</span>
                                                         <span class="badge bg-secondary font-mono" id="badgeValveStatus">FECHADA</span>
                                                     </div>
                                                 </div>
@@ -879,44 +933,44 @@
                                     <div class="col-12 col-lg-6">
                                         <div class="glass-card p-3 h-100">
                                             <div class="d-flex align-items-center justify-content-between mb-2">
-                                                <h3 class="h6 fw-bold text-white mb-0 d-flex align-items-center gap-2">
-                                                    <i class="bi bi-orbit" style="color: #10b981;"></i> Leis da Física & Referenciais Cósmicos
+                                                <h3 class="h6 fw-bold mb-0 d-flex align-items-center gap-2" style="color: var(--emerald-soft);">
+                                                    <i class="bi bi-orbit"></i> Leis da Física & Referenciais Cósmicos
                                                 </h3>
-                                                <span class="badge bg-secondary bg-opacity-25 text-info font-mono" style="font-size: 0.68rem;">Lat: -22.47° S</span>
+                                                <span class="badge font-mono" style="font-size: 0.68rem; background: var(--emerald-light); color: var(--emerald-soft);">Lat: -22.47° S</span>
                                             </div>
 
                                             <div class="d-flex flex-column gap-2 mb-3">
-                                                <div class="d-flex align-items-center justify-content-between p-2 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                                                <div class="d-flex align-items-center justify-content-between p-2 rounded-3 border param-box-neutral">
                                                     <div>
-                                                        <div class="small fw-semibold text-white">Gravidade Terrestre (g)</div>
-                                                        <div class="text-secondary" style="font-size: 0.72rem;">Atração gravitacional local: 9.80665 m/s²</div>
+                                                        <div class="small fw-semibold" style="color: var(--text-main);">Gravidade Terrestre (g)</div>
+                                                        <div style="font-size: 0.72rem; color: var(--text-muted);">Atração gravitacional local: 9.80665 m/s²</div>
                                                     </div>
                                                     <div class="form-check form-switch mb-0">
                                                         <input class="form-check-input" type="checkbox" id="chkGravity" checked />
                                                     </div>
                                                 </div>
 
-                                                <div class="p-2 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                                                <div class="p-2 rounded-3 border param-box-neutral">
                                                     <div class="d-flex align-items-center justify-content-between">
                                                         <div>
-                                                            <div class="small fw-semibold text-white">Ar Interno & Aerodinâmica (ρ_ar)</div>
-                                                            <div class="text-secondary" style="font-size: 0.72rem;">Arrasto viscoso, empuxo de Arquimedes, efeito Magnus & fluxo convectivo</div>
+                                                            <div class="small fw-semibold" style="color: var(--text-main);">Ar Interno & Aerodinâmica (ρ_ar)</div>
+                                                            <div style="font-size: 0.72rem; color: var(--text-muted);">Arrasto viscoso, empuxo de Arquimedes, efeito Magnus & fluxo convectivo</div>
                                                         </div>
                                                         <div class="form-check form-switch mb-0">
                                                             <input class="form-check-input" type="checkbox" id="chkInternalAir" checked />
                                                         </div>
                                                     </div>
-                                                    <div class="mt-2 pt-1 border-top border-secondary border-opacity-25 d-flex align-items-center gap-2">
-                                                        <span class="text-secondary font-mono" style="font-size: 0.7rem;">Densidade/Pressão:</span>
+                                                    <div class="mt-2 pt-1 border-top d-flex align-items-center gap-2" style="border-color: var(--border-soft) !important;">
+                                                        <span class="font-mono" style="font-size: 0.7rem; color: var(--text-muted);">Densidade/Pressão:</span>
                                                         <input type="range" class="form-range flex-grow-1" id="sliderAirDensity" min="0.2" max="3.0" step="0.1" value="1.2" />
-                                                        <span class="font-mono small text-info" id="valAirDensity" style="min-width: 68px; text-align: right;">1.23 kg/m³</span>
+                                                        <span class="font-mono small fw-bold" id="valAirDensity" style="min-width: 68px; text-align: right; color: var(--emerald-soft);">1.23 kg/m³</span>
                                                     </div>
                                                 </div>
 
-                                                <div class="d-flex align-items-center justify-content-between p-2 rounded-3 bg-dark bg-opacity-50 border border-secondary border-opacity-25">
+                                                <div class="d-flex align-items-center justify-content-between p-2 rounded-3 border param-box-neutral">
                                                     <div>
-                                                        <div class="small fw-semibold text-white">Rotação & Translação Terra-Sol-Galáxia</div>
-                                                        <div class="text-secondary" style="font-size: 0.72rem;">Coriolis, órbita terrestre (29.8 km/s) & Via Láctea (220 km/s)</div>
+                                                        <div class="small fw-semibold" style="color: var(--text-main);">Rotação & Translação Terra-Sol-Galáxia</div>
+                                                        <div style="font-size: 0.72rem; color: var(--text-muted);">Coriolis, órbita terrestre (29.8 km/s) & Via Láctea (220 km/s)</div>
                                                     </div>
                                                     <div class="form-check form-switch mb-0">
                                                         <input class="form-check-input" type="checkbox" id="chkGalacticMotion" checked />
@@ -925,13 +979,13 @@
 
                                                 <div class="mt-1">
                                                     <div class="d-flex justify-content-between align-items-center">
-                                                        <label for="sliderCosmicAmp" class="small text-secondary">
+                                                        <label for="sliderCosmicAmp" class="small" style="color: var(--text-muted);">
                                                             Amplificador Didático das Forças Inerciais (Coriolis/Galáctica)
                                                         </label>
-                                                        <span class="font-mono small text-info" id="valCosmicAmp">10⁴×</span>
+                                                        <span class="font-mono small fw-bold" id="valCosmicAmp" style="color: var(--emerald-soft);">10⁴×</span>
                                                     </div>
                                                     <input type="range" class="form-range" id="sliderCosmicAmp" min="0" max="5" step="1" value="4" />
-                                                    <div class="d-flex justify-content-between text-secondary" style="font-size: 0.68rem;">
+                                                    <div class="d-flex justify-content-between" style="font-size: 0.68rem; color: var(--text-muted);">
                                                         <span>1× (Real Físico)</span>
                                                         <span>10³×</span>
                                                         <span>10⁵× (Visualização Clara)</span>
@@ -943,13 +997,13 @@
                                                 <div class="col-6">
                                                     <div class="telemetry-box">
                                                         <div class="telemetry-label">Gravidade Efetiva (g_ef)</div>
-                                                        <div class="telemetry-val text-info" id="telGravity">9.788 m/s²</div>
+                                                        <div class="telemetry-val" id="telGravity" style="color: var(--emerald-soft);">9.788 m/s²</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
                                                     <div class="telemetry-box">
                                                         <div class="telemetry-label">Centrífuga / Centrípeta</div>
-                                                        <div class="telemetry-val text-warning" id="telCentrifugal">0.00 m/s²</div>
+                                                        <div class="telemetry-val" id="telCentrifugal" style="color: var(--amber-soft);">0.00 m/s²</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
@@ -961,7 +1015,7 @@
                                                 <div class="col-6">
                                                     <div class="telemetry-box">
                                                         <div class="telemetry-label">Translação Sol-Galáxia</div>
-                                                        <div class="telemetry-val text-success" id="telGalactic">220.0 km/s</div>
+                                                        <div class="telemetry-val" id="telGalactic" style="color: var(--emerald-soft);">220.0 km/s</div>
                                                     </div>
                                                 </div>
                                                 <div class="col-6">
@@ -973,14 +1027,14 @@
                                                 <div class="col-6">
                                                     <div class="telemetry-box">
                                                         <div class="telemetry-label">Colisões Acumuladas</div>
-                                                        <div class="telemetry-val text-light" id="telCollisions">0</div>
+                                                        <div class="telemetry-val" id="telCollisions">0</div>
                                                     </div>
                                                 </div>
                                             </div>
 
                                             <div class="form-check form-switch mt-2">
                                                 <input class="form-check-input" type="checkbox" id="chkShowVectors" />
-                                                <label class="form-check-label small text-secondary" for="chkShowVectors">
+                                                <label class="form-check-label small" style="color: var(--text-muted);" for="chkShowVectors">
                                                     Exibir Vetores de Força & Referencial Cósmico no Globo
                                                 </label>
                                             </div>
@@ -1017,7 +1071,7 @@
 
     <!-- Notificação Toast -->
     <div id="toastBanner" class="toast-banner d-flex align-items-center gap-2">
-        <i class="bi bi-info-circle-fill text-info"></i>
+        <i class="bi bi-info-circle-fill" style="color: var(--emerald-soft);"></i>
         <span id="toastMessage" class="small fw-medium">Mensagem</span>
     </div>
 
@@ -1149,6 +1203,96 @@
         })();
 
         // =====================================================================
+        // ESTOURO DE CONFETES PARA PARABENIZAR CORRESPONDÊNCIA NO JSON
+        // =====================================================================
+        const ConfettiCelebration = (() => {
+            const canvas = document.getElementById('confettiCanvas');
+            if (!canvas) return { burst: () => {} };
+            const ctx = canvas.getContext('2d');
+            let pieces = [];
+            let animId = null;
+
+            const colors = ['#1f7a4c', '#b57910', '#2b935e', '#e8c26b', '#2b6cb0', '#c84b31', '#68b684'];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function createPiece(fromLeft) {
+                const startX = fromLeft ? canvas.width * 0.15 + Math.random() * 120 : canvas.width * 0.85 - Math.random() * 120;
+                const startY = canvas.height * 0.45 + (Math.random() - 0.5) * 80;
+                const angle = (fromLeft ? -Math.PI * 0.35 : -Math.PI * 0.65) + (Math.random() - 0.5) * 0.7;
+                const speed = 7 + Math.random() * 10;
+
+                return {
+                    x: startX,
+                    y: startY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    w: 7 + Math.random() * 7,
+                    h: 5 + Math.random() * 6,
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.24,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    gravity: 0.24 + Math.random() * 0.08,
+                    drag: 0.988,
+                    alpha: 1
+                };
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = pieces.length - 1; i >= 0; i--) {
+                    const p = pieces[i];
+                    p.vx *= p.drag;
+                    p.vy = p.vy * p.drag + p.gravity;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vRot;
+
+                    if (p.y > canvas.height + 30) {
+                        p.alpha -= 0.08;
+                    }
+                    if (p.alpha <= 0 || p.y > canvas.height + 90) {
+                        pieces.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                }
+
+                if (pieces.length > 0) {
+                    animId = requestAnimationFrame(render);
+                } else {
+                    canvas.style.display = 'none';
+                    animId = null;
+                }
+            }
+
+            function burst() {
+                resize();
+                canvas.style.display = 'block';
+                for (let i = 0; i < 160; i++) {
+                    pieces.push(createPiece(i % 2 === 0));
+                }
+                if (!animId) {
+                    animId = requestAnimationFrame(render);
+                }
+            }
+
+            return { burst };
+        })();
+
+        // =====================================================================
         // PROBABILIDADES (BASE R$ 6,00) & ESTATÍSTICAS OFICIAIS MEGA DA VIRADA
         // =====================================================================
         const TABELA_MEGA = {
@@ -1203,6 +1347,8 @@
             { concurso: 1245, data: '31/12/2010', dezenas: [2, 10, 34, 37, 43, 50], ufs: ['SP', 'MG', 'PR', 'ES'], ganhadores6: 4 },
             { concurso: 1140, data: '31/12/2009', dezenas: [10, 27, 40, 46, 49, 58], ufs: ['SP', 'DF'], ganhadores6: 2 }
         ];
+
+        let sorteiosRealizadosJSON = [...CONCURSOS_FALLBACK];
 
         let chartParesInstance = null;
         let chartSomaInstance = null;
@@ -1321,7 +1467,6 @@
         function normalizarUfsDoRegistro(row) {
             const setUfs = new Set();
 
-            // 1. Prioriza o vetor limpo "ufs" gerado na conversão para JSON
             if (Array.isArray(row.ufs)) {
                 row.ufs.forEach(item => {
                     const matches = String(item).toUpperCase().match(UFS_BRASIL_REGEX) || [];
@@ -1329,7 +1474,6 @@
                 });
             }
 
-            // 2. Lê também o vetor "cidades_uf" caso exista
             if (Array.isArray(row.cidades_uf)) {
                 row.cidades_uf.forEach(item => {
                     const matches = String(item).toUpperCase().match(UFS_BRASIL_REGEX) || [];
@@ -1337,7 +1481,6 @@
                 });
             }
 
-            // 3. Fallback para campos textuais originais da planilha ("Cidade / UF", etc.)
             if (setUfs.size === 0) {
                 const campoUfBruto = row['Cidade / UF'] ?? row.cidade_uf ?? row.uf ?? row.estados ?? row.cidades_ganhadoras ?? '';
                 if (typeof campoUfBruto === 'string' && campoUfBruto.trim()) {
@@ -1382,6 +1525,157 @@
                 }
             }
             return lista;
+        }
+
+        // =====================================================================
+        // FUNÇÃO DE CONFERÊNCIA: JOGO SIMULADO (6 A 20 DEZENAS) VS JSON DE SORTEIOS
+        // =====================================================================
+        function conferirJogoSimuladoNoJSON(dezenasSimuladas, jsonSorteios = sorteiosRealizadosJSON) {
+            const bilheteLimpo = [...new Set(
+                (dezenasSimuladas || [])
+                    .map(Number)
+                    .filter(n => Number.isInteger(n) && n >= 1 && n <= 60)
+            )].sort((a, b) => a - b);
+
+            if (bilheteLimpo.length < 6 || bilheteLimpo.length > 20) {
+                return {
+                    valido: false,
+                    motivo: 'O bilhete simulado deve ter entre 6 e 20 dezenas distintas.',
+                    qtdDezenas: bilheteLimpo.length,
+                    bilhete: bilheteLimpo,
+                    correspondenciasSena: [],
+                    correspondenciasQuina: [],
+                    correspondenciasQuadra: []
+                };
+            }
+
+            const setBilhete = new Set(bilheteLimpo);
+            const correspondenciasSena = [];
+            const correspondenciasQuina = [];
+            const correspondenciasQuadra = [];
+
+            for (const sorteio of (jsonSorteios || [])) {
+                const dzOficiais = (sorteio.dezenas || [])
+                    .map(Number)
+                    .filter(n => Number.isInteger(n) && n >= 1 && n <= 60);
+
+                if (dzOficiais.length < 6) continue;
+
+                const seisOficiais = [...new Set(dzOficiais.slice(0, 6))];
+                const acertadas = seisOficiais.filter(d => setBilhete.has(d));
+                const qtdAcertos = acertadas.length;
+
+                const registroMatch = {
+                    concurso: sorteio.concurso,
+                    data: sorteio.data,
+                    dezenasOficiais: [...seisOficiais].sort((a, b) => a - b),
+                    dezenasAcertadas: [...acertadas].sort((a, b) => a - b),
+                    qtdAcertos,
+                    ufs: sorteio.ufs || []
+                };
+
+                if (qtdAcertos === 6) {
+                    correspondenciasSena.push(registroMatch);
+                } else if (qtdAcertos === 5) {
+                    correspondenciasQuina.push(registroMatch);
+                } else if (qtdAcertos === 4) {
+                    correspondenciasQuadra.push(registroMatch);
+                }
+            }
+
+            return {
+                valido: true,
+                qtdDezenas: bilheteLimpo.length,
+                bilhete: bilheteLimpo,
+                correspondenciasSena,
+                correspondenciasQuina,
+                correspondenciasQuadra,
+                teveCorrespondenciaExata: correspondenciasSena.length > 0,
+                teveAlgumaPremiacao: correspondenciasSena.length > 0 || correspondenciasQuina.length > 0 || correspondenciasQuadra.length > 0
+            };
+        }
+
+        function exibirResultadoConferencia(resultado, celebrar = true) {
+            const container = document.getElementById('simulationCheckResult');
+            if (!container) return;
+
+            if (!resultado.valido) {
+                container.innerHTML = `
+                    <div class="alert alert-secondary py-2 px-3 mb-0 small">
+                        <i class="bi bi-info-circle me-1"></i> ${resultado.motivo}
+                    </div>
+                `;
+                return;
+            }
+
+            const { qtdDezenas, bilhete, correspondenciasSena, correspondenciasQuina, correspondenciasQuadra } = resultado;
+            const bilheteFormatado = bilhete.map(d => String(d).padStart(2, '0')).join(' - ');
+
+            if (correspondenciasSena.length > 0) {
+                if (celebrar) {
+                    ConfettiCelebration.burst();
+                    playDrawChime(77);
+                }
+
+                const itensHtml = correspondenciasSena.map(m => {
+                    const ufsTxt = m.ufs && m.ufs.length ? ` • UFs: <strong>${m.ufs.join(', ')}</strong>` : '';
+                    return `
+                        <li class="mb-1">
+                            <strong>Concurso ${m.concurso}</strong> (${m.data})${ufsTxt} —
+                            Dezenas sorteadas: <span class="font-mono fw-bold" style="color: var(--emerald-soft);">${m.dezenasOficiais.map(n => String(n).padStart(2, '0')).join(' - ')}</span>
+                        </li>
+                    `;
+                }).join('');
+
+                container.innerHTML = `
+                    <div class="congrats-banner">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="bi bi-stars fs-4" style="color: var(--amber-soft);"></i>
+                            <h4 class="h6 fw-extrabold mb-0" style="color: var(--amber-dark);">
+                                PARABÉNS! SEU JOGO DE ${qtdDezenas} DEZENAS ACERTOU A SENA EM SORTEIO DO JSON!
+                            </h4>
+                        </div>
+                        <p class="small mb-2">
+                            O bilhete simulado <span class="font-mono fw-bold" style="color: var(--emerald-soft);">[${bilheteFormatado}]</span> contém todas as 6 dezenas de <strong>${correspondenciasSena.length}</strong> ${correspondenciasSena.length === 1 ? 'concurso realizado' : 'concursos realizados'}:
+                        </p>
+                        <ul class="small mb-0 ps-3">${itensHtml}</ul>
+                    </div>
+                `;
+                return;
+            }
+
+            if (correspondenciasQuina.length > 0 || correspondenciasQuadra.length > 0) {
+                const quinaHtml = correspondenciasQuina.slice(0, 3).map(m => `
+                    <li><strong>Concurso ${m.concurso}</strong> (${m.data}) — <strong>5 acertos</strong>: <span class="font-mono fw-bold" style="color: var(--emerald-soft);">${m.dezenasAcertadas.map(n => String(n).padStart(2, '0')).join(' - ')}</span></li>
+                `).join('');
+
+                const quadraHtml = correspondenciasQuadra.slice(0, 3).map(m => `
+                    <li><strong>Concurso ${m.concurso}</strong> (${m.data}) — <strong>4 acertos</strong>: <span class="font-mono fw-semibold" style="color: var(--text-main);">${m.dezenasAcertadas.map(n => String(n).padStart(2, '0')).join(' - ')}</span></li>
+                `).join('');
+
+                container.innerHTML = `
+                    <div class="p-3 rounded-3 border" style="background: var(--emerald-light); border-color: #b8d8c7 !important; color: var(--text-main);">
+                        <div class="small fw-bold mb-1" style="color: var(--emerald-soft);">
+                            <i class="bi bi-check2-circle me-1"></i> Conferência concluída (${qtdDezenas} dezenas): Nenhuma Sena exata, mas houve aproximações no JSON!
+                        </div>
+                        <div class="small mb-1" style="color: var(--text-muted);">
+                            Quinas (5 acertos): <strong style="color: var(--text-main);">${correspondenciasQuina.length}</strong> • Quadras (4 acertos): <strong style="color: var(--text-main);">${correspondenciasQuadra.length}</strong>
+                        </div>
+                        <ul class="small mb-0 ps-3">
+                            ${quinaHtml}
+                            ${quadraHtml}
+                        </ul>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="p-2 px-3 rounded-3 border small" style="background: var(--surface-tint); border-color: var(--border-soft) !important; color: var(--text-muted);">
+                    <i class="bi bi-search me-1" style="color: var(--emerald-soft);"></i>
+                    Bilhete de <strong>${qtdDezenas} dezenas</strong> <span class="font-mono fw-semibold" style="color: var(--text-main);">[${bilheteFormatado}]</span> conferido contra <strong>${sorteiosRealizadosJSON.length}</strong> sorteios do JSON: sem correspondência de Sena, Quina ou Quadra.
+                </div>
+            `;
         }
 
         function popularEstatisticas(concursos) {
@@ -1440,7 +1734,6 @@
                 else if (soma <= 240) faixasSoma['211 a 240']++;
                 else faixasSoma['Acima de 240']++;
 
-                // Contabiliza todos os estados separados no vetor c.ufs (ex.: ["RN", "SP"])
                 const ufsUnicasSorteio = [...new Set((c.ufs || []).map(u => String(u).trim().toUpperCase()).filter(Boolean))];
                 ufsUnicasSorteio.forEach(cleanUf => {
                     ufsCount[cleanUf] = (ufsCount[cleanUf] || 0) + 1;
@@ -1476,11 +1769,11 @@
             document.getElementById('listaEstadosGanhadores').innerHTML = topUfs.length
                 ? topUfs.map(([uf, qtd]) => `
                     <div class="dezena-pill">
-                        <span class="fw-bold"><i class="bi bi-award-fill text-warning me-1"></i> ${uf}</span>
-                        <span class="badge bg-success">${qtd} ${qtd === 1 ? 'sorteio' : 'sorteios'}</span>
+                        <span class="fw-bold"><i class="bi bi-award-fill me-1" style="color: var(--amber-soft);"></i> ${uf}</span>
+                        <span class="badge" style="background: var(--emerald-soft); color: #fff;">${qtd} ${qtd === 1 ? 'sorteio' : 'sorteios'}</span>
                     </div>
                 `).join('')
-                : `<div class="dezena-pill"><span class="text-secondary">Sem registros de UFs na base</span></div>`;
+                : `<div class="dezena-pill"><span style="color: var(--text-muted);">Sem registros de UFs na base</span></div>`;
 
             const mediaSoma = (somaGeral / concursos.length).toFixed(1);
             document.getElementById('listaExtras').innerHTML = `
@@ -1499,7 +1792,7 @@
                         labels: Object.keys(distPares),
                         datasets: [{
                             data: Object.values(distPares),
-                            backgroundColor: ['#94a3b8', '#60a5fa', '#34d399', '#1f7a4c', '#f59e0b', '#f97316', '#ef4444'],
+                            backgroundColor: ['#94a3b8', '#60a5fa', '#34d399', '#1f7a4c', '#b57910', '#d97706', '#c84b31'],
                             borderWidth: 1
                         }]
                     },
@@ -1536,7 +1829,7 @@
         }
 
         // =====================================================================
-        // PAGAMENTO PIX (EXIBE CHAVE E VALOR CONFIGURADOS NA PG_ADMIN)
+        // PAGAMENTO PIX (EXIBE CHAVE E VALOR TORNADOS VISÍVEIS PELA PG_ADMIN)
         // =====================================================================
         function gerarPayloadPixBRCode(chave, valor) {
             const formatField = (id, val) => id + String(val.length).padStart(2, '0') + val;
@@ -1669,6 +1962,7 @@
                 }
                 return 0;
             });
+            sorteiosRealizadosJSON = lista;
             popularEstatisticas(lista);
         }
 
@@ -1784,7 +2078,9 @@
 
             const drawnTray = document.getElementById('drawnTray');
             const chkSortAscending = document.getElementById('chkSortAscending');
+            const btnCheckSimulationJson = document.getElementById('btnCheckSimulationJson');
             const btnCopyResults = document.getElementById('btnCopyResults');
+            const simulationCheckResult = document.getElementById('simulationCheckResult');
 
             const telGravity = document.getElementById('telGravity');
             const telCentrifugal = document.getElementById('telCentrifugal');
@@ -1816,13 +2112,14 @@
                 SUBSTEPS: 8
             };
 
+            // Paleta harmonizada em tons de esmeralda, âmbar/dourado, azul-petróleo e terracota
             const DECADE_PALETTES = [
-                { main: '#f59e0b', dark: '#b45309', light: '#fde68a', band: '#92400e' },
-                { main: '#0ea5e9', dark: '#0369a1', light: '#bae6fd', band: '#075985' },
-                { main: '#ef4444', dark: '#b91c1c', light: '#fecaca', band: '#991b1b' },
-                { main: '#10b981', dark: '#047857', light: '#a7f3d0', band: '#065f46' },
-                { main: '#a855f7', dark: '#6d28d9', light: '#e9d5ff', band: '#5b21b6' },
-                { main: '#ec4899', dark: '#be185d', light: '#fbcfe8', band: '#9d174d' }
+                { main: '#2b935e', dark: '#165c39', light: '#d8f3e5', band: '#124a2e' },
+                { main: '#d4941a', dark: '#8f5e08', light: '#fef0c7', band: '#734b05' },
+                { main: '#2b6cb0', dark: '#1a4370', light: '#dbeafe', band: '#143356' },
+                { main: '#c84b31', dark: '#872b18', light: '#fee2e2', band: '#6b2010' },
+                { main: '#3b8c6e', dark: '#1f5440', light: '#d1fae5', band: '#163d2e' },
+                { main: '#b57910', dark: '#734b05', light: '#fde68a', band: '#593903' }
             ];
 
             const state = {
@@ -1989,6 +2286,7 @@
                 state.collisionCount = 0;
                 badgeValveStatus.textContent = 'FECHADA';
                 badgeValveStatus.className = 'badge bg-secondary font-mono';
+                if (simulationCheckResult) simulationCheckResult.innerHTML = '';
 
                 const maxR = PHYS.GLOBE_RADIUS_M - state.ballRadiusM - 0.006;
                 const spacing = state.ballRadiusM * 2.12;
@@ -2078,7 +2376,9 @@
                 };
 
                 badgeValveStatus.textContent = 'ABERTA';
-                badgeValveStatus.className = 'badge bg-success font-mono';
+                badgeValveStatus.className = 'badge font-mono';
+                badgeValveStatus.style.background = '#1f7a4c';
+                badgeValveStatus.style.color = '#fff';
                 updateHudCounts();
                 return true;
             }
@@ -2091,10 +2391,15 @@
 
                 badgeValveStatus.textContent = 'FECHADA';
                 badgeValveStatus.className = 'badge bg-secondary font-mono';
+                badgeValveStatus.style.background = '';
 
                 if (state.drawnBalls.length >= state.targetDrawCount) {
                     stopAutoDraw();
-                    showToast(`Sorteio concluído! ${state.targetDrawCount} bolas sorteadas.`);
+                    const resultado = conferirJogoSimuladoNoJSON(state.drawnBalls.map(b => b.num), sorteiosRealizadosJSON);
+                    exibirResultadoConferencia(resultado, true);
+                    if (!resultado.teveCorrespondenciaExata) {
+                        showToast(`Sorteio concluído! ${state.targetDrawCount} bolas sorteadas.`);
+                    }
                 }
             }
 
@@ -2117,12 +2422,12 @@
             function updateAutoButtonUI() {
                 if (state.isAutoDrawing) {
                     btnStartAuto.classList.remove('btn-glow-primary');
-                    btnStartAuto.classList.add('btn-warning', 'text-dark', 'fw-bold');
+                    btnStartAuto.classList.add('btn-soft-gold');
                     btnStartAutoText.textContent = 'Pausar Automático';
                     btnStartAuto.querySelector('i').className = 'bi bi-pause-fill fs-5';
                 } else {
                     btnStartAuto.classList.add('btn-glow-primary');
-                    btnStartAuto.classList.remove('btn-warning', 'text-dark', 'fw-bold');
+                    btnStartAuto.classList.remove('btn-soft-gold');
                     btnStartAutoText.textContent = 'Sorteio Automático';
                     btnStartAuto.querySelector('i').className = 'bi bi-play-fill fs-5';
                 }
@@ -2515,8 +2820,8 @@
                 ctx.translate(px, py);
 
                 ctx.beginPath();
-                ctx.arc(radiusPx * 0.14, radiusPx * 0.18, radiusPx * 0.98, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+                ctx.arc(radiusPx * 0.12, radiusPx * 0.16, radiusPx * 0.98, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(29, 44, 35, 0.22)';
                 ctx.fill();
 
                 const bodyGrad = ctx.createRadialGradient(
@@ -2526,7 +2831,7 @@
                 bodyGrad.addColorStop(0, b.palette.light);
                 bodyGrad.addColorStop(0.32, b.palette.main);
                 bodyGrad.addColorStop(0.84, b.palette.dark);
-                bodyGrad.addColorStop(1, '#090d16');
+                bodyGrad.addColorStop(1, b.palette.band);
 
                 ctx.beginPath();
                 ctx.arc(0, 0, radiusPx, 0, Math.PI * 2);
@@ -2537,15 +2842,15 @@
                 ctx.rotate(b.angle);
                 ctx.beginPath();
                 ctx.ellipse(0, 0, radiusPx * 0.96, radiusPx * 0.32, 0, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
                 ctx.lineWidth = 1;
                 ctx.stroke();
 
                 const medR = radiusPx * 0.62;
                 const medGrad = ctx.createRadialGradient(-medR * 0.25, -medR * 0.25, 1, 0, 0, medR);
                 medGrad.addColorStop(0, '#ffffff');
-                medGrad.addColorStop(0.8, '#f1f5f9');
-                medGrad.addColorStop(1, '#cbd5e1');
+                medGrad.addColorStop(0.85, '#f7faf8');
+                medGrad.addColorStop(1, '#dce6e0');
 
                 ctx.beginPath();
                 ctx.arc(0, 0, medR, 0, Math.PI * 2);
@@ -2555,7 +2860,7 @@
                 ctx.lineWidth = 1.2;
                 ctx.stroke();
 
-                ctx.fillStyle = '#0f172a';
+                ctx.fillStyle = '#1d2c23';
                 ctx.font = `800 ${Math.max(8, Math.round(radiusPx * 0.68))}px Inter, sans-serif`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
@@ -2564,7 +2869,7 @@
 
                 ctx.beginPath();
                 ctx.ellipse(-radiusPx * 0.3, -radiusPx * 0.34, radiusPx * 0.34, radiusPx * 0.18, -0.6, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
                 ctx.fill();
 
                 ctx.restore();
@@ -2586,9 +2891,9 @@
                 const pedTopY = rPx * 0.94;
                 const pedBotY = rPx * 1.15;
                 const pedGrad = ctx.createLinearGradient(-rPx * 0.52, pedTopY, rPx * 0.52, pedBotY);
-                pedGrad.addColorStop(0, '#1e293b');
-                pedGrad.addColorStop(0.5, '#334155');
-                pedGrad.addColorStop(1, '#0f172a');
+                pedGrad.addColorStop(0, '#d6e1da');
+                pedGrad.addColorStop(0.5, '#ebf2ed');
+                pedGrad.addColorStop(1, '#c3d3c9');
                 ctx.fillStyle = pedGrad;
                 ctx.beginPath();
                 ctx.moveTo(-rPx * 0.36, pedTopY);
@@ -2597,7 +2902,7 @@
                 ctx.lineTo(-rPx * 0.50, pedBotY);
                 ctx.closePath();
                 ctx.fill();
-                ctx.strokeStyle = 'rgba(148, 163, 184, 0.32)';
+                ctx.strokeStyle = '#9bb3a5';
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
 
@@ -2605,25 +2910,25 @@
                 const chuteTopY = rPx * 0.92;
                 const chuteBotY = rPx * 1.16;
 
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                ctx.fillStyle = '#fcfdfb';
                 ctx.fillRect(-chuteHalfW - 3, chuteTopY, (chuteHalfW + 3) * 2, chuteBotY - chuteTopY);
 
                 const tubeGrad = ctx.createLinearGradient(-chuteHalfW, 0, chuteHalfW, 0);
-                tubeGrad.addColorStop(0, 'rgba(56, 189, 248, 0.25)');
-                tubeGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.08)');
-                tubeGrad.addColorStop(1, 'rgba(56, 189, 248, 0.25)');
+                tubeGrad.addColorStop(0, 'rgba(31, 122, 76, 0.16)');
+                tubeGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.75)');
+                tubeGrad.addColorStop(1, 'rgba(31, 122, 76, 0.16)');
                 ctx.fillStyle = tubeGrad;
                 ctx.fillRect(-chuteHalfW, chuteTopY, chuteHalfW * 2, chuteBotY - chuteTopY);
-                ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
+                ctx.strokeStyle = '#1f7a4c';
                 ctx.lineWidth = 1.5;
                 ctx.strokeRect(-chuteHalfW, chuteTopY, chuteHalfW * 2, chuteBotY - chuteTopY);
 
                 ctx.beginPath();
                 ctx.arc(0, 0, rPx, 0, Math.PI * 2);
                 const chamberGrad = ctx.createRadialGradient(-rPx * 0.25, -rPx * 0.25, rPx * 0.05, 0, 0, rPx);
-                chamberGrad.addColorStop(0, 'rgba(30, 58, 95, 0.22)');
-                chamberGrad.addColorStop(0.75, 'rgba(15, 23, 42, 0.45)');
-                chamberGrad.addColorStop(1, 'rgba(56, 189, 248, 0.18)');
+                chamberGrad.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+                chamberGrad.addColorStop(0.75, 'rgba(235, 242, 237, 0.65)');
+                chamberGrad.addColorStop(1, 'rgba(31, 122, 76, 0.14)');
                 ctx.fillStyle = chamberGrad;
                 ctx.fill();
 
@@ -2634,7 +2939,7 @@
 
                 ctx.save();
                 ctx.rotate(state.globeAngle);
-                ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+                ctx.strokeStyle = 'rgba(31, 122, 76, 0.22)';
                 ctx.lineWidth = 1.2;
                 for (let k = 0; k < 6; k++) {
                     const a = (k * Math.PI) / 3;
@@ -2646,7 +2951,7 @@
                 ctx.beginPath();
                 ctx.arc(0, 0, rPx * 0.965, 0, Math.PI * 2);
                 ctx.setLineDash([8, 14]);
-                ctx.strokeStyle = state.isGlobeRotating ? 'rgba(56, 189, 248, 0.24)' : 'rgba(148, 163, 184, 0.12)';
+                ctx.strokeStyle = state.isGlobeRotating ? 'rgba(31, 122, 76, 0.35)' : 'rgba(91, 109, 98, 0.2)';
                 ctx.stroke();
                 ctx.restore();
 
@@ -2661,17 +2966,17 @@
                     ctx.translate(paddleCx, paddleCy);
                     ctx.rotate(state.paddleAngle);
 
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+                    ctx.fillStyle = 'rgba(29, 44, 35, 0.18)';
                     ctx.fillRect(-halfXPx + 3, -halfYPx + 4, halfXPx * 2, halfYPx * 2);
 
                     const padGrad = ctx.createLinearGradient(-halfXPx, -halfYPx, halfXPx, halfYPx);
-                    padGrad.addColorStop(0, '#fbbf24');
-                    padGrad.addColorStop(0.5, '#f59e0b');
-                    padGrad.addColorStop(1, '#b45309');
+                    padGrad.addColorStop(0, '#e8c26b');
+                    padGrad.addColorStop(0.5, '#b57910');
+                    padGrad.addColorStop(1, '#875808');
                     ctx.fillStyle = padGrad;
                     ctx.fillRect(-halfXPx, -halfYPx, halfXPx * 2, halfYPx * 2);
 
-                    ctx.strokeStyle = '#fef3c7';
+                    ctx.strokeStyle = '#fdf4e2';
                     ctx.lineWidth = 1.6;
                     ctx.strokeRect(-halfXPx, -halfYPx, halfXPx * 2, halfYPx * 2);
                     ctx.restore();
@@ -2683,8 +2988,8 @@
                 }
 
                 const glassShine = ctx.createRadialGradient(-rPx * 0.38, -rPx * 0.42, 4, -rPx * 0.25, -rPx * 0.3, rPx * 0.65);
-                glassShine.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
-                glassShine.addColorStop(0.5, 'rgba(255, 255, 255, 0.06)');
+                glassShine.addColorStop(0, 'rgba(255, 255, 255, 0.52)');
+                glassShine.addColorStop(0.5, 'rgba(255, 255, 255, 0.15)');
                 glassShine.addColorStop(1, 'rgba(255, 255, 255, 0)');
                 ctx.fillStyle = glassShine;
                 ctx.beginPath();
@@ -2703,13 +3008,13 @@
                 }
 
                 const gateGap = chuteHalfW * state.valveOpenAmount;
-                ctx.fillStyle = state.valveOpenAmount > 0.1 ? '#10b981' : '#f59e0b';
+                ctx.fillStyle = state.valveOpenAmount > 0.1 ? '#1f7a4c' : '#b57910';
                 ctx.fillRect(-chuteHalfW, rPx * 0.935, Math.max(2, chuteHalfW - gateGap), 5);
                 ctx.fillRect(gateGap, rPx * 0.935, Math.max(2, chuteHalfW - gateGap), 5);
 
                 ctx.beginPath();
                 ctx.arc(0, 0, rPx, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(125, 211, 252, 0.65)';
+                ctx.strokeStyle = '#1f7a4c';
                 ctx.lineWidth = 3;
                 ctx.stroke();
 
@@ -2735,10 +3040,10 @@
                         ctx.restore();
                     };
                     if (chkGravity.checked) {
-                        drawArrow(-rPx * 0.78, -rPx * 0.65, -rPx * 0.78, -rPx * 0.35, '#38bdf8', 'g');
+                        drawArrow(-rPx * 0.78, -rPx * 0.65, -rPx * 0.78, -rPx * 0.35, '#1f7a4c', 'g');
                     }
                     if (chkGalacticMotion.checked) {
-                        drawArrow(rPx * 0.42, -rPx * 0.72, rPx * 0.74, -rPx * 0.72, '#10b981', 'Via Láctea');
+                        drawArrow(rPx * 0.42, -rPx * 0.72, rPx * 0.74, -rPx * 0.72, '#b57910', 'Via Láctea');
                     }
                 }
 
@@ -2749,14 +3054,18 @@
                 drawnTray.innerHTML = '';
                 if (state.drawnBalls.length === 0) {
                     const span = document.createElement('span');
-                    span.className = 'text-secondary small fst-italic';
+                    span.className = 'small fst-italic';
+                    span.style.color = 'var(--text-muted)';
                     span.textContent = 'Nenhuma bola sorteada ainda. Clique em "Sortear 1 Bola" ou "Sorteio Automático"!';
                     drawnTray.appendChild(span);
                     btnCopyResults.disabled = true;
+                    btnCheckSimulationJson.disabled = true;
                     return;
                 }
 
                 btnCopyResults.disabled = false;
+                btnCheckSimulationJson.disabled = state.drawnBalls.length < 6;
+
                 const list = chkSortAscending.checked
                     ? [...state.drawnBalls].sort((a, b) => a.num - b.num)
                     : state.drawnBalls;
@@ -2796,13 +3105,13 @@
                 const isMoving = !state.isGlobePaused && state.globeRpm > 0;
                 if (!isMoving) {
                     entropyStatusTag.textContent = 'Suspenso (Globo Parado)';
-                    entropyStatusTag.className = 'text-secondary';
+                    entropyStatusTag.style.color = 'var(--text-muted)';
                 } else if (pct === 0) {
                     entropyStatusTag.textContent = 'Desligado (0%)';
-                    entropyStatusTag.className = 'text-warning';
+                    entropyStatusTag.style.color = 'var(--amber-soft)';
                 } else {
                     entropyStatusTag.textContent = `Ativo (${pct}%)`;
-                    entropyStatusTag.className = 'text-info';
+                    entropyStatusTag.style.color = 'var(--emerald-soft)';
                 }
             }
 
@@ -2861,7 +3170,7 @@
             btnToggleGlobeSpin.addEventListener('click', () => {
                 state.isGlobeRotating = !state.isGlobeRotating;
                 if (state.isGlobeRotating) {
-                    btnToggleGlobeSpin.className = 'btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold';
+                    btnToggleGlobeSpin.className = 'btn btn-success btn-sm py-0 px-2 rounded-2 font-mono fw-bold';
                     labelGlobeSpin.textContent = 'Globo: ON';
                     showToast('Rotação da esfera do globo ativada.');
                 } else {
@@ -2939,6 +3248,15 @@
                 stopAutoDraw();
                 initBalls();
                 showToast('Globo reiniciado com as 60 bolas numeradas.');
+            });
+
+            btnCheckSimulationJson.addEventListener('click', () => {
+                if (state.drawnBalls.length < 6) {
+                    showToast('Sortee pelo menos 6 dezenas para conferir no JSON.');
+                    return;
+                }
+                const resultado = conferirJogoSimuladoNoJSON(state.drawnBalls.map(b => b.num), sorteiosRealizadosJSON);
+                exibirResultadoConferencia(resultado, resultado.teveCorrespondenciaExata);
             });
 
             chkSortAscending.addEventListener('change', renderDrawnTray);

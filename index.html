@@ -440,22 +440,6 @@
             color: #cbd5e1;
         }
 
-        /* Dropzone de Comprovante */
-        .dropzone-comprovante {
-            border: 2px dashed #9fc5b1;
-            background: var(--surface-tint);
-            border-radius: 14px;
-            padding: 1.25rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .dropzone-comprovante:hover, .dropzone-comprovante.dragover {
-            border-color: var(--emerald-soft);
-            background: var(--emerald-light);
-        }
-
         /* Toast Notification */
         .toast-banner {
             position: fixed;
@@ -517,7 +501,7 @@
                 </p>
                 <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
                     <a href="#secao-pix" class="btn btn-soft-gold btn-lg rounded-pill px-4 shadow-sm">
-                        <i class="bi bi-qr-code-scan me-2"></i>Participar por <span id="bannerValorPix">R$ 50,00</span>
+                        <i class="bi bi-qr-code-scan me-2"></i>Participar por <span id="heroPixValue">R$ 50,00</span>
                     </a>
                     <a href="#janela-simulador" class="btn btn-outline-success btn-lg rounded-pill px-4 fw-bold shadow-sm bg-white bg-opacity-75">
                         <i class="bi bi-globe2 me-2"></i>Simular Globo Sorteador
@@ -542,12 +526,6 @@
                     </div>
                     <div class="mt-3 small fw-semibold" style="color: var(--amber-soft);" id="ultimoConcursoInfo">
                         Carregando histórico oficial dos sorteios...
-                    </div>
-                    <div class="mt-2 d-flex justify-content-center flex-wrap gap-2" id="boxUploadCsvFallback">
-                        <label for="inputCsvManual" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold" style="cursor: pointer;">
-                            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Importar CSV de Sorteios
-                        </label>
-                        <input type="file" id="inputCsvManual" accept=".csv,.txt" class="d-none">
                     </div>
                 </div>
             </div>
@@ -1076,65 +1054,17 @@
             </div>
         </section>
 
-        <!-- 4 & 5. PAGAMENTO PIX (SHADOW DOM) + ENVIO DE COMPROVANTE (PWA SHARE TARGET) -->
-        <section class="row g-4 mb-5" id="secao-pix">
-            <!-- Coluna 4: Pagamento PIX Blindado -->
-            <div class="col-12 col-lg-6">
+        <!-- 4. PAGAMENTO PIX OFICIAL (SHADOW DOM BLINDADO) -->
+        <section class="row g-4 mb-5 justify-content-center" id="secao-pix">
+            <div class="col-12 col-lg-8 col-xl-7">
                 <div class="stat-card">
                     <div class="stat-title">
-                        <span><i class="bi bi-shield-check"></i> 1º Passo: Pagamento PIX Oficial</span>
+                        <span><i class="bi bi-shield-check"></i> Pagamento PIX Oficial</span>
                     </div>
                     <p class="small mb-3" style="color: var(--text-muted);">
                         Escaneie o QR Code no aplicativo do seu banco ou clique em <strong>Copiar chave PIX</strong> (Copia e Cola). O valor da cota já está preenchido no código.
                     </p>
                     <div id="pix-blindado-host"></div>
-                </div>
-            </div>
-
-            <!-- Coluna 5: Envio de Comprovante (Integrado ao Share Target PWA & Supabase) -->
-            <div class="col-12 col-lg-6" id="secao-comprovante">
-                <div class="stat-card">
-                    <div class="stat-title">
-                        <span><i class="bi bi-receipt-cutoff"></i> 2º Passo: Enviar Comprovante</span>
-                        <span class="badge ms-auto" style="background: var(--amber-light); color: var(--amber-soft); font-size: 0.72rem;">PWA Share Ready</span>
-                    </div>
-                    <p class="small mb-3" style="color: var(--text-muted);">
-                        Após realizar o PIX, envie o comprovante (PDF ou imagem) aqui ou compartilhe diretamente do app do seu banco para o ícone do Bolão.
-                    </p>
-
-                    <div id="alertaShareTarget" class="alert alert-success py-2 small d-none mb-3">
-                        <i class="bi bi-check-circle-fill me-1"></i> Comprovante recebido via compartilhamento do celular! Confira seus dados e clique em enviar.
-                    </div>
-
-                    <form id="formComprovante">
-                        <div class="row g-2 mb-2">
-                            <div class="col-12 col-sm-7">
-                                <label class="form-label small fw-semibold mb-1">Seu Nome Completo</label>
-                                <input type="text" id="compNome" class="form-control form-control-sm" placeholder="Ex: João da Silva" required>
-                            </div>
-                            <div class="col-12 col-sm-5">
-                                <label class="form-label small fw-semibold mb-1">Valor Pago (R$)</label>
-                                <input type="number" step="0.01" min="1" id="compValor" class="form-control form-control-sm fw-bold" value="50.00" required>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label small fw-semibold mb-1">Banco de Origem</label>
-                            <input type="text" id="compBanco" class="form-control form-control-sm" placeholder="Ex: Nubank, Itaú, Banco do Brasil, Caixa..." required>
-                        </div>
-
-                        <div class="dropzone-comprovante mb-3" id="dropzoneComprovante">
-                            <i class="bi bi-cloud-arrow-up-fill fs-3" style="color: var(--emerald-soft);"></i>
-                            <div class="small fw-bold mt-1" id="nomeArquivoComprovante">Toque para selecionar o comprovante (PDF, JPG ou PNG)</div>
-                            <div class="text-muted" style="font-size: 0.72rem;">Tamanho máximo: 10 MB</div>
-                            <input type="file" id="inputArquivoComprovante" accept="application/pdf,image/*" class="d-none">
-                        </div>
-
-                        <button type="submit" id="btnEnviarComprovante" class="btn btn-success w-100 fw-bold py-2 rounded-3">
-                            <i class="bi bi-send-check-fill me-2"></i>Registrar Comprovante no Bolão
-                        </button>
-                        <div id="statusEnvioComprovante" class="small mt-2 text-center fw-semibold"></div>
-                    </form>
                 </div>
             </div>
         </section>
@@ -1194,6 +1124,8 @@
             const canvas = document.getElementById('rainCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
             let width, height, waterLevel;
             const balls = [];
             const dollars = [];
@@ -1337,11 +1269,16 @@
             sliderDezenas.addEventListener('input', () => {
                 const qtd = Number(sliderDezenas.value);
                 const info = TABELA_MEGA[qtd] || TABELA_MEGA[6];
-                document.getElementById('lblQtdDezenas').textContent = `${qtd} dezenas`;
-                document.getElementById('lblValorAposta').textContent = info.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-                document.getElementById('lblChanceSena').textContent = info.sena.toLocaleString('pt-BR');
-                document.getElementById('lblChanceQuina').textContent = info.quina.toLocaleString('pt-BR');
-                document.getElementById('lblChanceQuadra').textContent = info.quadra.toLocaleString('pt-BR');
+                const elQtd = document.getElementById('lblQtdDezenas');
+                const elVal = document.getElementById('lblValorAposta');
+                const elSena = document.getElementById('lblChanceSena');
+                const elQuina = document.getElementById('lblChanceQuina');
+                const elQuadra = document.getElementById('lblChanceQuadra');
+                if (elQtd) elQtd.textContent = `${qtd} dezenas`;
+                if (elVal) elVal.textContent = info.valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                if (elSena) elSena.textContent = info.sena.toLocaleString('pt-BR');
+                if (elQuina) elQuina.textContent = info.quina.toLocaleString('pt-BR');
+                if (elQuadra) elQuadra.textContent = info.quadra.toLocaleString('pt-BR');
             });
         }
 
@@ -1364,86 +1301,6 @@
             { concurso: 1245, data: '31/12/2010', dezenas: [2, 10, 34, 37, 43, 50], ufs: ['SP', 'MG', 'PR', 'ES'] },
             { concurso: 1140, data: '31/12/2009', dezenas: [10, 27, 40, 46, 49, 58], ufs: ['SP', 'DF'] }
         ];
-
-        function parseCsvLinha(linha, separador) {
-            const campos = [];
-            let atual = '';
-            let entreAspas = false;
-
-            for (let i = 0; i < linha.length; i++) {
-                const ch = linha[i];
-                if (ch === '"') {
-                    if (entreAspas && linha[i + 1] === '"') {
-                        atual += '"';
-                        i++;
-                    } else {
-                        entreAspas = !entreAspas;
-                    }
-                } else if (ch === separador && !entreAspas) {
-                    campos.push(atual.trim());
-                    atual = '';
-                } else {
-                    atual += ch;
-                }
-            }
-            campos.push(atual.trim());
-            return campos;
-        }
-
-        function parseTextoCsvConcursos(csvText) {
-            if (!csvText || typeof csvText !== 'string') return [];
-            const linhas = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            if (linhas.length < 2) return [];
-
-            const separador = linhas[0].includes(';') ? ';' : ',';
-            const cabecalhos = parseCsvLinha(linhas[0], separador).map(h =>
-                h.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-            );
-
-            const idxConcurso = cabecalhos.findIndex(h => h.includes('concurso') || h.includes('numero') || h === 'id');
-            const idxData = cabecalhos.findIndex(h => h.includes('data') || h.includes('apuracao'));
-            const idxUf = cabecalhos.findIndex(h => h === 'uf' || h.includes('estado') || h.includes('cidade'));
-
-            const concursos = [];
-            for (let i = 1; i < linhas.length; i++) {
-                const cols = parseCsvLinha(linhas[i], separador);
-                if (!cols.length) continue;
-
-                const rowObj = {};
-                cabecalhos.forEach((cab, cIdx) => { rowObj[cab] = cols[cIdx]; });
-
-                let dezenas = extrairDezenasDeRegistro(rowObj);
-                if (dezenas.length < 6) {
-                    const candidatas = [];
-                    for (let cIdx = 0; cIdx < cols.length; cIdx++) {
-                        if (cIdx === idxConcurso) continue;
-                        const valStr = cols[cIdx];
-                        if (/^\d{1,2}\/\d{1,2}\/\d{2,4}$/.test(valStr)) continue;
-                        const num = Number(valStr.replace(/[^\d]/g, ''));
-                        if (num >= 1 && num <= 60 && !candidatas.includes(num)) {
-                            candidatas.push(num);
-                        }
-                    }
-                    dezenas = candidatas.slice(0, 6);
-                }
-
-                if (dezenas.length >= 6) {
-                    const ufs = [];
-                    if (idxUf >= 0 && cols[idxUf]) {
-                        const matchesUf = cols[idxUf].toUpperCase().match(/\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/g);
-                        if (matchesUf) ufs.push(...matchesUf);
-                    }
-
-                    concursos.push({
-                        concurso: idxConcurso >= 0 && cols[idxConcurso] ? cols[idxConcurso] : (linhas.length - i),
-                        data: idxData >= 0 && cols[idxData] ? cols[idxData] : '--/--/----',
-                        dezenas: dezenas.slice(0, 6),
-                        ufs
-                    });
-                }
-            }
-            return concursos;
-        }
 
         let chartParesInstance = null;
         let chartSomaInstance = null;
@@ -1515,8 +1372,8 @@
         function normalizarConcursosSupabase(rows) {
             if (!Array.isArray(rows) || !rows.length) return [];
 
-            // Desempacota caso a tabela Config_Sorteios armazene o array JSON na coluna "Sorteios"
-            let registrosPlanos = [];
+            // Suporta tanto linhas diretas quanto array JSON armazenado na coluna "Sorteios"
+            const registrosPlanos = [];
             for (const r of rows) {
                 if (Array.isArray(r?.Sorteios)) {
                     registrosPlanos.push(...r.Sorteios);
@@ -1563,14 +1420,25 @@
         function popularEstatisticas(concursos, origemLabel = 'Base Oficial') {
             if (!concursos || !concursos.length) return;
             const ultimo = concursos[0];
-            document.getElementById('ultimoConcursoNum').textContent = ultimo.concurso;
-            document.getElementById('ultimoConcursoData').textContent = `Data: ${ultimo.data}`;
-            document.getElementById('ultimoConcursoBolas').innerHTML = ultimo.dezenas
-                .map(d => `<span class="mega-ball">${String(d).padStart(2, '0')}</span>`)
-                .join('');
-            document.getElementById('ultimoConcursoInfo').textContent =
-                `Dezenas sorteadas no último concurso • ${origemLabel} (${concursos.length} concursos analisados)`;
-            document.getElementById('totalConcursosBadge').textContent = `${concursos.length} concursos analisados`;
+            const elNum = document.getElementById('ultimoConcursoNum');
+            const elData = document.getElementById('ultimoConcursoData');
+            const elBolas = document.getElementById('ultimoConcursoBolas');
+            const elInfo = document.getElementById('ultimoConcursoInfo');
+            const elBadge = document.getElementById('totalConcursosBadge');
+
+            if (elNum) elNum.textContent = ultimo.concurso;
+            if (elData) elData.textContent = `Data: ${ultimo.data}`;
+            if (elBolas) {
+                elBolas.innerHTML = ultimo.dezenas
+                    .map(d => `<span class="mega-ball">${String(d).padStart(2, '0')}</span>`)
+                    .join('');
+            }
+            if (elInfo) {
+                elInfo.textContent = `Dezenas sorteadas no último concurso • ${origemLabel} (${concursos.length} concursos analisados)`;
+            }
+            if (elBadge) {
+                elBadge.textContent = `${concursos.length} concursos analisados`;
+            }
 
             const freq = Array(61).fill(0);
             const distPares = { '0 Pares': 0, '1 Par': 0, '2 Pares': 0, '3 Pares': 0, '4 Pares': 0, '5 Pares': 0, '6 Pares': 0 };
@@ -1609,80 +1477,99 @@
             const quentes = [...ranking].sort((a, b) => b.qtd - a.qtd || a.num - b.num).slice(0, 6);
             const frias = [...ranking].sort((a, b) => a.qtd - b.qtd || a.num - b.num).slice(0, 6);
 
-            document.getElementById('listaQuentes').innerHTML = quentes.map(item => `
-                <div class="dezena-pill">
-                    <span class="dezena-num-hot">${String(item.num).padStart(2, '0')}</span>
-                    <span class="fw-bold">${item.qtd}x</span>
-                </div>
-            `).join('');
-
-            document.getElementById('listaFrias').innerHTML = frias.map(item => `
-                <div class="dezena-pill">
-                    <span class="dezena-num-cold">${String(item.num).padStart(2, '0')}</span>
-                    <span class="fw-bold">${item.qtd}x</span>
-                </div>
-            `).join('');
-
-            const topUfs = Object.entries(ufsCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
-            document.getElementById('listaEstadosGanhadores').innerHTML = topUfs.length
-                ? topUfs.map(([uf, qtd]) => `
+            const elQuentes = document.getElementById('listaQuentes');
+            if (elQuentes) {
+                elQuentes.innerHTML = quentes.map(item => `
                     <div class="dezena-pill">
-                        <span class="fw-bold"><i class="bi bi-award-fill text-warning me-1"></i> ${uf}</span>
-                        <span class="badge bg-success">${qtd} ${qtd === 1 ? 'prêmio' : 'prêmios'}</span>
+                        <span class="dezena-num-hot">${String(item.num).padStart(2, '0')}</span>
+                        <span class="fw-bold">${item.qtd}x</span>
                     </div>
-                `).join('')
-                : `<div class="dezena-pill"><span class="text-secondary">Sem registros de UFs na base</span></div>`;
+                `).join('');
+            }
 
-            const mediaSoma = (somaGeral / concursos.length).toFixed(1);
-            document.getElementById('listaExtras').innerHTML = `
-                <li class="dezena-pill"><span>Média histórica da soma das 6 dezenas:</span><strong>${mediaSoma}</strong></li>
-                <li class="dezena-pill"><span>Concursos com dezenas consecutivas:</span><strong>${totalConsecutivos} ocorrências</strong></li>
-                <li class="dezena-pill"><span>Dezena mais sorteada na série:</span><strong>${String(quentes[0].num).padStart(2, '0')} (${quentes[0].qtd}x)</strong></li>
-                <li class="dezena-pill"><span>Dezena menos sorteada na série:</span><strong>${String(frias[0].num).padStart(2, '0')} (${frias[0].qtd}x)</strong></li>
-            `;
+            const elFrias = document.getElementById('listaFrias');
+            if (elFrias) {
+                elFrias.innerHTML = frias.map(item => `
+                    <div class="dezena-pill">
+                        <span class="dezena-num-cold">${String(item.num).padStart(2, '0')}</span>
+                        <span class="fw-bold">${item.qtd}x</span>
+                    </div>
+                `).join('');
+            }
+
+            const elUfs = document.getElementById('listaEstadosGanhadores');
+            if (elUfs) {
+                const topUfs = Object.entries(ufsCount).sort((a, b) => b[1] - a[1]).slice(0, 5);
+                elUfs.innerHTML = topUfs.length
+                    ? topUfs.map(([uf, qtd]) => `
+                        <div class="dezena-pill">
+                            <span class="fw-bold"><i class="bi bi-award-fill text-warning me-1"></i> ${uf}</span>
+                            <span class="badge bg-success">${qtd} ${qtd === 1 ? 'prêmio' : 'prêmios'}</span>
+                        </div>
+                    `).join('')
+                    : `<div class="dezena-pill"><span class="text-secondary">Sem registros de UFs na base</span></div>`;
+            }
+
+            const elExtras = document.getElementById('listaExtras');
+            if (elExtras) {
+                const mediaSoma = (somaGeral / concursos.length).toFixed(1);
+                elExtras.innerHTML = `
+                    <li class="dezena-pill"><span>Média histórica da soma das 6 dezenas:</span><strong>${mediaSoma}</strong></li>
+                    <li class="dezena-pill"><span>Concursos com dezenas consecutivas:</span><strong>${totalConsecutivos} ocorrências</strong></li>
+                    <li class="dezena-pill"><span>Dezena mais sorteada na série:</span><strong>${String(quentes[0].num).padStart(2, '0')} (${quentes[0].qtd}x)</strong></li>
+                    <li class="dezena-pill"><span>Dezena menos sorteada na série:</span><strong>${String(frias[0].num).padStart(2, '0')} (${frias[0].qtd}x)</strong></li>
+                `;
+            }
 
             if (window.Chart) {
                 const ctxPares = document.getElementById('chartParesImpares');
-                if (chartParesInstance) chartParesInstance.destroy();
-                chartParesInstance = new Chart(ctxPares, {
-                    type: 'doughnut',
-                    data: {
-                        labels: Object.keys(distPares),
-                        datasets: [{
-                            data: Object.values(distPares),
-                            backgroundColor: ['#94a3b8', '#60a5fa', '#34d399', '#1f7a4c', '#f59e0b', '#f97316', '#ef4444'],
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
-                    }
-                });
-                document.getElementById('resumoParesImpares').textContent =
-                    'O equilíbrio entre 2, 3 e 4 dezenas pares concentra a maioria absoluta dos resultados.';
+                if (ctxPares) {
+                    if (chartParesInstance) chartParesInstance.destroy();
+                    chartParesInstance = new Chart(ctxPares, {
+                        type: 'doughnut',
+                        data: {
+                            labels: Object.keys(distPares),
+                            datasets: [{
+                                data: Object.values(distPares),
+                                backgroundColor: ['#94a3b8', '#60a5fa', '#34d399', '#1f7a4c', '#f59e0b', '#f97316', '#ef4444'],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11 } } } }
+                        }
+                    });
+                }
+
+                const elResumoPares = document.getElementById('resumoParesImpares');
+                if (elResumoPares) {
+                    elResumoPares.textContent = 'O equilíbrio entre 2, 3 e 4 dezenas pares concentra a maioria absoluta dos resultados.';
+                }
 
                 const ctxSoma = document.getElementById('chartSoma');
-                if (chartSomaInstance) chartSomaInstance.destroy();
-                chartSomaInstance = new Chart(ctxSoma, {
-                    type: 'bar',
-                    data: {
-                        labels: Object.keys(faixasSoma),
-                        datasets: [{
-                            label: 'Concursos',
-                            data: Object.values(faixasSoma),
-                            backgroundColor: '#1f7a4c',
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
-                    }
-                });
+                if (ctxSoma) {
+                    if (chartSomaInstance) chartSomaInstance.destroy();
+                    chartSomaInstance = new Chart(ctxSoma, {
+                        type: 'bar',
+                        data: {
+                            labels: Object.keys(faixasSoma),
+                            datasets: [{
+                                label: 'Concursos',
+                                data: Object.values(faixasSoma),
+                                backgroundColor: '#1f7a4c',
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+                        }
+                    });
+                }
             }
         }
 
@@ -1729,9 +1616,18 @@
         }
 
         const hostPix = document.getElementById('pix-blindado-host');
-        const shadowPix = hostPix.attachShadow({ mode: 'closed' });
+        const shadowPix = hostPix ? hostPix.attachShadow({ mode: 'closed' }) : null;
+
+        function sincronizarValorHeroPix(valorFormatado) {
+            const heroPixEl = document.getElementById('heroPixValue');
+            if (heroPixEl && valorFormatado) {
+                heroPixEl.textContent = valorFormatado;
+            }
+        }
 
         function renderizarShadowPix(pixRegistro) {
+            if (!shadowPix) return;
+
             if (!pixRegistro || !pixRegistro.chave_pix) {
                 shadowPix.innerHTML = `
                     <style>
@@ -1753,11 +1649,7 @@
                 valorFormatado
             });
 
-            // Atualiza também o botão do Hero e o valor sugerido do comprovante
-            const bannerValorEl = document.getElementById('bannerValorPix');
-            if (bannerValorEl) bannerValorEl.textContent = valorFormatado;
-            const compValorEl = document.getElementById('compValor');
-            if (compValorEl) compValorEl.value = valorNum.toFixed(2);
+            sincronizarValorHeroPix(valorFormatado);
 
             const brCode = gerarPayloadPixBRCode(pixSeguro.chave, pixSeguro.valor);
 
@@ -1787,33 +1679,46 @@
                 </div>
             `;
 
-            new QRCode(shadowPix.getElementById('qr'), {
-                text: brCode,
-                width: 170,
-                height: 170,
-                colorDark: "#1d2c23",
-                colorLight: "#ffffff"
-            });
+            const qrContainer = shadowPix.getElementById('qr');
+            if (qrContainer && window.QRCode) {
+                new QRCode(qrContainer, {
+                    text: brCode,
+                    width: 170,
+                    height: 170,
+                    colorDark: "#1d2c23",
+                    colorLight: "#ffffff"
+                });
+            }
 
-            shadowPix.getElementById('btnCopiarChave').addEventListener('click', () => {
-                copiarTextoSeguro(pixSeguro.chave);
-                const msg = shadowPix.getElementById('copyMsg');
-                msg.textContent = "✓ Chave PIX copiada para a área de transferência!";
-                showGlobalToast("Chave PIX copiada!");
-                setTimeout(() => msg.textContent = "", 3000);
-            });
+            const btnChave = shadowPix.getElementById('btnCopiarChave');
+            if (btnChave) {
+                btnChave.addEventListener('click', () => {
+                    copiarTextoSeguro(pixSeguro.chave);
+                    const msg = shadowPix.getElementById('copyMsg');
+                    if (msg) {
+                        msg.textContent = "✓ Chave PIX copiada para a área de transferência!";
+                        setTimeout(() => { msg.textContent = ""; }, 3000);
+                    }
+                    showGlobalToast("Chave PIX copiada!");
+                });
+            }
 
-            shadowPix.getElementById('btnCopiarBrCode').addEventListener('click', () => {
-                copiarTextoSeguro(brCode);
-                const msg = shadowPix.getElementById('copyMsg');
-                msg.textContent = "✓ Código PIX Copia e Cola (com valor) copiado!";
-                showGlobalToast("PIX Copia e Cola copiado!");
-                setTimeout(() => msg.textContent = "", 3000);
-            });
+            const btnBrCode = shadowPix.getElementById('btnCopiarBrCode');
+            if (btnBrCode) {
+                btnBrCode.addEventListener('click', () => {
+                    copiarTextoSeguro(brCode);
+                    const msg = shadowPix.getElementById('copyMsg');
+                    if (msg) {
+                        msg.textContent = "✓ Código PIX Copia e Cola (com valor) copiado!";
+                        setTimeout(() => { msg.textContent = ""; }, 3000);
+                    }
+                    showGlobalToast("PIX Copia e Cola copiado!");
+                });
+            }
         }
 
         // =====================================================================
-        // 4. CONEXÃO SUPABASE (SORTEIOS + PIX ATIVO + COMPROVANTES)
+        // 4. CONEXÃO SUPABASE (SORTEIOS + PIX ATIVO)
         // =====================================================================
         let supabaseClient = null;
 
@@ -1879,162 +1784,19 @@
             }
         }
 
-        const inputCsvManual = document.getElementById('inputCsvManual');
-        if (inputCsvManual) {
-            inputCsvManual.addEventListener('change', (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const parsed = parseTextoCsvConcursos(String(ev.target?.result || ''));
-                    if (parsed.length > 0) {
-                        ordenarEPopularConcursos(parsed, `Arquivo CSV (${file.name})`);
-                        showGlobalToast(`${parsed.length} concursos importados do CSV!`);
-                    } else {
-                        showGlobalToast('Não foi possível identificar as 6 dezenas no arquivo CSV.');
-                    }
-                };
-                reader.readAsText(file, 'UTF-8');
+        // Proteção contra remoção acidental do container Shadow DOM
+        if (hostPix) {
+            const observerPix = new MutationObserver(() => {
+                if (!document.body.contains(hostPix)) {
+                    const card = document.querySelector('#secao-pix .stat-card');
+                    if (card) card.appendChild(hostPix);
+                }
             });
+            observerPix.observe(document.body, { childList: true, subtree: true });
         }
 
-        // Proteção contra remoção acidental do container Shadow DOM
-        const observerPix = new MutationObserver(() => {
-            if (!document.body.contains(hostPix)) {
-                const card = document.querySelector('#secao-pix .stat-card');
-                if (card) card.appendChild(hostPix);
-            }
-        });
-        observerPix.observe(document.body, { childList: true, subtree: true });
-
         // =====================================================================
-        // 5. ENVIO DE COMPROVANTE & INTEGRAÇÃO PWA SHARE TARGET
-        // =====================================================================
-        (function initComprovanteHandler() {
-            const dropzone = document.getElementById('dropzoneComprovante');
-            const inputFile = document.getElementById('inputArquivoComprovante');
-            const nomeArquivoLbl = document.getElementById('nomeArquivoComprovante');
-            const formComp = document.getElementById('formComprovante');
-            const statusLbl = document.getElementById('statusEnvioComprovante');
-            const alertaShare = document.getElementById('alertaShareTarget');
-            let arquivoSelecionado = null;
-
-            function setArquivoAtual(file) {
-                if (!file) return;
-                if (file.size > 10 * 1024 * 1024) {
-                    showGlobalToast('Arquivo muito grande! Máximo permitido: 10 MB.');
-                    return;
-                }
-                arquivoSelecionado = file;
-                nomeArquivoLbl.innerHTML = `<span class="text-success"><i class="bi bi-file-earmark-check-fill me-1"></i>${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>`;
-            }
-
-            // Verifica se o usuário chegou via PWA Share Target (sw.js)
-            async function verificarShareTargetCache() {
-                const params = new URLSearchParams(window.location.search);
-                if (params.get('received') === '1' && 'caches' in window) {
-                    try {
-                        const cache = await caches.open('shared-receipt-cache');
-                        const cachedResp = await cache.match('/shared-file');
-                        if (cachedResp) {
-                            const blob = await cachedResp.blob();
-                            const rawName = cachedResp.headers.get('X-File-Name') || 'comprovante_pix.pdf';
-                            const fileName = decodeURIComponent(rawName);
-                            const file = new File([blob], fileName, { type: blob.type || 'application/pdf' });
-                            setArquivoAtual(file);
-                            alertaShare.classList.remove('d-none');
-                            await cache.delete('/shared-file');
-                        }
-                    } catch (_) {}
-                }
-            }
-            verificarShareTargetCache();
-
-            dropzone.addEventListener('click', () => inputFile.click());
-            inputFile.addEventListener('change', (e) => setArquivoAtual(e.target.files?.[0]));
-
-            dropzone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                dropzone.classList.add('dragover');
-            });
-            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-            dropzone.addEventListener('drop', (e) => {
-                e.preventDefault();
-                dropzone.classList.remove('dragover');
-                if (e.dataTransfer?.files?.[0]) setArquivoAtual(e.dataTransfer.files[0]);
-            });
-
-            formComp.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                if (!arquivoSelecionado) {
-                    showGlobalToast('Selecione ou anexe o arquivo do comprovante PIX.');
-                    return;
-                }
-
-                const btn = document.getElementById('btnEnviarComprovante');
-                btn.disabled = true;
-                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando comprovante...';
-                statusLbl.textContent = '';
-
-                const nome = document.getElementById('compNome').value.trim();
-                const valor = parseFloat(document.getElementById('compValor').value) || 50;
-                const banco = document.getElementById('compBanco').value.trim();
-                const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-                const dispositivo = isMobile ? 'Mobile' : 'Desktop';
-                const agora = new Date();
-                const dataStr = agora.toLocaleDateString('pt-BR');
-                const horaStr = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-                const ext = (arquivoSelecionado.name.split('.').pop() || 'PDF').toUpperCase();
-
-                try {
-                    if (!supabaseClient) throw new Error('Conexão com Supabase indisponível.');
-
-                    const safeFileName = `${Date.now()}_${arquivoSelecionado.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-                    let arquivoUrl = '';
-
-                    // Tenta upload no bucket 'comprovantes' do Supabase Storage
-                    const { data: upData, error: upErr } = await supabaseClient.storage
-                        .from('comprovantes')
-                        .upload(safeFileName, arquivoSelecionado, { upsert: true });
-
-                    if (!upErr && upData) {
-                        const { data: pubData } = supabaseClient.storage.from('comprovantes').getPublicUrl(safeFileName);
-                        arquivoUrl = pubData?.publicUrl || safeFileName;
-                    } else {
-                        arquivoUrl = `#arquivo_local_${safeFileName}`;
-                    }
-
-                    // Insere o registro na tabela Comprovantes
-                    const { error: insErr } = await supabaseClient.from('Comprovantes').insert([{
-                        nome,
-                        valor,
-                        banco,
-                        dispositivo,
-                        data: dataStr,
-                        hora: horaStr,
-                        arquivo_url: arquivoUrl,
-                        tipo_arquivo: ext
-                    }]);
-
-                    if (insErr) throw insErr;
-
-                    statusLbl.innerHTML = '<span class="text-success">✓ Comprovante enviado e registrado com sucesso! Boa sorte!</span>';
-                    showGlobalToast('Comprovante registrado no bolão!');
-                    formComp.reset();
-                    arquivoSelecionado = null;
-                    nomeArquivoLbl.textContent = 'Toque para selecionar o comprovante (PDF, JPG ou PNG)';
-                    alertaShare.classList.add('d-none');
-                } catch (err) {
-                    statusLbl.innerHTML = `<span class="text-danger">Não foi possível concluir o envio: ${err.message}</span>`;
-                } finally {
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="bi bi-send-check-fill me-2"></i>Registrar Comprovante no Bolão';
-                }
-            });
-        })();
-
-        // =====================================================================
-        // 6. SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO (60 ESFERAS)
+        // 5. SIMULADOR DE GLOBO SORTEADOR ASTROFÍSICO (60 ESFERAS)
         // =====================================================================
         (() => {
             'use strict';
@@ -2042,6 +1804,7 @@
             const canvas = document.getElementById('globeCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
+            if (!ctx) return;
 
             const sliderDrawCount = document.getElementById('sliderDrawCount');
             const valDrawCount = document.getElementById('valDrawCount');
@@ -2297,8 +2060,10 @@
                 state.exitingBall = null;
                 state.valveOpenAmount = 0;
                 state.collisionCount = 0;
-                badgeValveStatus.textContent = 'FECHADA';
-                badgeValveStatus.className = 'badge bg-secondary font-mono';
+                if (badgeValveStatus) {
+                    badgeValveStatus.textContent = 'FECHADA';
+                    badgeValveStatus.className = 'badge bg-secondary font-mono';
+                }
 
                 const maxR = PHYS.GLOBE_RADIUS_M - state.ballRadiusM - 0.006;
                 const spacing = state.ballRadiusM * 2.12;
@@ -2387,8 +2152,10 @@
                     startY: chosen.y
                 };
 
-                badgeValveStatus.textContent = 'ABERTA';
-                badgeValveStatus.className = 'badge bg-success font-mono';
+                if (badgeValveStatus) {
+                    badgeValveStatus.textContent = 'ABERTA';
+                    badgeValveStatus.className = 'badge bg-success font-mono';
+                }
                 updateHudCounts();
                 return true;
             }
@@ -2399,8 +2166,10 @@
                 renderDrawnTray();
                 updateHudCounts();
 
-                badgeValveStatus.textContent = 'FECHADA';
-                badgeValveStatus.className = 'badge bg-secondary font-mono';
+                if (badgeValveStatus) {
+                    badgeValveStatus.textContent = 'FECHADA';
+                    badgeValveStatus.className = 'badge bg-secondary font-mono';
+                }
 
                 if (state.drawnBalls.length >= state.targetDrawCount) {
                     stopAutoDraw();
@@ -2425,16 +2194,18 @@
             }
 
             function updateAutoButtonUI() {
+                if (!btnStartAuto || !btnStartAutoText) return;
+                const icon = btnStartAuto.querySelector('i');
                 if (state.isAutoDrawing) {
                     btnStartAuto.classList.remove('btn-glow-primary');
                     btnStartAuto.classList.add('btn-warning', 'text-dark', 'fw-bold');
                     btnStartAutoText.textContent = 'Pausar Automático';
-                    btnStartAuto.querySelector('i').className = 'bi bi-pause-fill fs-5';
+                    if (icon) icon.className = 'bi bi-pause-fill fs-5';
                 } else {
                     btnStartAuto.classList.add('btn-glow-primary');
                     btnStartAuto.classList.remove('btn-warning', 'text-dark', 'fw-bold');
                     btnStartAutoText.textContent = 'Sorteio Automático';
-                    btnStartAuto.querySelector('i').className = 'bi bi-play-fill fs-5';
+                    if (icon) icon.className = 'bi bi-play-fill fs-5';
                 }
             }
 
@@ -2452,9 +2223,9 @@
                 const closestX = Math.max(-halfX, Math.min(halfX, localX));
                 const closestY = Math.max(-halfY, Math.min(halfY, localY));
 
-                let distLocalX = localX - closestX;
-                let distLocalY = localY - closestY;
-                let distSq = distLocalX * distLocalX + distLocalY * distLocalY;
+                const distLocalX = localX - closestX;
+                const distLocalY = localY - closestY;
+                const distSq = distLocalX * distLocalX + distLocalY * distLocalY;
 
                 if (distSq >= ball.r * ball.r) return false;
 
@@ -2542,10 +2313,10 @@
                     state.globeAngle += omega * dt;
                 }
 
-                const useGravity = chkGravity.checked;
-                const useAir = chkInternalAir && chkInternalAir.checked;
-                const useGalactic = chkGalacticMotion && chkGalacticMotion.checked;
-                const cosmicScale = Math.pow(10, Number(sliderCosmicAmp.value));
+                const useGravity = chkGravity ? chkGravity.checked : true;
+                const useAir = chkInternalAir ? chkInternalAir.checked : true;
+                const useGalactic = chkGalacticMotion ? chkGalacticMotion.checked : true;
+                const cosmicScale = Math.pow(10, Number(sliderCosmicAmp ? sliderCosmicAmp.value : 4));
                 const entropyActive = isMoving && state.entropyLevel > 0.001;
                 const chaosScale = state.entropyLevel;
 
@@ -2567,7 +2338,7 @@
                 const n = balls.length;
                 const globeR = PHYS.GLOBE_RADIUS_M;
 
-                const useSquarePaddle = chkSquarePaddle.checked;
+                const useSquarePaddle = chkSquarePaddle ? chkSquarePaddle.checked : true;
                 const paddleRadialDist = globeR - Math.max(state.paddleHalfX, state.paddleHalfY) - 0.006;
 
                 let sumCentrifugal = 0;
@@ -2965,7 +2736,7 @@
                 ctx.restore();
 
                 // Pá Interna Quadrada Única
-                if (chkSquarePaddle.checked) {
+                if (!chkSquarePaddle || chkSquarePaddle.checked) {
                     const paddleRadialDist = PHYS.GLOBE_RADIUS_M - Math.max(state.paddleHalfX, state.paddleHalfY) - 0.006;
                     const paddleCx = Math.cos(state.paddleAngle) * paddleRadialDist * scale;
                     const paddleCy = Math.sin(state.paddleAngle) * paddleRadialDist * scale;
@@ -3034,7 +2805,7 @@
                 ctx.stroke();
 
                 // Vetores de Força Opcionais
-                if (chkShowVectors.checked) {
+                if (chkShowVectors && chkShowVectors.checked) {
                     const drawArrow = (x1, y1, x2, y2, color, label) => {
                         const ang = Math.atan2(y2 - y1, x2 - x1);
                         ctx.save();
@@ -3055,10 +2826,10 @@
                         ctx.fillText(label, x2 + 6, y2 + 4);
                         ctx.restore();
                     };
-                    if (chkGravity.checked) {
+                    if (chkGravity && chkGravity.checked) {
                         drawArrow(-rPx * 0.78, -rPx * 0.65, -rPx * 0.78, -rPx * 0.35, '#38bdf8', 'g');
                     }
-                    if (chkGalacticMotion.checked) {
+                    if (chkGalacticMotion && chkGalacticMotion.checked) {
                         drawArrow(rPx * 0.42, -rPx * 0.72, rPx * 0.74, -rPx * 0.72, '#10b981', 'Via Láctea');
                     }
                 }
@@ -3067,18 +2838,19 @@
             }
 
             function renderDrawnTray() {
+                if (!drawnTray) return;
                 drawnTray.innerHTML = '';
                 if (state.drawnBalls.length === 0) {
                     const span = document.createElement('span');
                     span.className = 'text-secondary small fst-italic';
                     span.textContent = 'Nenhuma bola sorteada ainda. Clique em "Sortear 1 Bola" ou "Sorteio Automático"!';
                     drawnTray.appendChild(span);
-                    btnCopyResults.disabled = true;
+                    if (btnCopyResults) btnCopyResults.disabled = true;
                     return;
                 }
 
-                btnCopyResults.disabled = false;
-                const list = chkSortAscending.checked
+                if (btnCopyResults) btnCopyResults.disabled = false;
+                const list = chkSortAscending && chkSortAscending.checked
                     ? [...state.drawnBalls].sort((a, b) => a.num - b.num)
                     : state.drawnBalls;
 
@@ -3095,35 +2867,37 @@
             }
 
             function updateHudCounts() {
-                hudRemaining.textContent = state.balls.length;
-                hudDrawnCount.textContent = state.drawnBalls.length;
-                hudTargetCount.textContent = state.targetDrawCount;
-                hudRpm.textContent = state.isGlobePaused ? 0 : state.globeRpm;
+                if (hudRemaining) hudRemaining.textContent = state.balls.length;
+                if (hudDrawnCount) hudDrawnCount.textContent = state.drawnBalls.length;
+                if (hudTargetCount) hudTargetCount.textContent = state.targetDrawCount;
+                if (hudRpm) hudRpm.textContent = state.isGlobePaused ? 0 : state.globeRpm;
             }
 
             function updateTelemetryUI() {
-                telGravity.textContent = `${state.telemetry.gEff.toFixed(3)} m/s²`;
-                telCentrifugal.textContent = `${state.telemetry.centrifugal.toFixed(2)} m/s²`;
-                telCoriolis.textContent = `${state.telemetry.coriolis.toExponential(2)} m/s²`;
-                telGalactic.textContent = `${state.telemetry.galacticSpeedKms.toFixed(1)} km/s`;
-                telKinetic.textContent = `${state.telemetry.kineticEnergy.toFixed(3)} J`;
-                telCollisions.textContent = state.collisionCount.toLocaleString('pt-BR');
+                if (telGravity) telGravity.textContent = `${state.telemetry.gEff.toFixed(3)} m/s²`;
+                if (telCentrifugal) telCentrifugal.textContent = `${state.telemetry.centrifugal.toFixed(2)} m/s²`;
+                if (telCoriolis) telCoriolis.textContent = `${state.telemetry.coriolis.toExponential(2)} m/s²`;
+                if (telGalactic) telGalactic.textContent = `${state.telemetry.galacticSpeedKms.toFixed(1)} km/s`;
+                if (telKinetic) telKinetic.textContent = `${state.telemetry.kineticEnergy.toFixed(3)} J`;
+                if (telCollisions) telCollisions.textContent = state.collisionCount.toLocaleString('pt-BR');
             }
 
             function updateEntropyUI() {
                 const pct = Math.round(state.entropyLevel * 100);
-                valEntropyLevel.textContent = `${pct}%`;
-                entropyProgressBar.style.width = `${pct}%`;
-                const isMoving = !state.isGlobePaused && state.globeRpm > 0;
-                if (!isMoving) {
-                    entropyStatusTag.textContent = 'Suspenso (Globo Parado)';
-                    entropyStatusTag.className = 'text-secondary';
-                } else if (pct === 0) {
-                    entropyStatusTag.textContent = 'Desligado (0%)';
-                    entropyStatusTag.className = 'text-warning';
-                } else {
-                    entropyStatusTag.textContent = `Ativo (${pct}%)`;
-                    entropyStatusTag.className = 'text-info';
+                if (valEntropyLevel) valEntropyLevel.textContent = `${pct}%`;
+                if (entropyProgressBar) entropyProgressBar.style.width = `${pct}%`;
+                if (entropyStatusTag) {
+                    const isMoving = !state.isGlobePaused && state.globeRpm > 0;
+                    if (!isMoving) {
+                        entropyStatusTag.textContent = 'Suspenso (Globo Parado)';
+                        entropyStatusTag.className = 'text-secondary';
+                    } else if (pct === 0) {
+                        entropyStatusTag.textContent = 'Desligado (0%)';
+                        entropyStatusTag.className = 'text-warning';
+                    } else {
+                        entropyStatusTag.textContent = `Ativo (${pct}%)`;
+                        entropyStatusTag.className = 'text-info';
+                    }
                 }
             }
 
@@ -3131,9 +2905,9 @@
                 const cmX = (state.paddleHalfX * 200).toFixed(1);
                 const cmY = (state.paddleHalfY * 200).toFixed(1);
                 const areaCm2 = (Number(cmX) * Number(cmY)).toFixed(1);
-                valPaddleX.textContent = `${cmX}cm`;
-                valPaddleY.textContent = `${cmY}cm`;
-                valPaddleArea.textContent = `${areaCm2} cm²`;
+                if (valPaddleX) valPaddleX.textContent = `${cmX}cm`;
+                if (valPaddleY) valPaddleY.textContent = `${cmY}cm`;
+                if (valPaddleArea) valPaddleArea.textContent = `${areaCm2} cm²`;
             }
 
             function resizeCanvas() {
@@ -3155,158 +2929,200 @@
             }
 
             // Event Listeners
-            sliderDrawCount.addEventListener('input', () => {
-                state.targetDrawCount = Number(sliderDrawCount.value);
-                valDrawCount.textContent = `${state.targetDrawCount} bolas`;
-                updateHudCounts();
-            });
+            if (sliderDrawCount) {
+                sliderDrawCount.addEventListener('input', () => {
+                    state.targetDrawCount = Number(sliderDrawCount.value);
+                    if (valDrawCount) valDrawCount.textContent = `${state.targetDrawCount} bolas`;
+                    updateHudCounts();
+                });
+            }
 
-            inputBallMass.addEventListener('change', () => {
-                updateBallPhysicalProperties(inputBallMass.value, state.ballDiameterMm, true);
-            });
+            if (inputBallMass) {
+                inputBallMass.addEventListener('change', () => {
+                    updateBallPhysicalProperties(inputBallMass.value, state.ballDiameterMm, true);
+                });
+            }
 
-            inputBallDiameter.addEventListener('change', () => {
-                updateBallPhysicalProperties(state.ballMassGrams, inputBallDiameter.value, true);
-            });
+            if (inputBallDiameter) {
+                inputBallDiameter.addEventListener('change', () => {
+                    updateBallPhysicalProperties(state.ballMassGrams, inputBallDiameter.value, true);
+                });
+            }
 
-            btnPresetFrenchRubber.addEventListener('click', () => {
-                updateBallPhysicalProperties(PHYS.DEFAULT_MASS_G, PHYS.DEFAULT_DIAMETER_MM, true);
-            });
+            if (btnPresetFrenchRubber) {
+                btnPresetFrenchRubber.addEventListener('click', () => {
+                    updateBallPhysicalProperties(PHYS.DEFAULT_MASS_G, PHYS.DEFAULT_DIAMETER_MM, true);
+                });
+            }
 
-            sliderRotorRpm.addEventListener('input', () => {
-                state.globeRpm = Number(sliderRotorRpm.value);
-                valRotorRpm.textContent = `${state.globeRpm} RPM`;
-                updateHudCounts();
-                updateEntropyUI();
-            });
+            if (sliderRotorRpm) {
+                sliderRotorRpm.addEventListener('input', () => {
+                    state.globeRpm = Number(sliderRotorRpm.value);
+                    if (valRotorRpm) valRotorRpm.textContent = `${state.globeRpm} RPM`;
+                    updateHudCounts();
+                    updateEntropyUI();
+                });
+            }
 
-            btnToggleGlobeSpin.addEventListener('click', () => {
-                state.isGlobeRotating = !state.isGlobeRotating;
-                if (state.isGlobeRotating) {
-                    btnToggleGlobeSpin.className = 'btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold';
-                    labelGlobeSpin.textContent = 'Globo: ON';
-                    showGlobalToast('Rotação da esfera do globo ativada.');
-                } else {
-                    btnToggleGlobeSpin.className = 'btn btn-outline-secondary btn-sm py-0 px-2 rounded-2 font-mono';
-                    labelGlobeSpin.textContent = 'Globo: OFF';
-                    showGlobalToast('Esfera do globo parada — apenas a pá interna gira.');
-                }
-            });
+            if (btnToggleGlobeSpin) {
+                btnToggleGlobeSpin.addEventListener('click', () => {
+                    state.isGlobeRotating = !state.isGlobeRotating;
+                    if (state.isGlobeRotating) {
+                        btnToggleGlobeSpin.className = 'btn btn-info btn-sm py-0 px-2 rounded-2 font-mono text-dark fw-bold';
+                        if (labelGlobeSpin) labelGlobeSpin.textContent = 'Globo: ON';
+                        showGlobalToast('Rotação da esfera do globo ativada.');
+                    } else {
+                        btnToggleGlobeSpin.className = 'btn btn-outline-secondary btn-sm py-0 px-2 rounded-2 font-mono';
+                        if (labelGlobeSpin) labelGlobeSpin.textContent = 'Globo: OFF';
+                        showGlobalToast('Esfera do globo parada — apenas a pá interna gira.');
+                    }
+                });
+            }
 
-            btnTogglePauseGlobe.addEventListener('click', () => {
-                state.isGlobePaused = !state.isGlobePaused;
-                if (state.isGlobePaused) {
-                    iconPauseGlobe.className = 'bi bi-play-fill';
-                    labelPauseGlobe.textContent = 'Pausado';
-                } else {
-                    iconPauseGlobe.className = 'bi bi-pause-fill';
-                    labelPauseGlobe.textContent = 'Ativo';
-                }
-                updateHudCounts();
-                updateEntropyUI();
-            });
+            if (btnTogglePauseGlobe) {
+                btnTogglePauseGlobe.addEventListener('click', () => {
+                    state.isGlobePaused = !state.isGlobePaused;
+                    if (state.isGlobePaused) {
+                        if (iconPauseGlobe) iconPauseGlobe.className = 'bi bi-play-fill';
+                        if (labelPauseGlobe) labelPauseGlobe.textContent = 'Pausado';
+                    } else {
+                        if (iconPauseGlobe) iconPauseGlobe.className = 'bi bi-pause-fill';
+                        if (labelPauseGlobe) labelPauseGlobe.textContent = 'Ativo';
+                    }
+                    updateHudCounts();
+                    updateEntropyUI();
+                });
+            }
 
-            btnDecPaddleX.addEventListener('click', () => {
-                state.paddleHalfX = Math.max(0.015, state.paddleHalfX - 0.006);
-                updatePaddleSizeUI();
-            });
+            if (btnDecPaddleX) {
+                btnDecPaddleX.addEventListener('click', () => {
+                    state.paddleHalfX = Math.max(0.015, state.paddleHalfX - 0.006);
+                    updatePaddleSizeUI();
+                });
+            }
 
-            btnIncPaddleX.addEventListener('click', () => {
-                state.paddleHalfX = Math.min(0.11, state.paddleHalfX + 0.006);
-                updatePaddleSizeUI();
-            });
+            if (btnIncPaddleX) {
+                btnIncPaddleX.addEventListener('click', () => {
+                    state.paddleHalfX = Math.min(0.11, state.paddleHalfX + 0.006);
+                    updatePaddleSizeUI();
+                });
+            }
 
-            btnDecPaddleY.addEventListener('click', () => {
-                state.paddleHalfY = Math.max(0.015, state.paddleHalfY - 0.006);
-                updatePaddleSizeUI();
-            });
+            if (btnDecPaddleY) {
+                btnDecPaddleY.addEventListener('click', () => {
+                    state.paddleHalfY = Math.max(0.015, state.paddleHalfY - 0.006);
+                    updatePaddleSizeUI();
+                });
+            }
 
-            btnIncPaddleY.addEventListener('click', () => {
-                state.paddleHalfY = Math.min(0.11, state.paddleHalfY + 0.006);
-                updatePaddleSizeUI();
-            });
+            if (btnIncPaddleY) {
+                btnIncPaddleY.addEventListener('click', () => {
+                    state.paddleHalfY = Math.min(0.11, state.paddleHalfY + 0.006);
+                    updatePaddleSizeUI();
+                });
+            }
 
-            btnDecreaseEntropy.addEventListener('click', () => {
-                state.entropyLevel = Math.max(0, Math.round((state.entropyLevel - 0.1) * 10) / 10);
-                updateEntropyUI();
-            });
+            if (btnDecreaseEntropy) {
+                btnDecreaseEntropy.addEventListener('click', () => {
+                    state.entropyLevel = Math.max(0, Math.round((state.entropyLevel - 0.1) * 10) / 10);
+                    updateEntropyUI();
+                });
+            }
 
-            btnIncreaseEntropy.addEventListener('click', () => {
-                state.entropyLevel = Math.min(1, Math.round((state.entropyLevel + 0.1) * 10) / 10);
-                updateEntropyUI();
-            });
+            if (btnIncreaseEntropy) {
+                btnIncreaseEntropy.addEventListener('click', () => {
+                    state.entropyLevel = Math.min(1, Math.round((state.entropyLevel + 0.1) * 10) / 10);
+                    updateEntropyUI();
+                });
+            }
 
-            sliderAirDensity.addEventListener('input', () => {
-                state.airDensity = Number(sliderAirDensity.value);
-                valAirDensity.textContent = `${state.airDensity.toFixed(2)} kg/m³`;
-            });
+            if (sliderAirDensity) {
+                sliderAirDensity.addEventListener('input', () => {
+                    state.airDensity = Number(sliderAirDensity.value);
+                    if (valAirDensity) valAirDensity.textContent = `${state.airDensity.toFixed(2)} kg/m³`;
+                });
+            }
 
-            sliderCosmicAmp.addEventListener('input', () => {
-                const exp = Number(sliderCosmicAmp.value);
-                const labels = ['1×', '10×', '10²×', '10³×', '10⁴×', '10⁵×'];
-                valCosmicAmp.textContent = labels[exp] || '10⁴×';
-            });
+            if (sliderCosmicAmp) {
+                sliderCosmicAmp.addEventListener('input', () => {
+                    const exp = Number(sliderCosmicAmp.value);
+                    const labels = ['1×', '10×', '10²×', '10³×', '10⁴×', '10⁵×'];
+                    if (valCosmicAmp) valCosmicAmp.textContent = labels[exp] || '10⁴×';
+                });
+            }
 
-            btnStartAuto.addEventListener('click', () => {
-                if (state.isAutoDrawing) stopAutoDraw();
-                else startAutoDraw();
-            });
+            if (btnStartAuto) {
+                btnStartAuto.addEventListener('click', () => {
+                    if (state.isAutoDrawing) stopAutoDraw();
+                    else startAutoDraw();
+                });
+            }
 
-            btnDrawOne.addEventListener('click', () => {
-                ensureAudio();
-                triggerSingleDraw();
-            });
-
-            btnReset.addEventListener('click', () => {
-                stopAutoDraw();
-                initBalls();
-                showGlobalToast('Globo reiniciado com as 60 bolas numeradas.');
-            });
-
-            chkSortAscending.addEventListener('change', renderDrawnTray);
-
-            btnCopyResults.addEventListener('click', () => {
-                if (state.drawnBalls.length === 0) return;
-                const list = chkSortAscending.checked
-                    ? [...state.drawnBalls].sort((a, b) => a.num - b.num)
-                    : state.drawnBalls;
-                const text = list.map(b => String(b.num).padStart(2, '0')).join(' - ');
-                copiarTextoSeguro(text);
-                showGlobalToast(`Números sorteados copiados: ${text}`);
-            });
-
-            btnToggleAudio.addEventListener('click', () => {
-                state.audioEnabled = !state.audioEnabled;
-                if (state.audioEnabled) {
+            if (btnDrawOne) {
+                btnDrawOne.addEventListener('click', () => {
                     ensureAudio();
-                    audioIcon.className = 'bi bi-volume-up-fill';
-                    audioLabel.textContent = 'Som';
-                } else {
-                    audioIcon.className = 'bi bi-volume-mute-fill text-danger';
-                    audioLabel.textContent = 'Mudo';
-                }
-            });
+                    triggerSingleDraw();
+                });
+            }
+
+            if (btnReset) {
+                btnReset.addEventListener('click', () => {
+                    stopAutoDraw();
+                    initBalls();
+                    showGlobalToast('Globo reiniciado com as 60 bolas numeradas.');
+                });
+            }
+
+            if (chkSortAscending) {
+                chkSortAscending.addEventListener('change', renderDrawnTray);
+            }
+
+            if (btnCopyResults) {
+                btnCopyResults.addEventListener('click', () => {
+                    if (state.drawnBalls.length === 0) return;
+                    const list = chkSortAscending && chkSortAscending.checked
+                        ? [...state.drawnBalls].sort((a, b) => a.num - b.num)
+                        : state.drawnBalls;
+                    const text = list.map(b => String(b.num).padStart(2, '0')).join(' - ');
+                    copiarTextoSeguro(text);
+                    showGlobalToast(`Números sorteados copiados: ${text}`);
+                });
+            }
+
+            if (btnToggleAudio) {
+                btnToggleAudio.addEventListener('click', () => {
+                    state.audioEnabled = !state.audioEnabled;
+                    if (state.audioEnabled) {
+                        ensureAudio();
+                        if (audioIcon) audioIcon.className = 'bi bi-volume-up-fill';
+                        if (audioLabel) audioLabel.textContent = 'Som';
+                    } else {
+                        if (audioIcon) audioIcon.className = 'bi bi-volume-mute-fill text-danger';
+                        if (audioLabel) audioLabel.textContent = 'Mudo';
+                    }
+                });
+            }
 
             if (simWindowBody) {
                 simWindowBody.addEventListener('shown.bs.collapse', () => {
-                    iconCollapseSim.className = 'bi bi-dash-square';
-                    labelCollapseSim.textContent = 'Minimizar';
+                    if (iconCollapseSim) iconCollapseSim.className = 'bi bi-dash-square';
+                    if (labelCollapseSim) labelCollapseSim.textContent = 'Minimizar';
                     resizeCanvas();
                 });
                 simWindowBody.addEventListener('hidden.bs.collapse', () => {
-                    iconCollapseSim.className = 'bi bi-window-fullscreen';
-                    labelCollapseSim.textContent = 'Expandir';
+                    if (iconCollapseSim) iconCollapseSim.className = 'bi bi-window-fullscreen';
+                    if (labelCollapseSim) labelCollapseSim.textContent = 'Expandir';
                 });
             }
 
             if (simAdvancedParamsPanel) {
                 simAdvancedParamsPanel.addEventListener('shown.bs.collapse', () => {
-                    iconToggleSimParams.className = 'bi bi-chevron-up';
-                    labelToggleSimParams.textContent = 'Ocultar';
+                    if (iconToggleSimParams) iconToggleSimParams.className = 'bi bi-chevron-up';
+                    if (labelToggleSimParams) labelToggleSimParams.textContent = 'Ocultar';
                 });
                 simAdvancedParamsPanel.addEventListener('hidden.bs.collapse', () => {
-                    iconToggleSimParams.className = 'bi bi-chevron-down';
-                    labelToggleSimParams.textContent = 'Parâmetros';
+                    if (iconToggleSimParams) iconToggleSimParams.className = 'bi bi-chevron-down';
+                    if (labelToggleSimParams) labelToggleSimParams.textContent = 'Parâmetros';
                 });
             }
 

@@ -181,7 +181,7 @@
                 </div>
             </div>
 
-            <!-- 2. CONFIGURAR CHAVE PIX OFICIAL (CHAVE PIX + VALOR R$ + LISTA + TORNAR VISÍVEL) -->
+            <!-- 2. CONFIGURAR CHAVE PIX OFICIAL -->
             <div class="col-12 col-lg-6">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -221,13 +221,13 @@
             </div>
 
             <!-- 3. ATUALIZAR BASE SORTEIOS (.XLSX / .CSV -> .JSON -> SUPABASE) -->
-            <div class="col-12 col-lg-5">
+            <div class="col-12">
                 <div class="admin-card">
                     <div class="card-header-custom">
                         <span><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Atualizar Base Sorteios</span>
                     </div>
                     <p class="small" style="color: var(--muted-soft);">
-                        Selecione o arquivo <code>.xlsx</code> ou <code>.csv</code>. A coluna <code>Cidade / UF</code> será convertida em vetor (<code>cidades_uf</code>) e salva em <strong>JSON</strong> no Supabase.
+                        Selecione o arquivo <code>.xlsx</code> ou <code>.csv</code>. A coluna <code>Cidade / UF</code> será convertida nos vetores separados <code>ufs</code> (siglas de estados, ex.: <code>["RN", "SP"]</code>) e <code>cidades_uf</code>, sendo salva em <strong>JSON</strong> no Supabase.
                     </p>
                     <input type="file" id="inputPlanilha" accept=".xlsx,.xls,.csv" class="form-control mb-3">
                     <div id="previewPlanilha" class="small fw-semibold mb-3" style="color: var(--green-soft);"></div>
@@ -238,20 +238,7 @@
                 </div>
             </div>
 
-            <!-- 4. LISTA PERCORRÍVEL DE COMPROVANTES -->
-            <div class="col-12 col-lg-7">
-                <div class="admin-card">
-                    <div class="card-header-custom">
-                        <span><i class="bi bi-receipt-cutoff me-2"></i>Comprovantes Recebidos</span>
-                        <input type="text" id="filtroComprovante" class="form-control form-control-sm w-50" placeholder="Buscar por nome ou banco...">
-                    </div>
-                    <div class="receipt-scroll" id="listaComprovantesContainer">
-                        <p class="small" style="color: var(--muted-soft);">Carregando comprovantes...</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. GERADOR DE JOGOS (CSPRNG + FISHER-YATES + ESTRATÉGIAS) -->
+            <!-- 4. GERADOR DE JOGOS (CSPRNG + FISHER-YATES + ESTRATÉGIAS) -->
             <div class="col-12">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -335,8 +322,9 @@
             18: 111384, 19: 162792, 20: 232560
         };
 
+        const UFS_BRASIL_REGEX = /\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/g;
+
         let totalArrecadadoGlobal = 0;
-        let listaComprovantesGlobal = [];
         let listaChavesPixGlobal = [];
         let chavePixSelecionadaId = null;
         let jsonPlanilhaConvertido = null;
@@ -452,14 +440,23 @@
             }
         });
 
+        // Desmembra partes separadas por ";", quebra de linha, "|" ou "/" mantendo cada entrada limpa
         function desmembrarCidadesUF(valorBruto) {
             if (!valorBruto) return [];
             const texto = String(valorBruto).trim();
             if (!texto) return [];
             return texto
-                .split(/;|\r?\n|\s+\|\s+|,\s*(?=[A-ZÀ-Ú]{2,})/)
+                .split(/;|\r?\n|\s+\|\s+/)
                 .map(parte => parte.trim())
                 .filter(parte => parte.length > 0);
+        }
+
+        // Extrai um vetor limpo e único apenas com as siglas oficiais dos estados (ex.: ["RN", "SP"])
+        function extrairVetorUFs(valorBruto) {
+            if (!valorBruto) return [];
+            const texto = String(valorBruto).toUpperCase();
+            const matches = texto.match(UFS_BRASIL_REGEX) || [];
+            return [...new Set(matches)];
         }
 
         document.getElementById('inputPlanilha').addEventListener('change', async (e) => {
@@ -471,20 +468,30 @@
             const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
             const rawJson = XLSX.utils.sheet_to_json(firstSheet, { defval: null });
 
+            let totalMultiplosEstados = 0;
+
             jsonPlanilhaConvertido = rawJson.map(row => {
                 const novo = { ...row };
                 if (novo["Data do Sorteio"] instanceof Date) {
                     novo["Data do Sorteio"] = novo["Data do Sorteio"].toLocaleDateString('pt-BR');
                 }
-                const cidadeRaw = novo["Cidade / UF"] ?? novo["Cidade/uf"] ?? novo["Cidade/UF"] ?? "";
-                novo["cidades_uf"] = desmembrarCidadesUF(cidadeRaw);
+                const cidadeRaw = novo["Cidade / UF"] ?? novo["Cidade/uf"] ?? novo["Cidade/UF"] ?? novo["UF"] ?? "";
+                const vetorCidadesUf = desmembrarCidadesUF(cidadeRaw);
+                const vetorUfsLimpo = extrairVetorUFs(cidadeRaw);
+
+                if (vetorUfsLimpo.length > 1) {
+                    totalMultiplosEstados++;
+                }
+
+                novo["cidades_uf"] = vetorCidadesUf;
+                novo["ufs"] = vetorUfsLimpo;
                 return novo;
             });
 
             atualizarPesosMonteCarlo(jsonPlanilhaConvertido);
 
             document.getElementById('previewPlanilha').textContent =
-                `Pronto: ${jsonPlanilhaConvertido.length} sorteios convertidos em JSON com vetor "cidades_uf".`;
+                `Pronto: ${jsonPlanilhaConvertido.length} sorteios convertidos em JSON (${totalMultiplosEstados} sorteios com múltiplos estados separados no vetor "ufs").`;
             document.getElementById('btnSalvarSorteios').disabled = false;
         });
 
@@ -506,7 +513,7 @@
             if (error) {
                 msg.innerHTML = `<span class="text-danger">Erro ao salvar JSON: ${error.message}</span>`;
             } else {
-                msg.innerHTML = `<span class="text-success fw-bold">✓ JSON salvo com sucesso na tabela Config_Sorteios (${jsonPayload.length} registros)!</span>`;
+                msg.innerHTML = `<span class="text-success fw-bold">✓ JSON salvo com sucesso na tabela Config_Sorteios (${jsonPayload.length} registros com vetor "ufs")!</span>`;
             }
             btn.disabled = false;
             btn.innerHTML = '<i class="bi bi-database-fill-up me-2"></i>Converter para JSON e Salvar no Banco';
@@ -541,39 +548,7 @@
         }
         document.getElementById('selectDezenasArrecadacao').addEventListener('change', atualizarSimuladorApostas);
 
-        function renderizarListaComprovantes(lista) {
-            const container = document.getElementById('listaComprovantesContainer');
-            if (!lista.length) {
-                container.innerHTML = '<p class="small" style="color: var(--muted-soft);">Nenhum comprovante encontrado.</p>';
-                return;
-            }
-            container.innerHTML = lista.map(c => `
-                <div class="p-3 mb-2 rounded-3 d-flex justify-content-between align-items-center flex-wrap gap-2" style="background: var(--tint-soft); border: 1px solid var(--border-soft);">
-                    <div>
-                        <div class="fw-bold">${c.nome || 'Sem nome'} <span class="badge bg-success ms-1">${Number(c.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span></div>
-                        <div class="small" style="color: var(--muted-soft);">
-                            <i class="bi bi-bank"></i> ${c.banco || '-'} •
-                            <i class="bi bi-phone"></i> ${c.dispositivo || '-'} •
-                            ${c.data} às ${c.hora}
-                        </div>
-                    </div>
-                    <a href="${c.arquivo_url}" target="_blank" class="btn btn-outline-success btn-sm fw-semibold">
-                        <i class="bi bi-file-earmark-text me-1"></i>Open ${c.tipo_arquivo}
-                    </a>
-                </div>
-            `).join('');
-        }
-
-        document.getElementById('filtroComprovante').addEventListener('input', (e) => {
-            const termo = e.target.value.toLowerCase();
-            const filtrados = listaComprovantesGlobal.filter(c =>
-                (c.nome || '').toLowerCase().includes(termo) ||
-                (c.banco || '').toLowerCase().includes(termo)
-            );
-            renderizarListaComprovantes(filtrados);
-        });
-
-        async function carregarComprovantes() {
+        async function carregarResumoArrecadacao() {
             const { data, error } = await sb.rpc('admin_listar_comprovantes', {
                 p_usuario: adminUser,
                 p_token: adminToken
@@ -585,13 +560,12 @@
                 return;
             }
 
-            listaComprovantesGlobal = data || [];
-            totalArrecadadoGlobal = listaComprovantesGlobal.reduce((acc, item) => acc + Number(item.valor || 0), 0);
-            document.getElementById('qtdComprovantesBadge').textContent = `${listaComprovantesGlobal.length} recibos`;
+            const comprovantes = data || [];
+            totalArrecadadoGlobal = comprovantes.reduce((acc, item) => acc + Number(item.valor || 0), 0);
+            document.getElementById('qtdComprovantesBadge').textContent = `${comprovantes.length} recibos`;
             document.getElementById('lblTotalArrecadado').textContent = totalArrecadadoGlobal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
             atualizarSimuladorApostas();
-            renderizarListaComprovantes(listaComprovantesGlobal);
         }
 
         function secureRandomInt(max) {
@@ -726,7 +700,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             carregarChavesPix();
-            carregarComprovantes();
+            carregarResumoArrecadacao();
             carregarPesosIniciaisDoBanco();
         });
     </script>

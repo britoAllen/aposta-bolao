@@ -660,7 +660,7 @@
         </section>
 
         <!-- =====================================================================
-             JANELA DO SIMULADOR DE GLOBO SORTEADOR + CONFERÊNCIA NO JSON
+             JANELA DO SIMULADOR DE GLOBO SORTEADOR + CONFERÊNCIA
              ===================================================================== -->
         <section class="mb-5" id="janela-simulador">
             <div class="sim-window-frame">
@@ -751,7 +751,7 @@
                                                 <label class="form-check-label small" style="color: var(--text-muted);" for="chkSortAscending">Ordem Crescente</label>
                                             </div>
                                             <button id="btnCheckSimulationJson" class="btn btn-sm btn-soft-gold rounded-3 py-1 px-2" disabled>
-                                                <i class="bi bi-patch-check-fill"></i> Conferir no JSON
+                                                <i class="bi bi-patch-check-fill"></i> Conferir
                                             </button>
                                             <button id="btnCopyResults" class="btn btn-sm btn-outline-success fw-semibold rounded-3 py-1 px-2" disabled>
                                                 <i class="bi bi-clipboard"></i> Copiar
@@ -787,8 +787,8 @@
                                                 <input type="range" class="form-range" id="sliderDrawCount" min="6" max="20" step="1" value="6" />
                                                 <div class="d-flex justify-content-between" style="font-size: 0.72rem; color: var(--text-muted);">
                                                     <span>Mín: 6 (Mega-Sena)</span>
-                                                    <span>15 (Lotofácil)</span>
-                                                    <span>Máx: 20 (Lotomania)</span>
+                                                    <span>13</span>
+                                                    <span>Máx: 20</span>
                                                 </div>
                                             </div>
 
@@ -1202,7 +1202,7 @@
         })();
 
         // =====================================================================
-        // ESTOURO DE CONFETES PARA PARABENIZAR CORRESPONDÊNCIA NO JSON
+        // ESTOURO DE CONFETES PARA PARABENIZAR CORRESPONDÊNCIA
         // =====================================================================
         const ConfettiCelebration = (() => {
             const canvas = document.getElementById('confettiCanvas');
@@ -1527,7 +1527,7 @@
         }
 
         // =====================================================================
-        // FUNÇÃO DE CONFERÊNCIA: JOGO SIMULADO (6 A 20 DEZENAS) VS JSON DE SORTEIOS
+        // FUNÇÃO DE CONFERÊNCIA: JOGO SIMULADO (6 A 20 DEZENAS) VS SORTEIOS
         // =====================================================================
         function conferirJogoSimuladoNoJSON(dezenasSimuladas, jsonSorteios = sorteiosRealizadosJSON) {
             const bilheteLimpo = [...new Set(
@@ -1661,7 +1661,7 @@
                             </h4>
                         </div>
                         <p class="small mb-2" style="color: var(--text-main);">
-                            As 6 dezenas sorteadas apareceram no seu bilhete simulado em <strong>${correspondenciasSena.length}</strong> ${correspondenciasSena.length === 1 ? 'sorteio registrado no JSON' : 'sorteios registrados no JSON'}:
+                            As 6 dezenas sorteadas apareceram no seu bilhete simulado em <strong>${correspondenciasSena.length}</strong> ${correspondenciasSena.length === 1 ? 'sorteio registrado' : 'sorteios registrados'}:
                         </p>
                         <div class="mb-2">
                             <div class="small fw-semibold mb-1" style="color: var(--text-muted);">Seu bilhete simulado (${qtdDezenas} dezenas):</div>
@@ -1696,7 +1696,7 @@
                 container.innerHTML = `
                     <div class="p-3 rounded-3 border" style="background: var(--emerald-light); border-color: #b8d8c7 !important; color: var(--text-main);">
                         <div class="small fw-bold mb-1" style="color: var(--emerald-soft);">
-                            <i class="bi bi-check2-circle me-1"></i> Conferência concluída (${qtdDezenas} dezenas): Houve correspondências parciais no JSON!
+                            <i class="bi bi-check2-circle me-1"></i> Conferência concluída (${qtdDezenas} dezenas): Houve correspondências parciais!
                         </div>
                         <div class="small mb-2" style="color: var(--text-muted);">
                             Senas: <strong>0</strong> • Quinas (5 acertos): <strong>${correspondenciasQuina.length}</strong> • Quadras (4 acertos): <strong>${correspondenciasQuadra.length}</strong>
@@ -1713,7 +1713,7 @@
                 <div class="p-3 rounded-3 border small" style="background: var(--surface-tint); border-color: var(--border-soft) !important; color: var(--text-muted);">
                     <div class="mb-2">
                         <i class="bi bi-search me-1" style="color: var(--emerald-soft);"></i>
-                        Bilhete de <strong>${qtdDezenas} dezenas</strong> conferido contra <strong>${sorteiosRealizadosJSON.length}</strong> sorteios do JSON: sem correspondência exata de Sena, Quina ou Quadra.
+                        Bilhete de <strong>${qtdDezenas} dezenas</strong> conferido contra <strong>${sorteiosRealizadosJSON.length}</strong> sorteios: sem correspondência exata de Sena, Quina ou Quadra.
                     </div>
                     <div class="d-flex flex-wrap gap-1">${renderBolinhasConferencia(bilhete, null)}</div>
                 </div>
@@ -3293,7 +3293,7 @@
 
             btnCheckSimulationJson.addEventListener('click', () => {
                 if (state.drawnBalls.length < 6) {
-                    showToast('Sortee pelo menos 6 dezenas para conferir no JSON.');
+                    showToast('Sortee pelo menos 6 dezenas para conferir.');
                     return;
                 }
                 const resultado = conferirJogoSimuladoNoJSON(state.drawnBalls.map(b => b.num), sorteiosRealizadosJSON);

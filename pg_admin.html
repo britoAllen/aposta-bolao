@@ -38,9 +38,7 @@
             --quad-6: rgba(253, 126, 20, 0.08);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             background: linear-gradient(180deg, #eef4f0 0%, #f6f4ed 100%);
@@ -90,10 +88,7 @@
             border: none;
         }
 
-        .btn-soft-gold:hover {
-            background-color: #97640b;
-            color: #ffffff;
-        }
+        .btn-soft-gold:hover { background-color: #97640b; color: #ffffff; }
 
         .pix-item {
             background: var(--tint-soft);
@@ -105,17 +100,9 @@
             transition: all 0.15s ease;
         }
 
-        .pix-item.selected {
-            border-color: var(--amber-soft);
-            background: #fdf4e2;
-        }
+        .pix-item.selected { border-color: var(--amber-soft); background: #fdf4e2; }
+        .receipt-scroll { max-height: 220px; overflow-y: auto; }
 
-        .receipt-scroll {
-            max-height: 220px;
-            overflow-y: auto;
-        }
-
-        /* Interactive Volante Styles */
         .section-kicker {
             font-size: 0.72rem;
             font-weight: 800;
@@ -139,20 +126,6 @@
             width: 1.25rem;
             height: 1.25rem;
             cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-
-        .form-range::-webkit-slider-thumb:hover {
-            transform: scale(1.12);
-            background: var(--mega-green-dark);
-        }
-
-        .form-range::-moz-range-thumb {
-            background: var(--mega-green);
-            width: 1.25rem;
-            height: 1.25rem;
-            cursor: pointer;
-            border: none;
         }
 
         .slider-labels span {
@@ -163,10 +136,7 @@
             user-select: none;
         }
 
-        .slider-labels span.active {
-            color: var(--mega-green);
-            font-weight: 800;
-        }
+        .slider-labels span.active { color: var(--mega-green); font-weight: 800; }
 
         .ticket-card {
             background-color: var(--mega-paper);
@@ -187,32 +157,11 @@
             align-items: center;
         }
 
-        .clover-icon {
-            width: 28px;
-            height: 28px;
-            fill: var(--mega-yellow);
-            flex: 0 0 auto;
-        }
+        .clover-icon { width: 28px; height: 28px; fill: var(--mega-yellow); flex: 0 0 auto; }
+        .ticket-title { font-weight: 800; letter-spacing: 0.04em; font-size: 1.2rem; margin: 0; text-transform: uppercase; }
+        .ticket-subtitle { font-size: 0.72rem; opacity: 0.92; text-transform: uppercase; }
 
-        .ticket-title {
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            font-size: 1.2rem;
-            margin: 0;
-            text-transform: uppercase;
-        }
-
-        .ticket-subtitle {
-            font-size: 0.72rem;
-            opacity: 0.92;
-            text-transform: uppercase;
-        }
-
-        .grid-container {
-            padding: 1rem;
-            position: relative;
-        }
-
+        .grid-container { padding: 1rem; position: relative; }
         .mega-grid {
             display: grid;
             grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -229,7 +178,6 @@
             border-radius: 8px;
             padding: 3px;
             border: 1px solid transparent;
-            transition: background-color 0.2s ease;
         }
 
         .num-btn {
@@ -258,11 +206,7 @@
             z-index: 1;
         }
 
-        .num-btn:hover {
-            background-color: var(--mega-green-light);
-            transform: scale(1.08);
-        }
-
+        .num-btn:hover { background-color: var(--mega-green-light); transform: scale(1.08); }
         .num-btn.selected {
             background-color: #1a202c;
             border-color: #1a202c;
@@ -288,13 +232,10 @@
         .mode-6 .q6-5 { background-color: var(--quad-5); }
         .mode-6 .q6-6 { background-color: var(--quad-6); }
 
-        .mode-4 .split-v::after,
-        .mode-6 .split-v::after {
+        .mode-4 .split-v::after, .mode-6 .split-v::after {
             content: '';
             position: absolute;
-            top: -2px;
-            bottom: -2px;
-            right: -3px;
+            top: -2px; bottom: -2px; right: -3px;
             width: 0;
             border-right: 2px dashed #009c44;
             pointer-events: none;
@@ -305,9 +246,7 @@
         .mode-4 .split-h-4::before {
             content: '';
             position: absolute;
-            left: -2px;
-            right: -2px;
-            bottom: -3px;
+            left: -2px; right: -2px; bottom: -3px;
             height: 0;
             border-bottom: 2px dashed #009c44;
             pointer-events: none;
@@ -316,135 +255,50 @@
         .mode-6 .split-h-6::before {
             content: '';
             position: absolute;
-            left: -2px;
-            right: -2px;
-            bottom: -3px;
+            left: -2px; right: -2px; bottom: -3px;
             height: 0;
             border-bottom: 2px dashed #d97706;
             pointer-events: none;
             z-index: 2;
         }
 
-        .quadrant-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            justify-content: center;
-            padding: 0 1rem 0.75rem;
-        }
-
-        .legend-pill {
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 999px;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-        }
-
-        .summary-panel {
-            background-color: #f4f1e6;
-            border-top: 1px dashed var(--mega-border);
-            padding: 0.9rem 1.2rem;
-        }
-
+        .quadrant-legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 0 1rem 0.75rem; }
+        .summary-panel { background-color: #f4f1e6; border-top: 1px dashed var(--mega-border); padding: 0.9rem 1.2rem; }
         .selected-pill {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background-color: var(--mega-green);
-            color: white;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
-            font-weight: 800;
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; border-radius: 50%;
+            background-color: var(--mega-green); color: white;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 800;
         }
 
-        .stat-box {
-            background-color: #f8faf9;
-            border: 1px solid var(--border-soft);
-            border-radius: 0.75rem;
-            padding: 0.6rem 0.75rem;
-        }
+        .stat-box { background-color: #f8faf9; border: 1px solid var(--border-soft); border-radius: 0.75rem; padding: 0.6rem 0.75rem; }
 
         .game-item {
-            border: 1px solid var(--border-soft);
-            border-radius: 0.85rem;
-            padding: 0.7rem 0.9rem;
-            background-color: #ffffff;
-            cursor: pointer;
-            transition: all 0.15s ease;
+            border: 1px solid var(--border-soft); border-radius: 0.85rem;
+            padding: 0.7rem 0.9rem; background-color: #ffffff; cursor: pointer; transition: all 0.15s ease;
         }
-
-        .game-item:hover {
-            border-color: var(--mega-green);
-            background-color: #f8fafc;
-        }
-
-        .game-item.active-game {
-            border-color: var(--mega-green);
-            background-color: #ecfdf5;
-            box-shadow: 0 0 0 2px rgba(0, 156, 68, 0.18);
-        }
+        .game-item:hover { border-color: var(--mega-green); background-color: #f8fafc; }
+        .game-item.active-game { border-color: var(--mega-green); background-color: #ecfdf5; box-shadow: 0 0 0 2px rgba(0, 156, 68, 0.18); }
 
         .mini-ball {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background-color: var(--mega-green);
-            color: #ffffff;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 800;
-            font-size: 0.74rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            width: 28px; height: 28px; border-radius: 50%;
+            background-color: var(--mega-green); color: #ffffff;
+            font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 0.74rem;
+            display: inline-flex; align-items: center; justify-content: center;
         }
+        .game-item.active-game .mini-ball { background-color: #1a202c; }
 
-        .game-item.active-game .mini-ball {
-            background-color: #1a202c;
-        }
+        .metric-chip { font-size: 0.68rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; background-color: #f1f5f9; color: #475569; white-space: nowrap; }
 
-        .metric-chip {
-            font-size: 0.68rem;
-            font-weight: 600;
-            padding: 2px 7px;
-            border-radius: 6px;
-            background-color: #f1f5f9;
-            color: #475569;
-            white-space: nowrap;
-        }
-
-        .sim-progress-card {
-            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-            border: 1px solid #cbd5e1;
-            border-radius: 0.85rem;
-            padding: 0.85rem 1rem;
-        }
-
-        .sim-progress-bar-track {
-            height: 14px;
-            border-radius: 999px;
-            background-color: #e2e8f0;
-            overflow: hidden;
-        }
-
+        .sim-progress-card { background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); border: 1px solid #cbd5e1; border-radius: 0.85rem; padding: 0.85rem 1rem; }
+        .sim-progress-bar-track { height: 14px; border-radius: 999px; background-color: #e2e8f0; overflow: hidden; }
         .sim-progress-bar-fill {
-            height: 100%;
-            width: 0%;
-            border-radius: 999px;
+            height: 100%; width: 0%; border-radius: 999px;
             background: linear-gradient(90deg, var(--mega-green) 0%, #16a34a 65%, var(--mega-yellow) 100%);
             transition: width 0.14s ease-out;
         }
 
-        #customToast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1080;
-            min-width: 280px;
-        }
+        #customToast { position: fixed; bottom: 20px; right: 20px; z-index: 1080; min-width: 280px; }
 
         @media (max-width: 576px) {
             :root { --ball-size: 29px; }
@@ -476,7 +330,7 @@
     <main class="container my-4">
         <div class="row g-4">
 
-            <!-- 1. ARRECADAÇÃO & CAPACIDADE DE APOSTAS (BASE R$ 6,00) -->
+            <!-- 1. ARRECADAÇÃO -->
             <div class="col-12 col-lg-6">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -489,7 +343,7 @@
                         <div class="display-6 fw-bold mb-2" style="color: var(--green-soft);" id="lblTotalArrecadado">R$ 0,00</div>
                         <div class="input-group input-group-sm mx-auto" style="max-width: 280px;">
                             <span class="input-group-text fw-bold bg-white">Valor Arrecadado R$</span>
-                            <input type="number" step="0.01" min="0" id="inputValorArrecadadoManual" class="form-control fw-bold text-center" value="0.00" placeholder="0.00">
+                            <input type="number" step="0.01" min="0" id="inputValorArrecadadoManual" class="form-control fw-bold text-center" value="0.00">
                         </div>
                     </div>
 
@@ -537,7 +391,7 @@
                 </div>
             </div>
 
-            <!-- 2. CONFIGURAR CHAVE PIX OFICIAL -->
+            <!-- 2. PIX -->
             <div class="col-12 col-lg-6">
                 <div class="admin-card">
                     <div class="card-header-custom">
@@ -576,14 +430,14 @@
                 </div>
             </div>
 
-            <!-- 3. ATUALIZAR BASE SORTEIOS (.XLSX / .CSV -> .JSON -> SUPABASE) -->
+            <!-- 3. BASE SORTEIOS -->
             <div class="col-12">
                 <div class="admin-card">
                     <div class="card-header-custom">
                         <span><i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>3. Atualizar Base Sorteios &amp; Calibrar Monte Carlo</span>
                     </div>
                     <p class="small" style="color: var(--muted-soft);">
-                        Selecione o arquivo <code>.xlsx</code> ou <code>.csv</code>. A coluna <code>Cidade / UF</code> será convertida nos vetores separados <code>ufs</code> (ex.: <code>["RN", "SP"]</code>) e <code>cidades_uf</code>, sendo salva em <strong>JSON</strong> no Supabase e calibrando automaticamente o gerador Monte Carlo abaixo.
+                        Selecione o arquivo <code>.xlsx</code> ou <code>.csv</code>. A coluna <code>Cidade / UF</code> será convertida em <code>ufs</code> e <code>cidades_uf</code> e calibrará o gerador Monte Carlo.
                     </p>
                     <input type="file" id="inputPlanilha" accept=".xlsx,.xls,.csv" class="form-control mb-3">
                     <div id="previewPlanilha" class="small fw-semibold mb-3" style="color: var(--green-soft);"></div>
@@ -594,31 +448,26 @@
                 </div>
             </div>
 
-            <!-- 4. GERADOR MONTE CARLO & VOLANTE INTERATIVO MEGA-SENA -->
+            <!-- 4. MONTE CARLO + VOLANTE + WHEELING -->
             <div class="col-12">
                 <div class="admin-card">
                     <div class="card-header-custom">
-                        <span><i class="bi bi-cpu-fill me-2"></i>4. Gerador Monte Carlo &amp; Volante Interativo Mega-Sena</span>
+                        <span><i class="bi bi-cpu-fill me-2"></i>4. Gerador Monte Carlo, Fechamento (Wheeling) &amp; Volante</span>
                         <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3 py-1 fw-semibold" id="datasetBadge">
                             Base Padrão: 3.095 Concursos
                         </span>
                     </div>
 
                     <div class="row g-4 align-items-start">
-                        <!-- LEFT SUB-COLUMN: Base Histórica Info + Molde Parameters -->
                         <div class="col-lg-6">
-                            <!-- Base Histórica (sincronizada com a Seção 3 / Supabase) -->
                             <div class="p-3 rounded-4 border bg-white mb-3">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="section-kicker"><i class="bi bi-database-check me-1"></i>Base Histórica Ativa (Seção 3 / Banco)</span>
+                                    <span class="section-kicker"><i class="bi bi-database-check me-1"></i>Base Histórica Ativa</span>
                                     <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" onclick="autoCalibrateFromHistory()">
                                         <i class="bi bi-magic me-1"></i>Calibrar Molde pela Base
                                     </button>
                                 </div>
-                                <div class="small text-muted mb-2">
-                                    Ao clicar em <strong>Executar Simulação Monte Carlo</strong>, o algoritmo utiliza automaticamente a base de sorteios gravada no banco e definida em <strong>"3. Atualizar Base Sorteios &amp; Calibrar Monte Carlo"</strong>.
-                                </div>
-                                <div class="row g-2 text-center" id="historySummaryGrid">
+                                <div class="row g-2 text-center">
                                     <div class="col-4">
                                         <div class="stat-box">
                                             <div class="text-muted" style="font-size: 0.66rem;">CONCURSOS</div>
@@ -644,7 +493,6 @@
                                 </div>
                             </div>
 
-                            <!-- Parâmetros do Filtro ("O Molde") -->
                             <div class="p-3 rounded-4 border bg-white">
                                 <div class="d-flex justify-content-between align-items-center mb-3">
                                     <span class="section-kicker"><i class="bi bi-sliders me-1"></i>Parâmetros do Filtro ("O Molde")</span>
@@ -654,7 +502,6 @@
                                 </div>
 
                                 <div class="row g-3">
-                                    <!-- Soma das Dezenas -->
                                     <div class="col-sm-6">
                                         <label class="form-label small fw-bold mb-1">Soma das Dezenas</label>
                                         <div class="input-group input-group-sm">
@@ -663,10 +510,8 @@
                                             <span class="input-group-text">Máx</span>
                                             <input type="number" id="sumMax" class="form-control" value="225" min="21" max="1100">
                                         </div>
-                                        <div class="form-text" style="font-size: 0.68rem;" id="sumHistHint">Histórico: 71,1% ficam entre 140 e 225</div>
                                     </div>
 
-                                    <!-- Equilíbrio Par / Ímpar -->
                                     <div class="col-sm-6">
                                         <label class="form-label small fw-bold mb-1">Equilíbrio Par / Ímpar</label>
                                         <div class="d-flex flex-wrap gap-2 pt-1">
@@ -683,10 +528,8 @@
                                                 <label class="form-check-label small fw-semibold" for="even2">2P/4I</label>
                                             </div>
                                         </div>
-                                        <div class="form-text" style="font-size: 0.68rem;" id="parityHistHint">Histórico: 79,2% nessas proporções</div>
                                     </div>
 
-                                    <!-- Números Primos -->
                                     <div class="col-sm-4">
                                         <label class="form-label small fw-bold mb-1">Números Primos</label>
                                         <div class="input-group input-group-sm">
@@ -694,10 +537,8 @@
                                             <span class="input-group-text">a</span>
                                             <input type="number" id="primeMax" class="form-control" value="3" min="0" max="17">
                                         </div>
-                                        <div class="form-text" style="font-size: 0.66rem;">17 primos no volante</div>
                                     </div>
 
-                                    <!-- Múltiplos de 3 -->
                                     <div class="col-sm-4">
                                         <label class="form-label small fw-bold mb-1">Máx. Múltiplos de 3</label>
                                         <select id="mult3Max" class="form-select form-select-sm">
@@ -705,15 +546,11 @@
                                             <option value="2" selected>Até 2 múltiplos</option>
                                             <option value="3">Até 3 múltiplos</option>
                                             <option value="4">Até 4 múltiplos</option>
-                                            <option value="5">Até 5 múltiplos</option>
                                             <option value="6">Até 6 múltiplos</option>
-                                            <option value="8">Até 8 múltiplos</option>
                                             <option value="10">Até 10 múltiplos</option>
                                         </select>
-                                        <div class="form-text" style="font-size: 0.66rem;">20 múltiplos no volante</div>
                                     </div>
 
-                                    <!-- Distribuição Espacial (Linhas) -->
                                     <div class="col-sm-4">
                                         <label class="form-label small fw-bold mb-1">Mín. Linhas Cobertas</label>
                                         <select id="minRows" class="form-select form-select-sm">
@@ -722,14 +559,13 @@
                                             <option value="5">5 ou 6 linhas</option>
                                             <option value="6">Todas as 6 linhas</option>
                                         </select>
-                                        <div class="form-text" style="font-size: 0.66rem;">De 6 linhas do volante</div>
                                     </div>
 
-                                    <!-- Mesclar Lote de Jogos (até 500 jogos combinando diferentes dezenas) -->
+                                    <!-- Lote Mesclado -->
                                     <div class="col-12">
                                         <div class="p-2 px-3 rounded-3" style="background: #f8faf9; border: 1px solid var(--border-soft);">
                                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
-                                                <span class="small fw-bold text-dark"><i class="bi bi-layers-fill text-success me-1"></i>Mesclar Quantidades por Dezena (máx. 500 jogos no total)</span>
+                                                <span class="small fw-bold text-dark"><i class="bi bi-layers-fill text-success me-1"></i>Mesclar Quantidades por Dezena (máx. 500 jogos)</span>
                                                 <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none text-danger fw-semibold" style="font-size: 0.7rem;" onclick="clearMixedBatch()">Limpar Lote</button>
                                             </div>
                                             <div class="row g-2 align-items-center mb-2">
@@ -750,12 +586,12 @@
                                                 </div>
                                             </div>
                                             <div id="mixedBatchList" class="d-flex flex-wrap gap-1 align-items-center" style="min-height: 24px;">
-                                                <span class="text-muted fst-italic" style="font-size: 0.7rem;">Nenhum lote mesclado adicionado — usando o campo "Jogos" (padrão 6 dezenas).</span>
+                                                <span class="text-muted fst-italic" style="font-size: 0.7rem;">Nenhum lote mesclado adicionado — usando o campo "Jogos".</span>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <!-- Configurações da Simulação Monte Carlo -->
+                                    <!-- Simulação -->
                                     <div class="col-sm-6">
                                         <label class="form-label small fw-bold mb-1">Simulações (até 1 Bi)</label>
                                         <div class="input-group input-group-sm mb-1">
@@ -765,7 +601,6 @@
                                                 <option value="10000000">10.000.000 (10 Mi)</option>
                                                 <option value="50000000" selected>50.000.000 (50 Mi)</option>
                                                 <option value="100000000">100.000.000 (100 Mi)</option>
-                                                <option value="250000000">250.000.000 (250 Mi)</option>
                                                 <option value="500000000">500.000.000 (500 Mi)</option>
                                                 <option value="1000000000">1.000.000.000 (1 Bi)</option>
                                                 <option value="custom">Personalizado...</option>
@@ -776,7 +611,6 @@
                                             <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size: 0.68rem;" data-sim="100000" onclick="selectSimulationVolume(100000)">100k</button>
                                             <button type="button" class="btn btn-outline-success btn-sm py-0 px-2 active fw-bold" style="font-size: 0.68rem;" data-sim="50000000" onclick="selectSimulationVolume(50000000)">50 Mi</button>
                                             <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size: 0.68rem;" data-sim="100000000" onclick="selectSimulationVolume(100000000)">100 Mi</button>
-                                            <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size: 0.68rem;" data-sim="500000000" onclick="selectSimulationVolume(500000000)">500 Mi</button>
                                             <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size: 0.68rem;" data-sim="1000000000" onclick="selectSimulationVolume(1000000000)">1 Bi</button>
                                         </div>
                                     </div>
@@ -789,53 +623,51 @@
                                     <div class="col-sm-4">
                                         <label class="form-label small fw-bold mb-1">Amostragem</label>
                                         <select id="samplingMode" class="form-select form-select-sm">
-                                            <option value="uniform" selected>Uniforme (Xorshift128+)</option>
+                                            <option value="uniform" selected>Uniforme (CSPRNG)</option>
                                             <option value="weighted">Ponderada (Banco)</option>
                                         </select>
                                     </div>
 
-                                    <!-- Volume Status Banner -->
                                     <div class="col-12">
                                         <div id="simVolumeStatusBanner" class="alert alert-success py-2 px-3 mb-0 d-flex flex-wrap justify-content-between align-items-center gap-2" style="font-size: 0.74rem;">
                                             <span id="simVolumeStatusText">
                                                 <i class="bi bi-check-circle-fill me-1"></i>
-                                                Volume selecionado: <strong>50.000.000</strong> simulações. Clique em <strong>Executar Simulação Monte Carlo</strong> para iniciar.
+                                                Volume selecionado: <strong>50.000.000</strong> simulações.
                                             </span>
-                                            <span class="badge bg-success text-white" id="simEngineModeBadge">Pronto</span>
+                                            <span class="badge bg-success text-white" id="simEngineModeBadge">Web Workers</span>
                                         </div>
                                     </div>
 
-                                    <!-- Variáveis Físicas, do Globo & Astronômicas (Entropia PRNG) -->
+                                    <!-- Entropia Física -->
                                     <div class="col-12">
                                         <div class="p-2 px-3 rounded-3" style="background: #f8faf9; border: 1px solid var(--border-soft);">
                                             <div class="form-check form-switch m-0">
                                                 <input class="form-check-input" type="checkbox" id="usePhysicsEntropy" onchange="togglePhysicsParamsPanel()">
                                                 <label class="form-check-label small fw-bold" for="usePhysicsEntropy">
-                                                    Incluir Variáveis Físicas, do Globo &amp; Astronômicas (Entropia no PRNG)
+                                                    Incluir Variáveis Físicas, do Globo &amp; Astronômicas (Entropia na Semente)
                                                 </label>
                                             </div>
                                             <div id="physicsParamsPanel" class="mt-2 pt-2 border-top d-none">
                                                 <div class="row g-2">
                                                     <div class="col-6 col-md-4">
                                                         <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Raio da Bola (mm)</label>
-                                                        <input type="number" step="0.5" min="10" max="60" id="physBallRadiusMm" class="form-control form-control-sm" value="27.5">
-                                                        <div class="form-text m-0" style="font-size: 0.62rem;">55 mm diâm. / 66 g massa</div>
+                                                        <input type="number" step="0.5" id="physBallRadiusMm" class="form-control form-control-sm" value="27.5">
                                                     </div>
                                                     <div class="col-6 col-md-4">
-                                                        <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Densidade do Ar (kg/m³)</label>
-                                                        <input type="number" step="0.005" min="0.5" max="2.5" id="physAirDensity" class="form-control form-control-sm" value="1.225">
+                                                        <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Densidade Ar (kg/m³)</label>
+                                                        <input type="number" step="0.005" id="physAirDensity" class="form-control form-control-sm" value="1.225">
                                                     </div>
                                                     <div class="col-6 col-md-4">
-                                                        <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Pressão no Globo (kPa)</label>
-                                                        <input type="number" step="0.1" min="50" max="150" id="physDrumPressureKpa" class="form-control form-control-sm" value="101.325">
+                                                        <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Pressão (kPa)</label>
+                                                        <input type="number" step="0.1" id="physDrumPressureKpa" class="form-control form-control-sm" value="101.325">
                                                     </div>
                                                     <div class="col-6 col-md-6">
-                                                        <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Impacto da Pá (restituição 0–1)</label>
-                                                        <input type="number" step="0.01" min="0.1" max="1.0" id="physPaddleRestitution" class="form-control form-control-sm" value="0.88">
+                                                        <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Restituição Pá (0–1)</label>
+                                                        <input type="number" step="0.01" id="physPaddleRestitution" class="form-control form-control-sm" value="0.88">
                                                     </div>
                                                     <div class="col-6 col-md-6">
-                                                        <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Velocidade da Pá (RPM)</label>
-                                                        <input type="number" step="1" min="1" max="300" id="physPaddleRpm" class="form-control form-control-sm" value="30">
+                                                        <label class="form-label mb-0 fw-semibold" style="font-size: 0.68rem;">Velocidade Pá (RPM)</label>
+                                                        <input type="number" step="1" id="physPaddleRpm" class="form-control form-control-sm" value="30">
                                                     </div>
                                                 </div>
                                             </div>
@@ -852,12 +684,12 @@
                                                 </label>
                                             </div>
                                             <span class="badge bg-dark-subtle text-dark rounded-pill" style="font-size: 0.68rem;" id="cpuThreadsBadge">
-                                                Multi-Thread Web Workers
+                                                Detectando núcleos...
                                             </span>
                                         </div>
                                     </div>
 
-                                    <!-- Action Buttons & Live Progress Bar -->
+                                    <!-- Botões & Progresso -->
                                     <div class="col-12">
                                         <div class="d-flex gap-2">
                                             <button type="button" id="runMonteCarloBtn" class="btn btn-success flex-grow-1 fw-bold py-2 rounded-3 shadow-sm" onclick="runMonteCarloSimulation()">
@@ -873,7 +705,7 @@
                                                 <span class="fw-bold text-dark small" id="simProgressLabel">Progresso da Simulação</span>
                                                 <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1" id="simProgressPercentBadge">0,0%</span>
                                             </div>
-                                            <div class="sim-progress-bar-track mb-2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="simProgressTrack">
+                                            <div class="sim-progress-bar-track mb-2">
                                                 <div id="simProgressBar" class="sim-progress-bar-fill"></div>
                                             </div>
                                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 text-muted" style="font-size: 0.72rem;">
@@ -887,24 +719,20 @@
                             </div>
                         </div>
 
-                        <!-- RIGHT SUB-COLUMN: Interactive Volante + Quadrant Slider -->
+                        <!-- VOLANTE + FECHAMENTO (WHEELING) -->
                         <div class="col-lg-6">
                             <div class="slider-wrapper">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="fw-bold text-uppercase small text-secondary" style="letter-spacing: 0.05em;">
-                                        Divisão do Volante
-                                    </span>
+                                    <span class="fw-bold text-uppercase small text-secondary" style="letter-spacing: 0.05em;">Divisão do Volante</span>
                                     <div class="d-flex align-items-center gap-2">
                                         <button type="button" id="heatmapToggleBtn" class="btn btn-outline-dark btn-sm rounded-pill py-0 px-2 d-none" style="font-size: 0.72rem;" onclick="toggleHeatmapMode()">
                                             <i class="bi bi-grid-3x3-gap-fill me-1"></i>Mapa de Cobertura
                                         </button>
-                                        <span id="currentModeBadge" class="badge bg-success rounded-pill px-3 py-1">
-                                            Padrão (60 Dezenas)
-                                        </span>
+                                        <span id="currentModeBadge" class="badge bg-success rounded-pill px-3 py-1">Padrão (60 Dezenas)</span>
                                     </div>
                                 </div>
 
-                                <input type="range" class="form-range" min="0" max="2" step="1" value="0" id="quadrantSlider" aria-label="Controle de Divisão em Quadrantes">
+                                <input type="range" class="form-range" min="0" max="2" step="1" value="0" id="quadrantSlider">
 
                                 <div class="d-flex justify-content-between slider-labels mt-1">
                                     <span id="label-0" class="active" onclick="setSliderMode(0)">Padrão (60)</span>
@@ -960,14 +788,52 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <!-- FECHAMENTO (WHEELING) -->
+                            <div class="p-3 rounded-4 border bg-white">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="section-kicker"><i class="bi bi-diagram-3-fill me-1"></i>Fechamento Matemático (Wheeling)</span>
+                                    <span class="badge bg-light text-dark border" id="wheelSummaryBadge">Selecione 7–20 dez.</span>
+                                </div>
+
+                                <div class="row g-2 mb-2">
+                                    <div class="col-sm-4">
+                                        <label class="form-label small fw-bold mb-1">Garantia</label>
+                                        <select id="wheelGuarantee" class="form-select form-select-sm" onchange="updateWheelingEstimate()">
+                                            <option value="4" selected>Quadra (4)</option>
+                                            <option value="5">Quina (5)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label class="form-label small fw-bold mb-1">Se acertar</label>
+                                        <select id="wheelCondition" class="form-select form-select-sm" onchange="updateWheelingEstimate()">
+                                            <option value="4">4 no volante</option>
+                                            <option value="5" selected>5 no volante</option>
+                                            <option value="6">6 no volante</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label class="form-label small fw-bold mb-1">Teto de Jogos</label>
+                                        <input type="number" id="wheelMaxGames" class="form-control form-control-sm" value="120" min="1" max="500" onchange="updateWheelingEstimate()">
+                                    </div>
+                                </div>
+
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted mb-2" id="wheelEstimateText">
+                                    <span>Marque ao menos 7 dezenas no volante para calcular cobertura.</span>
+                                </div>
+
+                                <button type="button" id="btnGenerateWheeling" class="btn btn-soft-gold w-100 fw-bold" onclick="generateWheelingClosure()">
+                                    <i class="bi bi-intersect me-1"></i>Gerar Fechamento do Volante
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- RESULTADOS DA SIMULAÇÃO -->
+                    <!-- RESULTADOS -->
                     <div id="resultsSection" class="mt-4 pt-3 border-top d-none">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <div>
-                                <span class="section-kicker"><i class="bi bi-bar-chart-steps me-1"></i>Resultado da Simulação &amp; Seleção por Cobertura</span>
+                                <span class="section-kicker"><i class="bi bi-bar-chart-steps me-1"></i>Resultado da Simulação / Fechamento</span>
                                 <h3 class="h5 fw-bold mb-0">Cartela Otimizada (Prévia na tela • Exportação Completa no .xlsx)</h3>
                             </div>
                             <div class="d-flex flex-wrap gap-2">
@@ -1028,61 +894,64 @@
         </div>
     </main>
 
-    <!-- Non-blocking Toast -->
-    <div id="customToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+    <div id="customToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow" role="alert">
         <div class="d-flex">
             <div class="toast-body fw-medium" id="toastMessage">Mensagem do sistema.</div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // =========================================================================
-        // 1. SUPABASE ADMIN AUTH & INITIALIZATION (NULL-SAFE FOR PREVIEW)
-        // =========================================================================
         let sb = null;
-        let adminUser = sessionStorage.getItem('mega_admin_user') || 'Preview';
-        let adminToken = sessionStorage.getItem('mega_admin_token') || '';
+        const adminUser = sessionStorage.getItem('mega_admin_user') || 'Preview';
+        const adminToken = sessionStorage.getItem('mega_admin_token') || '';
 
         if (window.supabase && typeof SUPABASE_CONFIG !== 'undefined' && SUPABASE_CONFIG.URL && SUPABASE_CONFIG.ANON_KEY) {
             sb = window.supabase.createClient(SUPABASE_CONFIG.URL, SUPABASE_CONFIG.ANON_KEY);
         }
 
-        const lblAdminUserEl = document.getElementById('lblAdminUser');
-        if (lblAdminUserEl) lblAdminUserEl.textContent = adminUser;
-
-        const btnLogout = document.getElementById('btnLogout');
-        if (btnLogout) {
-            btnLogout.addEventListener('click', () => {
-                sessionStorage.removeItem('mega_admin_user');
-                sessionStorage.removeItem('mega_admin_token');
-                window.location.href = 'login.html';
-            });
-        }
+        document.getElementById('lblAdminUser').textContent = adminUser;
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            sessionStorage.removeItem('mega_admin_user');
+            sessionStorage.removeItem('mega_admin_token');
+            window.location.href = 'login.html';
+        });
 
         const PRECOS_DEZENA = {
             6: 6, 7: 42, 8: 168, 9: 504, 10: 1260, 11: 2772, 12: 5544,
             13: 10296, 14: 18018, 15: 30030, 16: 48048, 17: 74256,
             18: 111384, 19: 162792, 20: 232560
         };
-
         const UFS_BRASIL_REGEX = /\b(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|TO)\b/g;
+        const PRIMES_SET = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]);
+        const DEFAULT_HIST_COUNTS = [
+            0,
+            292, 300, 279, 319, 328, 305, 283, 302, 289, 349,
+            317, 289, 308, 294, 274, 314, 315, 287, 294, 294,
+            259, 271, 315, 301, 300, 257, 316, 312, 304, 323,
+            282, 319, 323, 326, 318, 309, 326, 326, 293, 286,
+            312, 323, 316, 323, 297, 316, 291, 286, 308, 298,
+            307, 307, 342, 318, 267, 321, 292, 293, 294, 293
+        ];
 
         let totalArrecadadoGlobal = 0;
         let listaChavesPixGlobal = [];
         let chavePixSelecionadaId = null;
         let jsonPlanilhaConvertido = null;
-
+        let mixedBatchItems = [];
         let toastInstance = null;
+
+        let historicalData = {
+            totalDraws: 3095, lastContest: 3095, lastDate: '06/12/2026',
+            meanSum: 183.03, p15Sum: 145, p85Sum: 221,
+            counts: [...DEFAULT_HIST_COUNTS], exactCombos: new Set(), draws: []
+        };
+
         function showMessage(msg) {
             const toastEl = document.getElementById('customToast');
-            const msgEl = document.getElementById('toastMessage');
-            if (!toastEl || !msgEl) return;
-            msgEl.textContent = msg;
-            if (!toastInstance) {
-                toastInstance = new bootstrap.Toast(toastEl, { delay: 3000 });
-            }
+            document.getElementById('toastMessage').textContent = msg;
+            if (!toastInstance) toastInstance = new bootstrap.Toast(toastEl, { delay: 3000 });
             toastInstance.show();
         }
 
@@ -1090,129 +959,81 @@
             return Number(valor || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
 
-        // =========================================================================
-        // 2. ARRECADAÇÃO & CAPACIDADE DE APOSTAS
-        // =========================================================================
+        // 1. ARRECADAÇÃO
         function atualizarSimuladorApostas() {
-            const selectEl = document.getElementById('selectDezenasArrecadacao');
-            const dez = selectEl ? parseInt(selectEl.value, 10) : 6;
+            const dez = parseInt(document.getElementById('selectDezenasArrecadacao').value, 10) || 6;
             const preco = PRECOS_DEZENA[dez] || 6;
-            const qtdJogos = Math.floor(totalArrecadadoGlobal / preco);
-            const resto = totalArrecadadoGlobal % preco;
-            const lblArrec = document.getElementById('lblTotalArrecadado');
-            const lblJogos = document.getElementById('lblJogosPossiveis');
-            const lblResto = document.getElementById('lblSaldoRestante');
-            if (lblArrec) lblArrec.textContent = formatarMoedaBRL(totalArrecadadoGlobal);
-            if (lblJogos) lblJogos.textContent = qtdJogos.toLocaleString('pt-BR');
-            if (lblResto) lblResto.textContent = formatarMoedaBRL(resto);
+            document.getElementById('lblTotalArrecadado').textContent = formatarMoedaBRL(totalArrecadadoGlobal);
+            document.getElementById('lblJogosPossiveis').textContent = Math.floor(totalArrecadadoGlobal / preco).toLocaleString('pt-BR');
+            document.getElementById('lblSaldoRestante').textContent = formatarMoedaBRL(totalArrecadadoGlobal % preco);
         }
 
         function aplicarModalidadeNoGerador(dezenas, qtdJogos) {
             const qtdClamped = Math.min(500, Math.max(1, qtdJogos));
-            const gamesInput = document.getElementById('gamesToGenerate');
-            if (gamesInput) gamesInput.value = String(qtdClamped);
-
-            const mixQty = document.getElementById('mixItemQty');
-            const mixDez = document.getElementById('mixItemDozens');
-            if (mixQty) mixQty.value = String(qtdClamped);
-            if (mixDez) mixDez.value = String(dezenas);
-
-            const listEl = document.getElementById('mixedBatchList');
-            if (listEl) listEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            showMessage(`Gerador configurado para ${qtdClamped} jogo(s) de ${dezenas} dezenas!`);
+            document.getElementById('gamesToGenerate').value = String(qtdClamped);
+            document.getElementById('mixItemQty').value = String(qtdClamped);
+            document.getElementById('mixItemDozens').value = String(dezenas);
+            document.getElementById('mixedBatchList').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showMessage(`Gerador ajustado para ${qtdClamped} jogo(s) de ${dezenas} dezenas.`);
         }
 
-        const inputManualArrec = document.getElementById('inputValorArrecadadoManual');
-        if (inputManualArrec) {
-            inputManualArrec.addEventListener('input', () => {
-                const v = parseFloat(inputManualArrec.value);
-                totalArrecadadoGlobal = Number.isFinite(v) && v >= 0 ? v : 0;
-                atualizarSimuladorApostas();
-            });
-        }
+        document.getElementById('inputValorArrecadadoManual').addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            totalArrecadadoGlobal = Number.isFinite(v) && v >= 0 ? v : 0;
+            atualizarSimuladorApostas();
+        });
+        document.getElementById('selectDezenasArrecadacao').addEventListener('change', atualizarSimuladorApostas);
 
-        const selectDezArrec = document.getElementById('selectDezenasArrecadacao');
-        if (selectDezArrec) {
-            selectDezArrec.addEventListener('change', atualizarSimuladorApostas);
-        }
-
-        const btnMostrarTipos = document.getElementById('btnMostrarTiposJogos');
-        if (btnMostrarTipos) {
-            btnMostrarTipos.addEventListener('click', () => {
-                const container = document.getElementById('listaTiposJogosPossiveis');
-                if (!container) return;
-                container.classList.remove('d-none');
-
-                const valor = totalArrecadadoGlobal;
-                if (valor < 6) {
-                    container.innerHTML = '<div class="small text-danger fw-semibold p-2">Informe pelo menos R$ 6,00 para simular tipos de jogos.</div>';
-                    return;
-                }
-
-                const rows = [];
-                for (let d = 6; d <= 20; d++) {
-                    const preco = PRECOS_DEZENA[d];
-                    if (valor >= preco) {
-                        const qtd = Math.floor(valor / preco);
-                        const troco = valor % preco;
-                        rows.push(`
-                            <div class="d-flex justify-content-between align-items-center py-1 px-2 border-bottom small">
-                                <div>
-                                    <strong>${d} dezenas</strong>
-                                    <span class="text-muted">(${formatarMoedaBRL(preco)} / un.)</span>
-                                    <div style="font-size: 0.72rem;" class="text-success fw-semibold">${qtd.toLocaleString('pt-BR')} jogo(s) • Troco: ${formatarMoedaBRL(troco)}</div>
-                                </div>
-                                <button type="button" class="btn btn-outline-success btn-sm py-0 px-2 fw-bold" onclick="aplicarModalidadeNoGerador(${d}, ${qtd})">Simular</button>
+        document.getElementById('btnMostrarTiposJogos').addEventListener('click', () => {
+            const container = document.getElementById('listaTiposJogosPossiveis');
+            container.classList.remove('d-none');
+            if (totalArrecadadoGlobal < 6) {
+                container.innerHTML = '<div class="small text-danger fw-semibold p-2">Informe pelo menos R$ 6,00.</div>';
+                return;
+            }
+            const rows = [];
+            for (let d = 6; d <= 20; d++) {
+                const preco = PRECOS_DEZENA[d];
+                if (totalArrecadadoGlobal >= preco) {
+                    const qtd = Math.floor(totalArrecadadoGlobal / preco);
+                    const troco = totalArrecadadoGlobal % preco;
+                    rows.push(`
+                        <div class="d-flex justify-content-between align-items-center py-1 px-2 border-bottom small">
+                            <div>
+                                <strong>${d} dezenas</strong> <span class="text-muted">(${formatarMoedaBRL(preco)})</span>
+                                <div style="font-size:0.72rem;" class="text-success fw-semibold">${qtd.toLocaleString('pt-BR')} jogo(s) • Troco: ${formatarMoedaBRL(troco)}</div>
                             </div>
-                        `);
-                    }
+                            <button type="button" class="btn btn-outline-success btn-sm py-0 px-2 fw-bold" onclick="aplicarModalidadeNoGerador(${d}, ${qtd})">Simular</button>
+                        </div>
+                    `);
                 }
-                container.innerHTML = rows.join('');
-            });
-        }
+            }
+            container.innerHTML = rows.join('');
+        });
 
-        // =========================================================================
-        // 3. PIX CONFIGURATION
-        // =========================================================================
+        // 2. PIX
         function renderizarListaChavesPix() {
             const container = document.getElementById('listaChavesPix');
             const btnVisivel = document.getElementById('btnTornarVisivelPix');
             const badgeAtivo = document.getElementById('badgePixAtivo');
-            if (!container || !btnVisivel || !badgeAtivo) return;
-
             const ativa = listaChavesPixGlobal.find(k => k.visivel === true);
-            badgeAtivo.textContent = ativa
-                ? `Ativa: ${ativa.chave_pix} (${formatarMoedaBRL(ativa.valor_pix)})`
-                : 'Sem PIX visível';
-
+            badgeAtivo.textContent = ativa ? `Ativa: ${ativa.chave_pix} (${formatarMoedaBRL(ativa.valor_pix)})` : 'Sem PIX visível';
             if (!listaChavesPixGlobal.length) {
-                container.innerHTML = '<p class="small" style="color: var(--muted-soft);">Nenhuma chave PIX cadastrada.</p>';
+                container.innerHTML = '<p class="small" style="color:var(--muted-soft);">Nenhuma chave PIX cadastrada.</p>';
                 btnVisivel.disabled = true;
                 return;
             }
-
             if (!chavePixSelecionadaId && ativa) chavePixSelecionadaId = ativa.id;
             btnVisivel.disabled = !chavePixSelecionadaId;
-
-            container.innerHTML = listaChavesPixGlobal.map(item => {
-                const isSelected = Number(item.id) === Number(chavePixSelecionadaId);
-                return `
-                    <div class="pix-item d-flex justify-content-between align-items-center ${isSelected ? 'selected' : ''}" data-pix-id="${item.id}">
-                        <div class="text-truncate me-2">
-                            <div class="fw-bold small text-truncate">${item.chave_pix}</div>
-                            <div style="font-size: 0.74rem; color: var(--amber-soft); font-weight: 700;">
-                                Valor: ${formatarMoedaBRL(item.valor_pix)} • ID #${item.id}
-                            </div>
-                        </div>
-                        <div>
-                            ${item.visivel
-                                ? '<span class="badge bg-success"><i class="bi bi-eye-fill me-1"></i>Visível</span>'
-                                : '<span class="badge bg-secondary">Oculta</span>'}
-                        </div>
+            container.innerHTML = listaChavesPixGlobal.map(item => `
+                <div class="pix-item d-flex justify-content-between align-items-center ${Number(item.id) === Number(chavePixSelecionadaId) ? 'selected' : ''}" data-pix-id="${item.id}">
+                    <div class="text-truncate me-2">
+                        <div class="fw-bold small text-truncate">${item.chave_pix}</div>
+                        <div style="font-size:0.74rem;color:var(--amber-soft);font-weight:700;">Valor: ${formatarMoedaBRL(item.valor_pix)} • ID #${item.id}</div>
                     </div>
-                `;
-            }).join('');
-
+                    ${item.visivel ? '<span class="badge bg-success">Visível</span>' : '<span class="badge bg-secondary">Oculta</span>'}
+                </div>
+            `).join('');
             container.querySelectorAll('.pix-item').forEach(el => {
                 el.addEventListener('click', () => {
                     chavePixSelecionadaId = Number(el.dataset.pixId);
@@ -1228,115 +1049,41 @@
 
         async function carregarChavesPix() {
             if (!sb || !adminToken) return;
-            const { data, error } = await sb.rpc('admin_listar_chaves_pix', {
-                p_usuario: adminUser,
-                p_token: adminToken
-            });
-            if (!error && Array.isArray(data)) {
-                listaChavesPixGlobal = data;
-                renderizarListaChavesPix();
-            }
+            const { data, error } = await sb.rpc('admin_listar_chaves_pix', { p_usuario: adminUser, p_token: adminToken });
+            if (!error && Array.isArray(data)) { listaChavesPixGlobal = data; renderizarListaChavesPix(); }
         }
 
-        const formConfigPix = document.getElementById('formConfigPix');
-        if (formConfigPix) {
-            formConfigPix.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                if (!sb) return;
-                const msg = document.getElementById('msgPix');
-                const chave = document.getElementById('adminChavePix').value.trim();
-                const valor = parseFloat(document.getElementById('adminValorPix').value);
-                if (!chave || isNaN(valor) || valor <= 0) return;
+        document.getElementById('formConfigPix').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!sb) return;
+            const chave = document.getElementById('adminChavePix').value.trim();
+            const valor = parseFloat(document.getElementById('adminValorPix').value);
+            const { data: novoId, error } = await sb.rpc('admin_salvar_chave_pix', { p_usuario: adminUser, p_token: adminToken, p_chave: chave, p_valor: valor });
+            document.getElementById('msgPix').innerHTML = error ? `<span class="text-danger">${error.message}</span>` : '<span class="text-success fw-bold">✓ Salvo!</span>';
+            if (!error) { chavePixSelecionadaId = Number(novoId); await carregarChavesPix(); }
+        });
 
-                const { data: novoId, error } = await sb.rpc('admin_salvar_chave_pix', {
-                    p_usuario: adminUser,
-                    p_token: adminToken,
-                    p_chave: chave,
-                    p_valor: valor
-                });
-
-                if (error) {
-                    msg.innerHTML = `<span class="text-danger">Erro ao salvar: ${error.message}</span>`;
-                } else {
-                    chavePixSelecionadaId = Number(novoId);
-                    msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX salva!</span>`;
-                    await carregarChavesPix();
-                }
-            });
-        }
-
-        const btnTornarVisivelPix = document.getElementById('btnTornarVisivelPix');
-        if (btnTornarVisivelPix) {
-            btnTornarVisivelPix.addEventListener('click', async () => {
-                if (!sb || !chavePixSelecionadaId) return;
-                const msg = document.getElementById('msgPix');
-                const { error } = await sb.rpc('admin_tornar_pix_visivel', {
-                    p_usuario: adminUser,
-                    p_token: adminToken,
-                    p_id: chavePixSelecionadaId
-                });
-                if (error) {
-                    msg.innerHTML = `<span class="text-danger">Erro ao ativar PIX: ${error.message}</span>`;
-                } else {
-                    msg.innerHTML = `<span class="text-success fw-bold">✓ Chave PIX visível na index.html!</span>`;
-                    await carregarChavesPix();
-                }
-            });
-        }
+        document.getElementById('btnTornarVisivelPix').addEventListener('click', async () => {
+            if (!sb || !chavePixSelecionadaId) return;
+            const { error } = await sb.rpc('admin_tornar_pix_visivel', { p_usuario: adminUser, p_token: adminToken, p_id: chavePixSelecionadaId });
+            document.getElementById('msgPix').innerHTML = error ? `<span class="text-danger">${error.message}</span>` : '<span class="text-success fw-bold">✓ Visível!</span>';
+            if (!error) await carregarChavesPix();
+        });
 
         async function carregarResumoArrecadacao() {
             if (!sb || !adminToken) return;
-            const { data, error } = await sb.rpc('admin_listar_comprovantes', {
-                p_usuario: adminUser,
-                p_token: adminToken
-            });
+            const { data, error } = await sb.rpc('admin_listar_comprovantes', { p_usuario: adminUser, p_token: adminToken });
             if (error) return;
             const comprovantes = data || [];
             totalArrecadadoGlobal = comprovantes.reduce((acc, item) => acc + Number(item.valor || 0), 0);
-            const badge = document.getElementById('qtdComprovantesBadge');
-            if (badge) badge.textContent = `${comprovantes.length} recibos`;
-            if (inputManualArrec) inputManualArrec.value = totalArrecadadoGlobal.toFixed(2);
+            document.getElementById('qtdComprovantesBadge').textContent = `${comprovantes.length} recibos`;
+            document.getElementById('inputValorArrecadadoManual').value = totalArrecadadoGlobal.toFixed(2);
             atualizarSimuladorApostas();
         }
 
-        // =========================================================================
-        // 4. EXCEL/CSV -> JSON -> SUPABASE & HISTORICAL DATA SYNC
-        // =========================================================================
-        function desmembrarCidadesUF(valorBruto) {
-            if (!valorBruto) return [];
-            const texto = String(valorBruto).trim();
-            if (!texto) return [];
-            return texto.split(/;|\r?\n|\s+\|\s+/).map(p => p.trim()).filter(Boolean);
-        }
-
-        function extrairVetorUFs(valorBruto) {
-            if (!valorBruto) return [];
-            const matches = String(valorBruto).toUpperCase().match(UFS_BRASIL_REGEX) || [];
-            return [...new Set(matches)];
-        }
-
-        const PRIMES_SET = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]);
-        const DEFAULT_HIST_COUNTS = [
-            0,
-            292, 300, 279, 319, 328, 305, 283, 302, 289, 349,
-            317, 289, 308, 294, 274, 314, 315, 287, 294, 294,
-            259, 271, 315, 301, 300, 257, 316, 312, 304, 323,
-            282, 319, 323, 326, 318, 309, 326, 326, 293, 286,
-            312, 323, 316, 323, 297, 316, 291, 286, 308, 298,
-            307, 307, 342, 318, 267, 321, 292, 293, 294, 293
-        ];
-
-        let historicalData = {
-            totalDraws: 3095,
-            lastContest: 3095,
-            lastDate: '06/12/2026',
-            meanSum: 183.03,
-            p15Sum: 145,
-            p85Sum: 221,
-            counts: [...DEFAULT_HIST_COUNTS],
-            exactCombos: new Set(),
-            draws: []
-        };
+        // 3. BASE HISTÓRICA
+        function desmembrarCidadesUF(v) { return v ? String(v).trim().split(/;|\r?\n|\s+\|\s+/).map(p => p.trim()).filter(Boolean) : []; }
+        function extrairVetorUFs(v) { return v ? [...new Set(String(v).toUpperCase().match(UFS_BRASIL_REGEX) || [])] : []; }
 
         function atualizarBaseHistoricaDeSorteios(sorteios, origemLabel) {
             if (!Array.isArray(sorteios) || !sorteios.length) return;
@@ -1344,13 +1091,10 @@
             const exactCombos = new Set();
             const draws = [];
             const sums = [];
-            let lastContest = 0;
-            let lastDate = '';
+            let lastContest = 0, lastDate = '';
 
             sorteios.forEach(s => {
-                const nums = [s.Bola1, s.Bola2, s.Bola3, s.Bola4, s.Bola5, s.Bola6]
-                    .map(b => parseInt(b, 10))
-                    .filter(n => n >= 1 && n <= 60);
+                const nums = [s.Bola1, s.Bola2, s.Bola3, s.Bola4, s.Bola5, s.Bola6].map(b => parseInt(b, 10)).filter(n => n >= 1 && n <= 60);
                 if (nums.length === 6 && new Set(nums).size === 6) {
                     nums.sort((a, b) => a - b);
                     draws.push(nums);
@@ -1359,29 +1103,19 @@
                     nums.forEach(n => { counts[n]++; sum += n; });
                     sums.push(sum);
                     const c = parseInt(s.Concurso, 10);
-                    if (Number.isFinite(c) && c >= lastContest) {
-                        lastContest = c;
-                        lastDate = String(s['Data do Sorteio'] || '').trim();
-                    }
+                    if (Number.isFinite(c) && c >= lastContest) { lastContest = c; lastDate = String(s['Data do Sorteio'] || '').trim(); }
                 }
             });
-
-            if (draws.length === 0) return;
+            if (!draws.length) return;
             sums.sort((a, b) => a - b);
             historicalData = {
-                totalDraws: draws.length,
-                lastContest: lastContest || draws.length,
-                lastDate: lastDate || 'Atualizado',
+                totalDraws: draws.length, lastContest: lastContest || draws.length, lastDate: lastDate || 'Atualizado',
                 meanSum: sums.reduce((a, b) => a + b, 0) / sums.length,
                 p15Sum: sums[Math.floor(sums.length * 0.15)] || 140,
                 p85Sum: sums[Math.floor(sums.length * 0.85)] || 225,
-                counts,
-                exactCombos,
-                draws
+                counts, exactCombos, draws
             };
-
-            const badge = document.getElementById('datasetBadge');
-            if (badge) badge.textContent = `${origemLabel}: ${draws.length.toLocaleString('pt-BR')} Concursos`;
+            document.getElementById('datasetBadge').textContent = `${origemLabel}: ${draws.length.toLocaleString('pt-BR')} Concursos`;
             refreshHistoricalSummaryUI();
         }
 
@@ -1389,239 +1123,136 @@
             if (!sb) return;
             try {
                 const { data } = await sb.from('Config_Sorteios').select('Sorteios').eq('id', 1).single();
-                if (Array.isArray(data?.Sorteios) && data.Sorteios.length) {
-                    atualizarBaseHistoricaDeSorteios(data.Sorteios, 'Banco (Seção 3)');
-                }
+                if (Array.isArray(data?.Sorteios) && data.Sorteios.length) atualizarBaseHistoricaDeSorteios(data.Sorteios, 'Banco (Seção 3)');
             } catch (_) {}
         }
 
-        const inputPlanilha = document.getElementById('inputPlanilha');
-        if (inputPlanilha) {
-            inputPlanilha.addEventListener('change', async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-                const arrayBuffer = await file.arrayBuffer();
-                const workbook = XLSX.read(arrayBuffer, { type: 'array', cellDates: true });
-                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-                const rawJson = XLSX.utils.sheet_to_json(firstSheet, { defval: null });
-
-                let totalMultiplosEstados = 0;
-                jsonPlanilhaConvertido = rawJson.map(row => {
-                    const novo = { ...row };
-                    if (novo['Data do Sorteio'] instanceof Date) {
-                        novo['Data do Sorteio'] = novo['Data do Sorteio'].toLocaleDateString('pt-BR');
-                    }
-                    const cidadeRaw = novo['Cidade / UF'] ?? novo['Cidade/uf'] ?? novo['Cidade/UF'] ?? novo['UF'] ?? '';
-                    const vetorCidadesUf = desmembrarCidadesUF(cidadeRaw);
-                    const vetorUfsLimpo = extrairVetorUFs(cidadeRaw);
-                    if (vetorUfsLimpo.length > 1) totalMultiplosEstados++;
-                    novo['cidades_uf'] = vetorCidadesUf;
-                    novo['ufs'] = vetorUfsLimpo;
-                    return novo;
-                });
-
-                atualizarBaseHistoricaDeSorteios(jsonPlanilhaConvertido, 'Planilha');
-                document.getElementById('previewPlanilha').textContent =
-                    `Pronto: ${jsonPlanilhaConvertido.length} sorteios convertidos em JSON (${totalMultiplosEstados} com múltiplos estados em "ufs").`;
-                document.getElementById('btnSalvarSorteios').disabled = false;
+        document.getElementById('inputPlanilha').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+            const rawJson = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: null });
+            let multi = 0;
+            jsonPlanilhaConvertido = rawJson.map(row => {
+                const novo = { ...row };
+                if (novo['Data do Sorteio'] instanceof Date) novo['Data do Sorteio'] = novo['Data do Sorteio'].toLocaleDateString('pt-BR');
+                const cidadeRaw = novo['Cidade / UF'] ?? novo['UF'] ?? '';
+                novo['cidades_uf'] = desmembrarCidadesUF(cidadeRaw);
+                novo['ufs'] = extrairVetorUFs(cidadeRaw);
+                if (novo['ufs'].length > 1) multi++;
+                return novo;
             });
-        }
+            atualizarBaseHistoricaDeSorteios(jsonPlanilhaConvertido, 'Planilha');
+            document.getElementById('previewPlanilha').textContent = `Pronto: ${jsonPlanilhaConvertido.length} sorteios (${multi} com múltiplos estados).`;
+            document.getElementById('btnSalvarSorteios').disabled = false;
+        });
 
-        const btnSalvarSorteios = document.getElementById('btnSalvarSorteios');
-        if (btnSalvarSorteios) {
-            btnSalvarSorteios.addEventListener('click', async () => {
-                if (!jsonPlanilhaConvertido || !sb) return;
-                const msg = document.getElementById('msgPlanilha');
-                btnSalvarSorteios.disabled = true;
-                btnSalvarSorteios.textContent = 'Salvando JSON no Supabase...';
-                const jsonPayload = JSON.parse(JSON.stringify(jsonPlanilhaConvertido));
-                const { error } = await sb.rpc('admin_salvar_sorteios', {
-                    p_usuario: adminUser,
-                    p_token: adminToken,
-                    p_json: jsonPayload
-                });
-                if (error) {
-                    msg.innerHTML = `<span class="text-danger">Erro ao salvar JSON: ${error.message}</span>`;
-                } else {
-                    msg.innerHTML = `<span class="text-success fw-bold">✓ JSON salvo com sucesso (${jsonPayload.length} registros)!</span>`;
-                }
-                btnSalvarSorteios.disabled = false;
-                btnSalvarSorteios.innerHTML = '<i class="bi bi-database-fill-up me-2"></i>Converter para JSON e Salvar no Banco';
-            });
-        }
+        document.getElementById('btnSalvarSorteios').addEventListener('click', async () => {
+            if (!jsonPlanilhaConvertido || !sb) return;
+            const btn = document.getElementById('btnSalvarSorteios');
+            btn.disabled = true;
+            const { error } = await sb.rpc('admin_salvar_sorteios', { p_usuario: adminUser, p_token: adminToken, p_json: jsonPlanilhaConvertido });
+            document.getElementById('msgPlanilha').innerHTML = error ? `<span class="text-danger">${error.message}</span>` : '<span class="text-success fw-bold">✓ JSON salvo!</span>';
+            btn.disabled = false;
+        });
 
-        // =========================================================================
-        // 5. MIXED BATCH BUILDER (UP TO 500 GAMES) & PHYSICS ENTROPY
-        // =========================================================================
-        let mixedBatchItems = [];
-
+        // 4. LOTE MESCLADO & ENTROPIA
         function addMixedBatchItem() {
-            const qtyEl = document.getElementById('mixItemQty');
-            const dozEl = document.getElementById('mixItemDozens');
-            const qty = Math.min(500, Math.max(1, parseInt(qtyEl?.value, 10) || 1));
-            const dozens = Math.min(20, Math.max(6, parseInt(dozEl?.value, 10) || 6));
-
-            const currentTotal = mixedBatchItems.reduce((acc, it) => acc + it.qty, 0);
-            if (currentTotal + qty > 500) {
-                showMessage(`O limite total do lote mesclado é 500 jogos (atualmente ${currentTotal}).`);
-                return;
-            }
-
-            const existing = mixedBatchItems.find(it => it.dozens === dozens);
+            const qty = Math.min(500, Math.max(1, parseInt(document.getElementById('mixItemQty').value, 10) || 1));
+            const dozens = Math.min(20, Math.max(6, parseInt(document.getElementById('mixItemDozens').value, 10) || 6));
+            const current = mixedBatchItems.reduce((a, b) => a + b.qty, 0);
+            if (current + qty > 500) { showMessage(`Limite total de 500 jogos (atual: ${current}).`); return; }
+            const existing = mixedBatchItems.find(i => i.dozens === dozens);
             if (existing) existing.qty += qty;
             else mixedBatchItems.push({ dozens, qty });
-
             mixedBatchItems.sort((a, b) => a.dozens - b.dozens);
             renderMixedBatchList();
-            const newTotal = mixedBatchItems.reduce((acc, it) => acc + it.qty, 0);
-            const gInput = document.getElementById('gamesToGenerate');
-            if (gInput) gInput.value = String(newTotal);
-            showMessage(`Adicionado: ${qty}× ${dozens} dezenas (Total do lote: ${newTotal} jogos).`);
+            document.getElementById('gamesToGenerate').value = String(mixedBatchItems.reduce((a, b) => a + b.qty, 0));
         }
 
-        function removeMixedBatchItem(dozens) {
-            mixedBatchItems = mixedBatchItems.filter(it => it.dozens !== dozens);
-            renderMixedBatchList();
-        }
-
-        function clearMixedBatch() {
-            mixedBatchItems = [];
-            renderMixedBatchList();
-        }
+        function removeMixedBatchItem(dozens) { mixedBatchItems = mixedBatchItems.filter(i => i.dozens !== dozens); renderMixedBatchList(); }
+        function clearMixedBatch() { mixedBatchItems = []; renderMixedBatchList(); }
 
         function renderMixedBatchList() {
-            const listEl = document.getElementById('mixedBatchList');
-            if (!listEl) return;
-            if (mixedBatchItems.length === 0) {
-                listEl.innerHTML = '<span class="text-muted fst-italic" style="font-size: 0.7rem;">Nenhum lote mesclado adicionado — usando o campo "Jogos" (padrão 6 dezenas).</span>';
+            const el = document.getElementById('mixedBatchList');
+            if (!mixedBatchItems.length) {
+                el.innerHTML = '<span class="text-muted fst-italic" style="font-size:0.7rem;">Nenhum lote mesclado adicionado — usando o campo "Jogos".</span>';
                 return;
             }
-            listEl.innerHTML = mixedBatchItems.map(it => `
+            el.innerHTML = mixedBatchItems.map(i => `
                 <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-1 d-inline-flex align-items-center gap-1">
-                    <strong>${it.qty}×</strong> ${it.dozens} dez.
-                    <button type="button" class="btn-close btn-close-sm ms-1" style="font-size: 0.5rem;" onclick="removeMixedBatchItem(${it.dozens})"></button>
+                    <strong>${i.qty}×</strong> ${i.dozens} dez.
+                    <button type="button" class="btn-close btn-close-sm ms-1" style="font-size:0.5rem;" onclick="removeMixedBatchItem(${i.dozens})"></button>
                 </span>
             `).join('');
         }
 
         function togglePhysicsParamsPanel() {
-            const chk = document.getElementById('usePhysicsEntropy');
-            const panel = document.getElementById('physicsParamsPanel');
-            if (!panel || !chk) return;
-            panel.classList.toggle('d-none', !chk.checked);
+            document.getElementById('physicsParamsPanel').classList.toggle('d-none', !document.getElementById('usePhysicsEntropy').checked);
         }
 
         function computePhysicsAstroSeedMix() {
-            const rMm = parseFloat(document.getElementById('physBallRadiusMm')?.value) || 27.5;
-            const rho = parseFloat(document.getElementById('physAirDensity')?.value) || 1.225;
-            const pKpa = parseFloat(document.getElementById('physDrumPressureKpa')?.value) || 101.325;
-            const ePaddle = parseFloat(document.getElementById('physPaddleRestitution')?.value) || 0.88;
-            const rpm = parseFloat(document.getElementById('physPaddleRpm')?.value) || 30;
-
-            const rM = rMm / 1000;
-            const area = Math.PI * rM * rM;
+            const rM = (parseFloat(document.getElementById('physBallRadiusMm').value) || 27.5) / 1000;
+            const rho = parseFloat(document.getElementById('physAirDensity').value) || 1.225;
+            const pKpa = parseFloat(document.getElementById('physDrumPressureKpa').value) || 101.325;
+            const ePaddle = parseFloat(document.getElementById('physPaddleRestitution').value) || 0.88;
+            const rpm = parseFloat(document.getElementById('physPaddleRpm').value) || 30;
             const omega = (2 * Math.PI * rpm) / 60;
-            const dragTerm = 0.5 * rho * area * omega * omega;
-            const impulseTerm = ePaddle * omega * pKpa;
-
-            const g = 9.80665;
-            const ballMassKg = 0.066;
-            const earthOmega = 7.2921159e-5;
-            const earthOrbital = 29780;
-            const solarGalactic = 230000;
-
-            const raw = (Date.now() * 0.001) + (dragTerm * 1e6) + (impulseTerm * 1e3)
-                + (g * ballMassKg * 1e4) + (earthOmega * 1e9) + earthOrbital + solarGalactic;
-
+            const raw = (Date.now() * 0.001) + (0.5 * rho * Math.PI * rM * rM * omega * omega * 1e6) + (ePaddle * omega * pKpa * 1e3);
             return Math.abs(Math.floor(raw * 2654435761)) >>> 0;
         }
 
-        // =========================================================================
-        // 6. VOLANTE INTERATIVO & MONTE CARLO ENGINE
-        // =========================================================================
-        const MAX_SELECTION = 20;
-        const MIN_BET = 6;
-        let selectedNumbers = new Set();
-        let currentMode = 0;
-        let heatmapMode = false;
-        let activeGeneratedIndex = -1;
-        let generatedPortfolio = [];
-        let portfolioHeatmapCounts = new Array(61).fill(0);
-        let activeWorkers = [];
-        let simulationAborted = false;
-        let simulationRunning = false;
-        let chunkedTimerId = null;
+        // 5. VOLANTE & MOLDE
+        const MAX_SELECTION = 20, MIN_BET = 6;
+        let selectedNumbers = new Set(), currentMode = 0, heatmapMode = false, activeGeneratedIndex = -1;
+        let generatedPortfolio = [], portfolioHeatmapCounts = new Array(61).fill(0);
+        let activeWorkers = [], simulationAborted = false, simulationRunning = false;
 
         const megaGrid = document.getElementById('megaGrid');
         const quadrantSlider = document.getElementById('quadrantSlider');
-        const currentModeBadge = document.getElementById('currentModeBadge');
-        const selectedNumbersList = document.getElementById('selectedNumbersList');
-        const countText = document.getElementById('countText');
-        const selectedCounterHeader = document.getElementById('selectedCounterHeader');
-        const quadrantLegend = document.getElementById('quadrantLegend');
-        const quadrantStats = document.getElementById('quadrantStats');
-        const quadrantStatsBadges = document.getElementById('quadrantStatsBadges');
 
         function getDozensPerGame() {
-            if (mixedBatchItems.length > 0) {
-                const firstItem = [...mixedBatchItems].sort((a, b) => a.dozens - b.dozens)[0];
-                return Math.min(20, Math.max(6, parseInt(firstItem.dozens, 10) || 6));
-            }
-            const selectArrec = document.getElementById('selectDezenasArrecadacao');
-            const val = selectArrec ? parseInt(selectArrec.value, 10) : 6;
-            return Math.min(20, Math.max(6, Number.isFinite(val) ? val : 6));
+            if (mixedBatchItems.length) return Math.min(20, Math.max(6, [...mixedBatchItems].sort((a, b) => a.dozens - b.dozens)[0].dozens));
+            return Math.min(20, Math.max(6, parseInt(document.getElementById('selectDezenasArrecadacao').value, 10) || 6));
         }
 
         function getMoldConfig() {
             const k = getDozensPerGame();
             const allowedEvens = new Set();
-            const e3 = document.getElementById('even3');
-            const e4 = document.getElementById('even4');
-            const e2 = document.getElementById('even2');
+            const e3 = document.getElementById('even3').checked;
+            const e4 = document.getElementById('even4').checked;
+            const e2 = document.getElementById('even2').checked;
+            const base = Math.floor(k / 2);
+            if (e3) allowedEvens.add(base);
+            if (e4) allowedEvens.add(base + 1);
+            if (e2) allowedEvens.add(Math.max(0, base - 1));
+            if (!allowedEvens.size) allowedEvens.add(base);
 
-            if (k % 2 === 0) {
-                const c = k / 2;
-                if (e3?.checked) allowedEvens.add(c);
-                if (e4?.checked) allowedEvens.add(c + 1);
-                if (e2?.checked) allowedEvens.add(c - 1);
-                if (allowedEvens.size === 0) allowedEvens.add(c);
-            } else {
-                const halfLow = Math.floor(k / 2);
-                const halfHigh = Math.ceil(k / 2);
-                if (e3?.checked) allowedEvens.add(halfHigh);
-                if (e4?.checked) allowedEvens.add(halfLow);
-                if (e2?.checked) allowedEvens.add(halfHigh + 1);
-                if (allowedEvens.size === 0) allowedEvens.add(halfHigh);
-            }
-
-            const preset = document.getElementById('simPreset')?.value || '50000000';
-            const customVal = parseInt(document.getElementById('simCount')?.value, 10);
-            let rawSimCount = preset === 'custom' ? customVal : parseInt(preset, 10);
-            if (!Number.isFinite(rawSimCount) || rawSimCount < 1000) rawSimCount = 50000000;
-            if (rawSimCount > 1000000000) rawSimCount = 1000000000;
+            const preset = document.getElementById('simPreset').value;
+            let simCount = preset === 'custom' ? parseInt(document.getElementById('simCount').value, 10) : parseInt(preset, 10);
+            if (!Number.isFinite(simCount) || simCount < 1000) simCount = 50000000;
+            simCount = Math.min(1000000000, simCount);
 
             return {
                 dozensPerGame: k,
-                sumMin: parseInt(document.getElementById('sumMin')?.value, 10) || 140,
-                sumMax: parseInt(document.getElementById('sumMax')?.value, 10) || 225,
-                allowedEvens,
-                primeMin: parseInt(document.getElementById('primeMin')?.value, 10) ?? 1,
-                primeMax: parseInt(document.getElementById('primeMax')?.value, 10) ?? 3,
-                mult3Max: parseInt(document.getElementById('mult3Max')?.value, 10) || 2,
-                minRows: parseInt(document.getElementById('minRows')?.value, 10) || 3,
-                simCount: rawSimCount,
-                gamesToGenerate: Math.min(500, Math.max(1, parseInt(document.getElementById('gamesToGenerate')?.value, 10) || 10)),
-                samplingMode: document.getElementById('samplingMode')?.value || 'uniform',
-                excludeExactHistory: document.getElementById('excludeExactHistory')?.checked ?? true,
-                usePhysicsEntropy: document.getElementById('usePhysicsEntropy')?.checked ?? false
+                sumMin: parseInt(document.getElementById('sumMin').value, 10) || 140,
+                sumMax: parseInt(document.getElementById('sumMax').value, 10) || 225,
+                allowedEvens: Array.from(allowedEvens),
+                primeMin: parseInt(document.getElementById('primeMin').value, 10) || 0,
+                primeMax: parseInt(document.getElementById('primeMax').value, 10) || 17,
+                mult3Max: parseInt(document.getElementById('mult3Max').value, 10) || 2,
+                minRows: parseInt(document.getElementById('minRows').value, 10) || 3,
+                simCount,
+                gamesToGenerate: Math.min(500, Math.max(1, parseInt(document.getElementById('gamesToGenerate').value, 10) || 10)),
+                samplingMode: document.getElementById('samplingMode').value,
+                excludeExactHistory: document.getElementById('excludeExactHistory').checked,
+                usePhysicsEntropy: document.getElementById('usePhysicsEntropy').checked
             };
         }
 
-        function evaluateGameAgainstMold(nums, mold, checkHistory = true) {
-            const len = nums.length;
+        function evaluateGameAgainstMold(nums, mold) {
             let sum = 0, evens = 0, primes = 0, mult3 = 0, rowMask = 0;
-            for (let i = 0; i < len; i++) {
-                const n = nums[i];
+            for (const n of nums) {
                 sum += n;
                 if ((n & 1) === 0) evens++;
                 if (PRIMES_SET.has(n)) primes++;
@@ -1630,53 +1261,32 @@
             }
             let rowsCovered = 0;
             for (let r = 0; r < 6; r++) if (rowMask & (1 << r)) rowsCovered++;
-
-            const valid = sum >= mold.sumMin && sum <= mold.sumMax
-                && mold.allowedEvens.has(evens)
-                && primes >= mold.primeMin && primes <= mold.primeMax
-                && mult3 <= mold.mult3Max
-                && rowsCovered >= mold.minRows
-                && (!checkHistory || len !== 6 || !mold.excludeExactHistory || !historicalData.exactCombos.has(nums.join('-')));
-
-            return { valid, stats: { sum, evens, odds: len - evens, primes, mult3, rowsCovered } };
+            const valid = sum >= mold.sumMin && sum <= mold.sumMax && mold.allowedEvens.includes(evens)
+                && primes >= mold.primeMin && primes <= mold.primeMax && mult3 <= mold.mult3Max && rowsCovered >= mold.minRows;
+            return { valid, stats: { sum, evens, odds: nums.length - evens, primes, mult3, rowsCovered } };
         }
 
         function refreshHistoricalSummaryUI() {
-            const totalEl = document.getElementById('statTotalDraws');
-            const meanEl = document.getElementById('statMeanSum');
-            const moldRateEl = document.getElementById('statMoldRate');
-            const hotEl = document.getElementById('hotNumbersText');
-            const lastEl = document.getElementById('lastContestText');
-
-            if (totalEl) totalEl.textContent = historicalData.totalDraws.toLocaleString('pt-BR');
-            if (meanEl) meanEl.textContent = historicalData.meanSum.toFixed(1).replace('.', ',');
-
+            document.getElementById('statTotalDraws').textContent = historicalData.totalDraws.toLocaleString('pt-BR');
+            document.getElementById('statMeanSum').textContent = historicalData.meanSum.toFixed(1).replace('.', ',');
             const ranked = [];
             for (let n = 1; n <= 60; n++) ranked.push({ n, count: historicalData.counts[n] || 0 });
             ranked.sort((a, b) => b.count - a.count || a.n - b.n);
-            const top6 = ranked.slice(0, 6).map(i => String(i.n).padStart(2, '0')).join(', ');
-            if (hotEl) hotEl.innerHTML = `Mais sorteadas: <strong>${top6}</strong>`;
-            if (lastEl) lastEl.innerHTML = `Último: <strong>Conc. ${historicalData.lastContest} (${historicalData.lastDate})</strong>`;
-
+            document.getElementById('hotNumbersText').innerHTML = `Mais sorteadas: <strong>${ranked.slice(0, 6).map(i => String(i.n).padStart(2, '0')).join(', ')}</strong>`;
+            document.getElementById('lastContestText').innerHTML = `Último: <strong>Conc. ${historicalData.lastContest} (${historicalData.lastDate})</strong>`;
             const mold = getMoldConfig();
-            if (historicalData.draws.length > 0 && moldRateEl) {
-                let pass = 0;
-                for (let i = 0; i < historicalData.draws.length; i++) {
-                    if (evaluateGameAgainstMold(historicalData.draws[i], mold, false).valid) pass++;
-                }
-                moldRateEl.textContent = `${((pass / historicalData.draws.length) * 100).toFixed(1).replace('.', ',')}%`;
+            if (historicalData.draws.length) {
+                const pass = historicalData.draws.filter(d => evaluateGameAgainstMold(d, mold).valid).length;
+                document.getElementById('statMoldRate').textContent = `${((pass / historicalData.draws.length) * 100).toFixed(1).replace('.', ',')}%`;
             }
         }
 
         function autoCalibrateFromHistory() {
-            const k = getDozensPerGame();
-            const scale = k / 6;
-            document.getElementById('sumMin').value = Math.max(21, Math.round((historicalData.p15Sum || 145) * scale));
-            document.getElementById('sumMax').value = Math.min(1100, Math.round((historicalData.p85Sum || 221) * scale));
-            document.getElementById('primeMin').value = Math.max(1, Math.round(1 * scale));
-            document.getElementById('primeMax').value = Math.min(17, Math.round(3 * scale));
+            const scale = getDozensPerGame() / 6;
+            document.getElementById('sumMin').value = Math.max(21, Math.round(historicalData.p15Sum * scale));
+            document.getElementById('sumMax').value = Math.min(1100, Math.round(historicalData.p85Sum * scale));
             refreshHistoricalSummaryUI();
-            showMessage('Molde calibrado pela base histórica!');
+            showMessage('Molde calibrado pela base histórica.');
         }
 
         function resetDefaultMold() {
@@ -1690,40 +1300,24 @@
             document.getElementById('mult3Max').value = '2';
             document.getElementById('minRows').value = '3';
             refreshHistoricalSummaryUI();
-            showMessage('Parâmetros padrão do Molde restaurados.');
         }
 
         function resetProgressBarUI(targetCount) {
-            const safeTarget = Math.max(1000, targetCount || 50000000);
-            const bar = document.getElementById('simProgressBar');
-            const badge = document.getElementById('simProgressPercentBadge');
-            const text = document.getElementById('simProgressText');
-            const elapsed = document.getElementById('simElapsedText');
-            const speed = document.getElementById('simSpeedText');
-            if (bar) bar.style.width = '0%';
-            if (badge) badge.textContent = '0,0%';
-            if (text) text.textContent = `0 / ${safeTarget.toLocaleString('pt-BR')} simuladas`;
-            if (elapsed) elapsed.textContent = 'Tempo: 0,0s';
-            if (speed) speed.textContent = '0,0 Mi sims/s • Pronto';
+            document.getElementById('simProgressBar').style.width = '0%';
+            document.getElementById('simProgressPercentBadge').textContent = '0,0%';
+            document.getElementById('simProgressText').textContent = `0 / ${(targetCount || 50000000).toLocaleString('pt-BR')} simuladas`;
+            document.getElementById('simElapsedText').textContent = 'Tempo: 0,0s';
+            document.getElementById('simSpeedText').textContent = '0,0 Mi sims/s • Pronto';
         }
 
         function syncSimulationVolumeUI(volume) {
             const clamped = Math.min(1000000000, Math.max(1000, parseInt(volume, 10) || 50000000));
             const selectEl = document.getElementById('simPreset');
             const customInput = document.getElementById('simCount');
-            if (customInput) customInput.value = String(clamped);
-
-            if (selectEl) {
-                const match = Array.from(selectEl.options).find(o => o.value !== 'custom' && Number(o.value) === clamped);
-                if (match) {
-                    selectEl.value = String(clamped);
-                    customInput?.classList.add('d-none');
-                } else {
-                    selectEl.value = 'custom';
-                    customInput?.classList.remove('d-none');
-                }
-            }
-
+            customInput.value = String(clamped);
+            const match = Array.from(selectEl.options).find(o => o.value !== 'custom' && Number(o.value) === clamped);
+            if (match) { selectEl.value = String(clamped); customInput.classList.add('d-none'); }
+            else { selectEl.value = 'custom'; customInput.classList.remove('d-none'); }
             document.querySelectorAll('#simQuickButtons [data-sim]').forEach(btn => {
                 const active = Number(btn.getAttribute('data-sim')) === clamped;
                 btn.classList.toggle('btn-outline-success', active);
@@ -1731,287 +1325,425 @@
                 btn.classList.toggle('fw-bold', active);
                 btn.classList.toggle('btn-outline-secondary', !active);
             });
-
-            const statusText = document.getElementById('simVolumeStatusText');
-            if (statusText) {
-                statusText.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Volume selecionado: <strong>${clamped.toLocaleString('pt-BR')}</strong> simulações.`;
-            }
+            document.getElementById('simVolumeStatusText').innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Volume selecionado: <strong>${clamped.toLocaleString('pt-BR')}</strong> simulações.`;
             if (!simulationRunning) resetProgressBarUI(clamped);
             return clamped;
         }
 
-        function selectSimulationVolume(volume) {
-            const applied = syncSimulationVolumeUI(volume);
-            showMessage(`Volume definido para ${applied.toLocaleString('pt-BR')} simulações.`);
-        }
-
+        function selectSimulationVolume(v) { syncSimulationVolumeUI(v); }
         function onSimPresetChange() {
-            const preset = document.getElementById('simPreset').value;
-            const input = document.getElementById('simCount');
-            if (preset === 'custom') {
-                input.classList.remove('d-none');
-                input.focus();
-            } else {
-                input.classList.add('d-none');
-                syncSimulationVolumeUI(parseInt(preset, 10));
-            }
+            const p = document.getElementById('simPreset').value;
+            const inp = document.getElementById('simCount');
+            if (p === 'custom') { inp.classList.remove('d-none'); inp.focus(); }
+            else { inp.classList.add('d-none'); syncSimulationVolumeUI(parseInt(p, 10)); }
+        }
+        function onCustomSimInput() {
+            const v = parseInt(document.getElementById('simCount').value, 10);
+            if (Number.isFinite(v)) document.getElementById('simVolumeStatusText').innerHTML = `<i class="bi bi-sliders me-1"></i>Volume personalizado: <strong>${Math.min(1000000000, Math.max(1000, v)).toLocaleString('pt-BR')}</strong> simulações.`;
         }
 
-        function onCustomSimInput() {
-            const val = parseInt(document.getElementById('simCount').value, 10);
-            if (!Number.isFinite(val)) return;
-            const clamped = Math.min(1000000000, Math.max(1000, val));
-            const statusText = document.getElementById('simVolumeStatusText');
-            if (statusText) {
-                statusText.innerHTML = `<i class="bi bi-sliders me-1"></i>Volume personalizado: <strong>${clamped.toLocaleString('pt-BR')}</strong> simulações.`;
+        // 6. FECHAMENTO (WHEELING) — SET COVER GULOSO
+        function nCr(n, r) {
+            if (r < 0 || r > n) return 0;
+            if (r === 0 || r === n) return 1;
+            let num = 1, den = 1;
+            for (let i = 1; i <= r; i++) { num = (num * (n - r + i)) / i; }
+            return Math.round(num);
+        }
+
+        function generateCombinations(arr, k, limit = 15000) {
+            const out = [];
+            function backtrack(start, acc) {
+                if (out.length >= limit) return;
+                if (acc.length === k) { out.push(acc.slice()); return; }
+                for (let i = start; i <= arr.length - (k - acc.length); i++) {
+                    acc.push(arr[i]);
+                    backtrack(i + 1, acc);
+                    acc.pop();
+                    if (out.length >= limit) return;
+                }
             }
+            backtrack(0, []);
+            return out;
+        }
+
+        function updateWheelingEstimate() {
+            const n = selectedNumbers.size;
+            const g = parseInt(document.getElementById('wheelGuarantee').value, 10) || 4;
+            const maxGames = Math.min(500, Math.max(1, parseInt(document.getElementById('wheelMaxGames').value, 10) || 120));
+            const badge = document.getElementById('wheelSummaryBadge');
+            const text = document.getElementById('wheelEstimateText');
+
+            if (n < MIN_BET) {
+                badge.textContent = 'Selecione 7–20 dez.';
+                text.innerHTML = '<span>Marque ao menos 7 dezenas no volante para calcular cobertura.</span>';
+                return;
+            }
+            if (n === MIN_BET) {
+                badge.textContent = '1 jogo (6 dez.)';
+                text.innerHTML = `<span>Com 6 dezenas há 1 jogo único (${formatarMoedaBRL(6)}).</span>`;
+                return;
+            }
+            const totalSubsets = nCr(n, g);
+            const coverPerGame = nCr(6, g);
+            const lowerBound = Math.max(1, Math.ceil(totalSubsets / coverPerGame));
+            const effectiveGames = Math.min(maxGames, lowerBound * 2);
+            const estCoverage = Math.min(100, (effectiveGames * coverPerGame / Math.max(1, totalSubsets)) * 100);
+            badge.textContent = `~${effectiveGames} jogos (lim. ${maxGames})`;
+            text.innerHTML = `
+                <span>Subconjuntos de ${g}: <strong>${totalSubsets.toLocaleString('pt-BR')}</strong> • Custo base: <strong>${formatarMoedaBRL(effectiveGames * 6)}</strong></span>
+                <span class="text-success fw-semibold">Cob. est.: ~${estCoverage.toFixed(0)}%</span>
+            `;
+        }
+
+        function generateWheelingClosure() {
+            const nums = Array.from(selectedNumbers).sort((a, b) => a - b);
+            if (nums.length < MIN_BET) { showMessage('Marque ao menos 6 dezenas no volante.'); return; }
+            if (nums.length === MIN_BET) {
+                const st = evaluateGameAgainstMold(nums, getMoldConfig()).stats;
+                generatedPortfolio = [{ numbers: nums, stats: st }];
+                portfolioHeatmapCounts = new Array(61).fill(0);
+                nums.forEach(n => portfolioHeatmapCounts[n]++);
+                renderMonteCarloResults(1, 1, { sum: 0, parity: 0, primes: 0, mult3: 0, rows: 0 }, generatedPortfolio, portfolioHeatmapCounts, new Map());
+                document.getElementById('heatmapToggleBtn').classList.remove('d-none');
+                selectGeneratedGame(0);
+                return;
+            }
+
+            const g = parseInt(document.getElementById('wheelGuarantee').value, 10) || 4;
+            const maxGames = Math.min(500, Math.max(1, parseInt(document.getElementById('wheelMaxGames').value, 10) || 120));
+            const cond = parseInt(document.getElementById('wheelCondition').value, 10) || 5;
+
+            const targets = generateCombinations(nums, g, 12000);
+            const targetKeys = targets.map(t => t.join('-'));
+            const uncovered = new Set(targetKeys);
+            const candidateGames = generateCombinations(nums, 6, 4000);
+
+            const selectedGames = [];
+            const usedGameKeys = new Set();
+
+            function subsetsOf6(game, k) {
+                const res = [];
+                function bt(s, acc) {
+                    if (acc.length === k) { res.push(acc.join('-')); return; }
+                    for (let i = s; i <= game.length - (k - acc.length); i++) { acc.push(game[i]); bt(i + 1, acc); acc.pop(); }
+                }
+                bt(0, []);
+                return res;
+            }
+
+            while (selectedGames.length < maxGames && uncovered.size > 0) {
+                let bestGame = null, bestCover = [], bestKey = '';
+                const step = candidateGames.length > 900 ? Math.ceil(candidateGames.length / 900) : 1;
+                for (let i = 0; i < candidateGames.length; i += step) {
+                    const game = candidateGames[i];
+                    const gk = game.join('-');
+                    if (usedGameKeys.has(gk)) continue;
+                    const subs = subsetsOf6(game, g);
+                    const cov = subs.filter(sk => uncovered.has(sk));
+                    if (cov.length > bestCover.length) {
+                        bestCover = cov;
+                        bestGame = game;
+                        bestKey = gk;
+                    }
+                }
+                if (!bestGame || bestCover.length === 0) break;
+                usedGameKeys.add(bestKey);
+                bestCover.forEach(sk => uncovered.delete(sk));
+                selectedGames.push(bestGame);
+            }
+
+            const coveredTargets = targetKeys.length - uncovered.size;
+            const covPct = targetKeys.length ? ((coveredTargets / targetKeys.length) * 100).toFixed(1).replace('.', ',') : '100,0';
+
+            const mold = getMoldConfig();
+            const numberUsage = new Array(61).fill(0);
+            const pairUsage = new Map();
+            generatedPortfolio = selectedGames.map(game => {
+                game.forEach(n => numberUsage[n]++);
+                for (let a = 0; a < game.length; a++) {
+                    for (let b = a + 1; b < game.length; b++) {
+                        const pk = game[a] * 100 + game[b];
+                        pairUsage.set(pk, (pairUsage.get(pk) || 0) + 1);
+                    }
+                }
+                return { numbers: game, stats: evaluateGameAgainstMold(game, mold).stats };
+            });
+
+            portfolioHeatmapCounts = numberUsage;
+            renderMonteCarloResults(targetKeys.length, coveredTargets, { sum: 0, parity: 0, primes: 0, mult3: 0, rows: 0 }, generatedPortfolio, numberUsage, pairUsage);
+            document.getElementById('heatmapToggleBtn').classList.remove('d-none');
+            selectGeneratedGame(0);
+            showMessage(`Fechamento (${g} de ${cond}+): ${selectedGames.length} jogos • ${covPct}% dos subconjuntos cobertos.`);
+        }
+
+        // 7. WEB WORKER POOL + SELEÇÃO POR PORTFÓLIO
+        function createMonteCarloWorker() {
+            const code = `
+                const PRIMES = new Uint8Array(61);
+                [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59].forEach(p => PRIMES[p] = 1);
+                let aborted = false;
+
+                function weightedPickIndex(cdf, r) {
+                    let lo = 0, hi = cdf.length - 1;
+                    while (lo < hi) { const mid = (lo + hi) >>> 1; if (cdf[mid] < r) lo = mid + 1; else hi = mid; }
+                    return lo;
+                }
+
+                self.onmessage = (e) => {
+                    if (e.data && e.data.type === 'cancel') { aborted = true; return; }
+                    aborted = false;
+                    const { iterations, dozens, mold, weights, seedMix, maxCandidates } = e.data;
+                    const useWeighted = mold.samplingMode === 'weighted' && Array.isArray(weights) && weights.length === 61;
+
+                    let parityMask = 0;
+                    mold.allowedEvens.forEach(ev => parityMask |= (1 << ev));
+
+                    const deck = new Uint8Array(60);
+                    for (let i = 0; i < 60; i++) deck[i] = i + 1;
+
+                    let s0 = (0x9e3779b9 ^ seedMix ^ (iterations * 2654435761)) >>> 0 || 1;
+                    let s1 = (0x85ebca6b ^ (seedMix >>> 1) ^ 0x27d4eb2f) >>> 0 || 2;
+                    function randU32() {
+                        let x = s0, y = s1; s0 = y;
+                        x ^= x << 23; x ^= x >>> 17; x ^= y ^ (y >>> 26); s1 = x;
+                        return (s0 + s1) >>> 0;
+                    }
+
+                    const baseW = new Float64Array(60);
+                    for (let i = 0; i < 60; i++) baseW[i] = useWeighted ? Math.max(0.1, Number(weights[i + 1] || 1)) : 1;
+
+                    const picked = new Uint8Array(dozens);
+                    const discards = { sum: 0, parity: 0, primes: 0, mult3: 0, rows: 0 };
+                    let valid = 0;
+                    const candidates = [], seen = new Set();
+                    const reportEvery = Math.max(25000, Math.floor(iterations / 20));
+                    let lastReported = 0;
+
+                    for (let iter = 0; iter < iterations; iter++) {
+                        if (aborted) break;
+                        let sum = 0, evens = 0, primes = 0, mult3 = 0, rowMask = 0;
+
+                        if (!useWeighted) {
+                            for (let j = 0; j < dozens; j++) {
+                                const r = j + (randU32() % (60 - j));
+                                const n = deck[r]; deck[r] = deck[j]; deck[j] = n;
+                                picked[j] = n; sum += n; evens += (n & 1) ^ 1; primes += PRIMES[n];
+                                if (n % 3 === 0) mult3++; rowMask |= (1 << ((n - 1) / 10 | 0));
+                            }
+                        } else {
+                            const avail = deck.slice(), wAvail = baseW.slice();
+                            for (let j = 0; j < dozens; j++) {
+                                const rem = 60 - j, cdf = new Float64Array(rem);
+                                let acc = 0;
+                                for (let t = 0; t < rem; t++) { acc += wAvail[t]; cdf[t] = acc; }
+                                const idx = weightedPickIndex(cdf, (randU32() / 4294967296) * acc);
+                                const n = avail[idx]; picked[j] = n;
+                                avail[idx] = avail[rem - 1]; wAvail[idx] = wAvail[rem - 1];
+                                sum += n; evens += (n & 1) ^ 1; primes += PRIMES[n];
+                                if (n % 3 === 0) mult3++; rowMask |= (1 << ((n - 1) / 10 | 0));
+                            }
+                        }
+
+                        if (sum < mold.sumMin || sum > mold.sumMax) discards.sum++;
+                        else if ((parityMask & (1 << evens)) === 0) discards.parity++;
+                        else if (primes < mold.primeMin || primes > mold.primeMax) discards.primes++;
+                        else if (mult3 > mold.mult3Max) discards.mult3++;
+                        else {
+                            let rCnt = 0, m = rowMask; while (m) { rCnt += m & 1; m >>= 1; }
+                            if (rCnt < mold.minRows) discards.rows++;
+                            else {
+                                valid++;
+                                if (candidates.length < maxCandidates) {
+                                    const nums = Array.from(picked).sort((a, b) => a - b);
+                                    const key = nums.join('-');
+                                    if (!seen.has(key)) { seen.add(key); candidates.push({ nums, stats: { sum, evens, odds: dozens - evens, primes, mult3, rowsCovered: rCnt } }); }
+                                }
+                            }
+                        }
+
+                        if (iter - lastReported >= reportEvery) {
+                            self.postMessage({ type: 'progress', delta: iter - lastReported, validDelta: 0 });
+                            lastReported = iter;
+                        }
+                    }
+
+                    self.postMessage({ type: 'done', completed: aborted ? lastReported : iterations, remainingDelta: Math.max(0, (aborted ? lastReported : iterations) - lastReported), valid, discards, candidates });
+                };
+            `;
+            return new Worker(URL.createObjectURL(new Blob([code], { type: 'application/javascript' })));
         }
 
         function cancelMonteCarloSimulation() {
             if (!simulationRunning) return;
             simulationAborted = true;
-            if (chunkedTimerId !== null) { clearTimeout(chunkedTimerId); chunkedTimerId = null; }
-            activeWorkers.forEach(w => { try { w.postMessage({ type: 'cancel' }); } catch (_) {} });
-            showMessage('Interrompendo simulação...');
+            activeWorkers.forEach(w => { try { w.postMessage({ type: 'cancel' }); w.terminate(); } catch (_) {} });
+            activeWorkers = []; simulationRunning = false;
+            document.getElementById('runMonteCarloBtn').disabled = false;
+            document.getElementById('cancelMonteCarloBtn').classList.add('d-none');
+            showMessage('Simulação interrompida.');
         }
 
-        function generateSingleCSPRNGGame(dozens) {
-            const pool = Array.from({ length: 60 }, (_, i) => i + 1);
-            const buf = new Uint32Array(1);
-            for (let i = pool.length - 1; i > 0; i--) {
-                window.crypto.getRandomValues(buf);
-                const j = buf[0] % (i + 1);
-                [pool[i], pool[j]] = [pool[j], pool[i]];
+        function selectConnectedPortfolio(candidatesBySize, batchPlan, excludeExactHistory) {
+            const selected = [], usedKeys = new Set();
+            const numCoverage = new Array(61).fill(0), pairCoverage = new Map(), quad4Coverage = new Array(5).fill(0);
+
+            function scoreCandidate(cand) {
+                let gain = 0;
+                const nums = cand.nums;
+                for (let i = 0; i < nums.length; i++) {
+                    const n = nums[i];
+                    gain += 10 / (1 + numCoverage[n]) + 2.5 / (1 + quad4Coverage[getQuad4(n)]);
+                    for (let j = i + 1; j < nums.length; j++) gain -= (pairCoverage.get(n * 100 + nums[j]) || 0) * 6;
+                }
+                return gain;
             }
-            return pool.slice(0, dozens).sort((a, b) => a - b);
+
+            batchPlan.forEach(item => {
+                const pool = (candidatesBySize.get(item.dozens) || []).filter(c => {
+                    if (excludeExactHistory && item.dozens === 6 && historicalData.exactCombos.has(c.nums.join('-'))) return false;
+                    return !usedKeys.has(c.nums.join('-'));
+                });
+                let added = 0;
+                while (added < item.qty && pool.length > 0) {
+                    let bestIdx = 0, bestScore = -Infinity;
+                    for (let i = 0; i < Math.min(pool.length, 300); i++) {
+                        const cand = pool[i], candSet = new Set(cand.nums);
+                        let ovPen = 0;
+                        for (const prev of selected) {
+                            let ov = 0; for (const v of prev.numbers) if (candSet.has(v)) ov++;
+                            if (ov >= 4) ovPen += (ov - 3) * 25;
+                        }
+                        const s = scoreCandidate(cand) - ovPen;
+                        if (s > bestScore) { bestScore = s; bestIdx = i; }
+                    }
+                    const chosen = pool.splice(bestIdx, 1)[0];
+                    usedKeys.add(chosen.nums.join('-'));
+                    selected.push({ numbers: chosen.nums, stats: chosen.stats });
+                    chosen.nums.forEach(n => { numCoverage[n]++; quad4Coverage[getQuad4(n)]++; });
+                    for (let a = 0; a < chosen.nums.length; a++) for (let b = a + 1; b < chosen.nums.length; b++) {
+                        const pk = chosen.nums[a] * 100 + chosen.nums[b];
+                        pairCoverage.set(pk, (pairCoverage.get(pk) || 0) + 1);
+                    }
+                    added++;
+                }
+                let guard = 0;
+                while (added < item.qty && guard < item.qty * 30) {
+                    guard++;
+                    const pool60 = Array.from({ length: 60 }, (_, i) => i + 1), buf = new Uint32Array(1);
+                    for (let i = pool60.length - 1; i > 0; i--) { window.crypto.getRandomValues(buf); const j = buf[0] % (i + 1); [pool60[i], pool60[j]] = [pool60[j], pool60[i]]; }
+                    const nums = pool60.slice(0, item.dozens).sort((a, b) => a - b), key = nums.join('-');
+                    if (usedKeys.has(key) || (excludeExactHistory && item.dozens === 6 && historicalData.exactCombos.has(key))) continue;
+                    usedKeys.add(key);
+                    selected.push({ numbers: nums, stats: evaluateGameAgainstMold(nums, getMoldConfig()).stats });
+                    added++;
+                }
+            });
+            return selected;
         }
 
         function runMonteCarloSimulation() {
             if (simulationRunning) return;
-            const runBtn = document.getElementById('runMonteCarloBtn');
-            const cancelBtn = document.getElementById('cancelMonteCarloBtn');
-            const progressBar = document.getElementById('simProgressBar');
-            const percentBadge = document.getElementById('simProgressPercentBadge');
-            const progressText = document.getElementById('simProgressText');
-            const elapsedText = document.getElementById('simElapsedText');
-            const speedText = document.getElementById('simSpeedText');
-
             const mold = getMoldConfig();
-            const N = mold.simCount;
-            const k = mold.dozensPerGame;
+            const batchPlan = mixedBatchItems.length ? [...mixedBatchItems] : [{ dozens: mold.dozensPerGame, qty: mold.gamesToGenerate }];
+            const distinctDozens = [...new Set(batchPlan.map(b => b.dozens))];
 
-            simulationRunning = true;
-            simulationAborted = false;
-            runBtn.disabled = true;
-            cancelBtn.classList.remove('d-none');
-            resetProgressBarUI(N);
+            simulationRunning = true; simulationAborted = false;
+            document.getElementById('runMonteCarloBtn').disabled = true;
+            document.getElementById('cancelMonteCarloBtn').classList.remove('d-none');
+            resetProgressBarUI(mold.simCount);
 
+            const threads = Math.min(Math.max(1, navigator.hardwareConcurrency || 4), 16);
+            const perWorker = Math.floor(mold.simCount / threads);
             const startTime = performance.now();
-            const physMix = mold.usePhysicsEntropy ? computePhysicsAstroSeedMix() : 0;
+            const seedMix = mold.usePhysicsEntropy ? computePhysicsAstroSeedMix() : ((Date.now() ^ 0x5bd1e995) >>> 0);
 
-            let totalCompleted = 0;
-            let totalValid = 0;
+            let totalCompleted = 0, totalValid = 0, finishedWorkers = 0;
             const totalDiscards = { sum: 0, parity: 0, primes: 0, mult3: 0, rows: 0 };
-            const seenKeys = new Set();
-            const candidates = [];
+            const candidatesBySize = new Map(distinctDozens.map(d => [d, []]));
 
-            const isPrime = new Uint8Array(61);
-            [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59].forEach(p => isPrime[p] = 1);
-            const isMult3 = new Uint8Array(61);
-            const rowBit = new Uint8Array(61);
-            for (let n = 1; n <= 60; n++) {
-                if (n % 3 === 0) isMult3[n] = 1;
-                rowBit[n] = 1 << Math.floor((n - 1) / 10);
-            }
+            activeWorkers = [];
+            for (let t = 0; t < threads; t++) {
+                const worker = createMonteCarloWorker();
+                activeWorkers.push(worker);
+                const iters = t === threads - 1 ? mold.simCount - perWorker * (threads - 1) : perWorker;
+                const dozForWorker = distinctDozens[t % distinctDozens.length];
 
-            let parityMask = 0;
-            mold.allowedEvens.forEach(ev => parityMask |= (1 << ev));
+                worker.onmessage = (ev) => {
+                    if (simulationAborted) return;
+                    const msg = ev.data;
+                    if (msg.type === 'progress') {
+                        totalCompleted += msg.delta;
+                        const pct = Math.min(100, (totalCompleted / mold.simCount) * 100);
+                        const el = Math.max(0.001, (performance.now() - startTime) / 1000);
+                        document.getElementById('simProgressBar').style.width = `${pct.toFixed(2)}%`;
+                        document.getElementById('simProgressPercentBadge').textContent = `${pct.toFixed(1).replace('.', ',')}%`;
+                        document.getElementById('simProgressText').textContent = `${totalCompleted.toLocaleString('pt-BR')} / ${mold.simCount.toLocaleString('pt-BR')} simuladas`;
+                        document.getElementById('simElapsedText').textContent = `Tempo: ${el.toFixed(1).replace('.', ',')}s`;
+                        document.getElementById('simSpeedText').textContent = `${((totalCompleted / 1e6) / el).toFixed(1).replace('.', ',')} Mi sims/s`;
+                    } else if (msg.type === 'done') {
+                        totalCompleted += msg.remainingDelta; totalValid += msg.valid;
+                        totalDiscards.sum += msg.discards.sum; totalDiscards.parity += msg.discards.parity;
+                        totalDiscards.primes += msg.discards.primes; totalDiscards.mult3 += msg.discards.mult3; totalDiscards.rows += msg.discards.rows;
+                        const bucket = candidatesBySize.get(dozForWorker) || [];
+                        for (const c of msg.candidates) if (bucket.length < 1500) bucket.push(c);
+                        candidatesBySize.set(dozForWorker, bucket);
+                        worker.terminate(); finishedWorkers++;
 
-            const deck = new Uint8Array(60);
-            for (let i = 0; i < 60; i++) deck[i] = i + 1;
-            const buf = new Uint32Array(4096);
-            let bPos = buf.length;
-            function nextRand() {
-                if (bPos >= buf.length) {
-                    window.crypto.getRandomValues(buf);
-                    if (physMix) buf[0] ^= physMix;
-                    bPos = 0;
-                }
-                return buf[bPos++] >>> 0;
-            }
-
-            const picked = new Uint8Array(k);
-            const BATCH = 200000;
-
-            function finalize() {
-                simulationRunning = false;
-                runBtn.disabled = false;
-                cancelBtn.classList.add('d-none');
-
-                // Build final portfolio obeying mixed batch if configured
-                const batchPlan = mixedBatchItems.length > 0
-                    ? [...mixedBatchItems]
-                    : [{ dozens: k, qty: mold.gamesToGenerate }];
-
-                const finalGames = [];
-                const usedKeys = new Set();
-
-                batchPlan.forEach(item => {
-                    let added = 0;
-                    // Pull from Monte Carlo candidates if same size
-                    if (item.dozens === k) {
-                        for (let i = 0; i < candidates.length && added < item.qty; i++) {
-                            const key = candidates[i].numbers.join('-');
-                            if (!usedKeys.has(key)) {
-                                usedKeys.add(key);
-                                finalGames.push(candidates[i]);
-                                added++;
-                            }
-                        }
-                    }
-                    // Fill remainder with CSPRNG games of exact requested dozen count
-                    let guard = 0;
-                    while (added < item.qty && guard < item.qty * 25) {
-                        guard++;
-                        const nums = generateSingleCSPRNGGame(item.dozens);
-                        const key = nums.join('-');
-                        if (!usedKeys.has(key)) {
-                            usedKeys.add(key);
-                            finalGames.push({
-                                numbers: nums,
-                                stats: evaluateGameAgainstMold(nums, mold, false).stats
+                        if (finishedWorkers === threads) {
+                            simulationRunning = false; activeWorkers = [];
+                            document.getElementById('runMonteCarloBtn').disabled = false;
+                            document.getElementById('cancelMonteCarloBtn').classList.add('d-none');
+                            const finalGames = selectConnectedPortfolio(candidatesBySize, batchPlan, mold.excludeExactHistory);
+                            const numberUsage = new Array(61).fill(0), pairUsage = new Map();
+                            finalGames.forEach(g => {
+                                g.numbers.forEach(n => numberUsage[n]++);
+                                for (let a = 0; a < g.numbers.length; a++) for (let b = a + 1; b < g.numbers.length; b++) {
+                                    const pk = g.numbers[a] * 100 + g.numbers[b];
+                                    pairUsage.set(pk, (pairUsage.get(pk) || 0) + 1);
+                                }
                             });
-                            added++;
+                            generatedPortfolio = finalGames; portfolioHeatmapCounts = numberUsage;
+                            document.getElementById('simProgressBar').style.width = '100%';
+                            document.getElementById('simProgressPercentBadge').textContent = '100,0%';
+                            renderMonteCarloResults(Math.max(1, totalCompleted), totalValid, totalDiscards, finalGames, numberUsage, pairUsage);
+                            if (finalGames.length) { document.getElementById('heatmapToggleBtn').classList.remove('d-none'); selectGeneratedGame(0); }
+                            showMessage(`Portfólio conectado gerado (${finalGames.length} jogos) em ${threads} workers.`);
                         }
                     }
-                });
-
-                const numberUsage = new Array(61).fill(0);
-                const pairUsage = new Map();
-                finalGames.forEach(g => {
-                    const arr = g.numbers;
-                    for (let a = 0; a < arr.length; a++) {
-                        numberUsage[arr[a]]++;
-                        for (let b = a + 1; b < arr.length; b++) {
-                            const pk = arr[a] * 100 + arr[b];
-                            pairUsage.set(pk, (pairUsage.get(pk) || 0) + 1);
-                        }
-                    }
-                });
-
-                generatedPortfolio = finalGames;
-                portfolioHeatmapCounts = numberUsage;
-                renderMonteCarloResults(Math.max(1, totalCompleted), totalValid, totalDiscards, finalGames, numberUsage, pairUsage);
-                if (finalGames.length > 0) {
-                    document.getElementById('heatmapToggleBtn')?.classList.remove('d-none');
-                    selectGeneratedGame(0);
-                }
-                showMessage(`${finalGames.length} jogos gerados com sucesso! Exporte em .xlsx para ver todos.`);
+                };
+                worker.postMessage({ iterations: iters, dozens: dozForWorker, mold, weights: historicalData.counts, seedMix: (seedMix + (t + 1) * 2654435761) >>> 0, maxCandidates: 400 });
             }
-
-            function step() {
-                if (simulationAborted || totalCompleted >= N) {
-                    finalize();
-                    return;
-                }
-                const target = Math.min(N, totalCompleted + BATCH);
-                for (let iter = totalCompleted; iter < target; iter++) {
-                    let sum = 0, evens = 0, primes = 0, mult3 = 0, rMask = 0;
-                    for (let j = 0; j < k; j++) {
-                        const r = j + (nextRand() % (60 - j));
-                        const n = deck[r];
-                        deck[r] = deck[j];
-                        deck[j] = n;
-                        picked[j] = n;
-                        sum += n;
-                        evens += (n & 1) ^ 1;
-                        primes += isPrime[n];
-                        mult3 += isMult3[n];
-                        rMask |= rowBit[n];
-                    }
-                    if (sum < mold.sumMin || sum > mold.sumMax) { totalDiscards.sum++; continue; }
-                    if ((parityMask & (1 << evens)) === 0) { totalDiscards.parity++; continue; }
-                    if (primes < mold.primeMin || primes > mold.primeMax) { totalDiscards.primes++; continue; }
-                    if (mult3 > mold.mult3Max) { totalDiscards.mult3++; continue; }
-                    let rCnt = 0;
-                    while (rMask) { rCnt += rMask & 1; rMask >>= 1; }
-                    if (rCnt < mold.minRows) { totalDiscards.rows++; continue; }
-
-                    totalValid++;
-                    if (candidates.length < 1500) {
-                        const nums = Array.from(picked).sort((a, b) => a - b);
-                        const key = nums.join('-');
-                        if (!seenKeys.has(key)) {
-                            seenKeys.add(key);
-                            candidates.push({
-                                numbers: nums,
-                                stats: { sum, evens, odds: k - evens, primes, mult3, rowsCovered: rCnt }
-                            });
-                        }
-                    }
-                }
-                totalCompleted = target;
-                const pct = Math.min(100, (totalCompleted / N) * 100);
-                const elSec = Math.max(0.001, (performance.now() - startTime) / 1000);
-                if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
-                if (percentBadge) percentBadge.textContent = `${pct.toFixed(1).replace('.', ',')}%`;
-                if (progressText) progressText.textContent = `${totalCompleted.toLocaleString('pt-BR')} / ${N.toLocaleString('pt-BR')} simuladas`;
-                if (elapsedText) elapsedText.textContent = `Tempo: ${elSec.toFixed(1).replace('.', ',')}s`;
-                if (speedText) speedText.textContent = `${((totalCompleted / 1e6) / elSec).toFixed(1).replace('.', ',')} Mi sims/s`;
-
-                chunkedTimerId = setTimeout(step, 0);
-            }
-
-            chunkedTimerId = setTimeout(step, 0);
         }
 
-        function getQuad4(num) {
-            const row = Math.floor((num - 1) / 10);
-            const col = (num - 1) % 10;
-            if (row < 3 && col < 5) return 1;
-            if (row < 3 && col >= 5) return 2;
-            if (row >= 3 && col < 5) return 3;
-            return 4;
-        }
-
-        function getQuad6(num) {
-            const row = Math.floor((num - 1) / 10);
-            const col = (num - 1) % 10;
-            return Math.floor(row / 2) * 2 + (col < 5 ? 1 : 2);
-        }
+        // VOLANTE & MÉTRICAS
+        function getQuad4(num) { const row = Math.floor((num - 1) / 10), col = (num - 1) % 10; return row < 3 ? (col < 5 ? 1 : 2) : (col < 5 ? 3 : 4); }
+        function getQuad6(num) { const row = Math.floor((num - 1) / 10), col = (num - 1) % 10; return Math.floor(row / 2) * 2 + (col < 5 ? 1 : 2); }
 
         function renderGrid() {
-            if (!megaGrid) return;
             megaGrid.innerHTML = '';
             for (let i = 1; i <= 60; i++) {
-                const row = Math.floor((i - 1) / 10);
-                const col = (i - 1) % 10;
+                const row = Math.floor((i - 1) / 10), col = (i - 1) % 10;
                 const cell = document.createElement('div');
                 cell.className = `ticket-cell q4-${getQuad4(i)} q6-${getQuad6(i)}`;
                 if (col === 4) cell.classList.add('split-v');
                 if (row === 2) cell.classList.add('split-h-4');
                 if (row === 1 || row === 3) cell.classList.add('split-h-6');
-
                 const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'num-btn';
-                btn.id = `ball-${i}`;
+                btn.type = 'button'; btn.className = 'num-btn'; btn.id = `ball-${i}`;
                 btn.textContent = String(i).padStart(2, '0');
                 btn.addEventListener('click', () => toggleNumber(i));
-
-                cell.appendChild(btn);
-                megaGrid.appendChild(cell);
+                cell.appendChild(btn); megaGrid.appendChild(cell);
             }
         }
 
         function renderMonteCarloResults(simulatedCount, validCount, discards, games, numberUsage, pairUsage) {
-            document.getElementById('resultsSection')?.classList.remove('d-none');
-            const validPct = ((validCount / simulatedCount) * 100).toFixed(1).replace('.', ',');
-            document.getElementById('telValidPool').textContent = `${validCount.toLocaleString('pt-BR')} / ${simulatedCount.toLocaleString('pt-BR')} (${validPct}%)`;
-            document.getElementById('telDiscardInfo').textContent = `${(simulatedCount - validCount).toLocaleString('pt-BR')} descartados fora do molde`;
+            document.getElementById('resultsSection').classList.remove('d-none');
+            const pct = ((validCount / Math.max(1, simulatedCount)) * 100).toFixed(1).replace('.', ',');
+            document.getElementById('telValidPool').textContent = `${validCount.toLocaleString('pt-BR')} / ${simulatedCount.toLocaleString('pt-BR')} (${pct}%)`;
+            document.getElementById('telDiscardInfo').textContent = `${Math.max(0, simulatedCount - validCount).toLocaleString('pt-BR')} descartados/restantes`;
 
-            let covered = 0;
-            for (let n = 1; n <= 60; n++) if (numberUsage[n] > 0) covered++;
+            let covered = 0; for (let n = 1; n <= 60; n++) if (numberUsage[n] > 0) covered++;
             document.getElementById('telCoverage').textContent = `${covered} / 60 (${Math.round((covered / 60) * 100)}%)`;
 
             let repeated = 0, totalPairs = 0;
@@ -2020,11 +1752,10 @@
             document.getElementById('telTotalPairs').textContent = `De ${totalPairs} pares totais`;
 
             let maxOv = 0;
-            for (let i = 0; i < Math.min(games.length, 60); i++) {
+            for (let i = 0; i < Math.min(games.length, 80); i++) {
                 const sA = new Set(games[i].numbers);
-                for (let j = i + 1; j < Math.min(games.length, 60); j++) {
-                    let ov = 0;
-                    for (const v of games[j].numbers) if (sA.has(v)) ov++;
+                for (let j = i + 1; j < Math.min(games.length, 80); j++) {
+                    let ov = 0; for (const v of games[j].numbers) if (sA.has(v)) ov++;
                     if (ov > maxOv) maxOv = ov;
                 }
             }
@@ -2041,12 +1772,10 @@
             const listEl = document.getElementById('generatedGamesList');
             const capNotice = document.getElementById('previewCapNotice');
             const previewLimit = 20;
-            if (games.length > previewLimit && capNotice) {
+            if (games.length > previewLimit) {
                 capNotice.classList.remove('d-none');
-                capNotice.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i>Exibindo os primeiros <strong>${previewLimit}</strong> de <strong>${games.length}</strong> jogos gerados. Clique em <strong>Exportar .xlsx</strong> para baixar todos.`;
-            } else if (capNotice) {
-                capNotice.classList.add('d-none');
-            }
+                capNotice.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i>Exibindo os primeiros <strong>${previewLimit}</strong> de <strong>${games.length}</strong> jogos. Exporte em <strong>.xlsx</strong> para baixar todos.`;
+            } else capNotice.classList.add('d-none');
 
             listEl.innerHTML = '';
             games.slice(0, previewLimit).forEach((g, idx) => {
@@ -2061,9 +1790,7 @@
                                 <span class="metric-chip">${g.stats.evens}P/${g.stats.odds}I</span>
                             </div>
                         </div>
-                        <div class="d-flex flex-wrap gap-1">
-                            ${g.numbers.map(n => `<span class="mini-ball">${String(n).padStart(2, '0')}</span>`).join('')}
-                        </div>
+                        <div class="d-flex flex-wrap gap-1">${g.numbers.map(n => `<span class="mini-ball">${String(n).padStart(2, '0')}</span>`).join('')}</div>
                     </div>
                 `;
                 listEl.appendChild(col);
@@ -2072,17 +1799,14 @@
 
         function highlightActiveGameCard() {
             document.querySelectorAll('.game-item').forEach(el => el.classList.remove('active-game'));
-            if (activeGeneratedIndex >= 0) {
-                document.getElementById(`game-card-${activeGeneratedIndex}`)?.classList.add('active-game');
-            }
+            if (activeGeneratedIndex >= 0) document.getElementById(`game-card-${activeGeneratedIndex}`)?.classList.add('active-game');
         }
 
         function selectGeneratedGame(idx) {
             if (!generatedPortfolio[idx]) return;
             heatmapMode = false;
-            document.getElementById('heatmapToggleBtn')?.classList.remove('active');
-            activeGeneratedIndex = idx;
-            highlightActiveGameCard();
+            document.getElementById('heatmapToggleBtn').classList.remove('active');
+            activeGeneratedIndex = idx; highlightActiveGameCard();
             selectedNumbers = new Set(generatedPortfolio[idx].numbers);
             updateUI();
         }
@@ -2090,159 +1814,98 @@
         function updateUI() {
             for (let i = 1; i <= 60; i++) {
                 const btn = document.getElementById(`ball-${i}`);
-                if (!btn) continue;
                 btn.classList.remove('selected', 'heat-1', 'heat-2', 'heat-3', 'heat-4');
                 if (heatmapMode) {
                     const f = portfolioHeatmapCounts[i] || 0;
-                    if (f === 1) btn.classList.add('heat-1');
-                    else if (f === 2) btn.classList.add('heat-2');
-                    else if (f === 3) btn.classList.add('heat-3');
-                    else if (f >= 4) btn.classList.add('heat-4');
-                } else if (selectedNumbers.has(i)) {
-                    btn.classList.add('selected');
-                }
+                    if (f === 1) btn.classList.add('heat-1'); else if (f === 2) btn.classList.add('heat-2');
+                    else if (f === 3) btn.classList.add('heat-3'); else if (f >= 4) btn.classList.add('heat-4');
+                } else if (selectedNumbers.has(i)) btn.classList.add('selected');
             }
 
             const sorted = Array.from(selectedNumbers).sort((a, b) => a - b);
-            if (countText) countText.textContent = String(sorted.length);
-            if (selectedCounterHeader) {
-                selectedCounterHeader.textContent = heatmapMode
-                    ? `Mapa (${generatedPortfolio.length} jogos)`
-                    : `${sorted.length} / ${MAX_SELECTION}`;
+            document.getElementById('countText').textContent = String(sorted.length);
+            document.getElementById('selectedCounterHeader').textContent = heatmapMode ? `Mapa (${generatedPortfolio.length} jogos)` : `${sorted.length} / ${MAX_SELECTION}`;
+            document.getElementById('selectedNumbersList').innerHTML = sorted.length
+                ? sorted.map(n => `<span class="selected-pill">${String(n).padStart(2, '0')}</span>`).join('')
+                : '<span class="text-muted small fst-italic">Clique nas dezenas acima ou gere apostas via Monte Carlo...</span>';
+
+            const metricsWrap = document.getElementById('liveSelectionMetrics');
+            if (sorted.length) {
+                const st = evaluateGameAgainstMold(sorted, getMoldConfig()).stats;
+                metricsWrap.classList.remove('d-none');
+                document.getElementById('liveMetricsBadges').innerHTML = `
+                    <span class="metric-chip">Soma: ${st.sum}</span><span class="metric-chip">${st.evens}P / ${st.odds}I</span>
+                    <span class="metric-chip">Primos: ${st.primes}</span><span class="metric-chip">Múlt. 3: ${st.mult3}</span>
+                    <span class="metric-chip">Linhas: ${st.rowsCovered}/6</span>
+                `;
+            } else metricsWrap.classList.add('d-none');
+
+            if (currentMode === 1 || currentMode === 2) {
+                const totalQ = currentMode === 1 ? 4 : 6, counts = new Array(totalQ + 1).fill(0);
+                sorted.forEach(n => counts[currentMode === 1 ? getQuad4(n) : getQuad6(n)]++);
+                document.getElementById('quadrantStatsBadges').innerHTML = Array.from({ length: totalQ }, (_, idx) => `<span class="metric-chip">Q${idx + 1}: <strong>${counts[idx + 1]}</strong></span>`).join('');
             }
-            if (selectedNumbersList) {
-                selectedNumbersList.innerHTML = sorted.length
-                    ? sorted.map(n => `<span class="selected-pill">${String(n).padStart(2, '0')}</span>`).join('')
-                    : `<span class="text-muted small fst-italic">Clique nas dezenas acima ou gere apostas via Monte Carlo...</span>`;
-            }
+            updateWheelingEstimate();
         }
 
         function toggleNumber(num) {
-            heatmapMode = false;
-            activeGeneratedIndex = -1;
-            highlightActiveGameCard();
+            heatmapMode = false; activeGeneratedIndex = -1; highlightActiveGameCard();
             if (selectedNumbers.has(num)) selectedNumbers.delete(num);
             else if (selectedNumbers.size < MAX_SELECTION) selectedNumbers.add(num);
             else showMessage(`Limite máximo de ${MAX_SELECTION} dezenas!`);
             updateUI();
         }
-
-        function clearSelection() {
-            heatmapMode = false;
-            activeGeneratedIndex = -1;
-            highlightActiveGameCard();
-            selectedNumbers.clear();
-            updateUI();
-        }
-
+        function clearSelection() { heatmapMode = false; activeGeneratedIndex = -1; highlightActiveGameCard(); selectedNumbers.clear(); updateUI(); }
         function generateSurpresinha() {
-            selectedNumbers = new Set(generateSingleCSPRNGGame(MIN_BET));
-            activeGeneratedIndex = -1;
-            highlightActiveGameCard();
-            updateUI();
+            const pool = Array.from({ length: 60 }, (_, i) => i + 1), buf = new Uint32Array(1);
+            for (let i = pool.length - 1; i > 0; i--) { window.crypto.getRandomValues(buf); const j = buf[0] % (i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+            selectedNumbers = new Set(pool.slice(0, MIN_BET).sort((a, b) => a - b));
+            activeGeneratedIndex = -1; highlightActiveGameCard(); updateUI();
         }
-
-        function toggleHeatmapMode() {
-            if (!generatedPortfolio.length) return;
-            heatmapMode = !heatmapMode;
-            document.getElementById('heatmapToggleBtn')?.classList.toggle('active', heatmapMode);
-            updateUI();
-        }
-
+        function toggleHeatmapMode() { if (!generatedPortfolio.length) return; heatmapMode = !heatmapMode; document.getElementById('heatmapToggleBtn').classList.toggle('active', heatmapMode); updateUI(); }
         function setSliderMode(mode) {
-            currentMode = parseInt(mode, 10);
-            if (quadrantSlider) quadrantSlider.value = currentMode;
-            [0, 1, 2].forEach(i => document.getElementById(`label-${i}`)?.classList.toggle('active', i === currentMode));
-            megaGrid?.classList.remove('mode-4', 'mode-6');
-            if (currentMode === 0) {
-                currentModeBadge.textContent = 'Padrão (60 Dezenas)';
-                currentModeBadge.className = 'badge bg-success rounded-pill px-3 py-1';
-                quadrantLegend?.classList.add('d-none');
-                quadrantStats?.classList.add('d-none');
-            } else if (currentMode === 1) {
-                currentModeBadge.textContent = '4 Quadrantes (15 dez/quad)';
-                currentModeBadge.className = 'badge bg-primary rounded-pill px-3 py-1';
-                megaGrid?.classList.add('mode-4');
-                quadrantLegend?.classList.remove('d-none');
-                quadrantStats?.classList.remove('d-none');
-            } else {
-                currentModeBadge.textContent = '6 Quadrantes (10 dez/quad)';
-                currentModeBadge.className = 'badge bg-warning text-dark rounded-pill px-3 py-1';
-                megaGrid?.classList.add('mode-6');
-                quadrantLegend?.classList.remove('d-none');
-                quadrantStats?.classList.remove('d-none');
-            }
+            currentMode = parseInt(mode, 10); quadrantSlider.value = currentMode;
+            [0, 1, 2].forEach(i => document.getElementById(`label-${i}`).classList.toggle('active', i === currentMode));
+            megaGrid.classList.remove('mode-4', 'mode-6');
+            const badge = document.getElementById('currentModeBadge');
+            if (currentMode === 0) { badge.textContent = 'Padrão (60 Dezenas)'; badge.className = 'badge bg-success rounded-pill px-3 py-1'; document.getElementById('quadrantLegend').classList.add('d-none'); document.getElementById('quadrantStats').classList.add('d-none'); }
+            else if (currentMode === 1) { badge.textContent = '4 Quadrantes (15 dez/quad)'; badge.className = 'badge bg-primary rounded-pill px-3 py-1'; megaGrid.classList.add('mode-4'); document.getElementById('quadrantLegend').classList.remove('d-none'); document.getElementById('quadrantStats').classList.remove('d-none'); }
+            else { badge.textContent = '6 Quadrantes (10 dez/quad)'; badge.className = 'badge bg-warning text-dark rounded-pill px-3 py-1'; megaGrid.classList.add('mode-6'); document.getElementById('quadrantLegend').classList.remove('d-none'); document.getElementById('quadrantStats').classList.remove('d-none'); }
             updateUI();
         }
-
         function clearGeneratedResults() {
-            generatedPortfolio = [];
-            portfolioHeatmapCounts = new Array(61).fill(0);
-            activeGeneratedIndex = -1;
-            heatmapMode = false;
-            document.getElementById('resultsSection')?.classList.add('d-none');
-            document.getElementById('heatmapToggleBtn')?.classList.add('d-none');
-            selectedNumbers.clear();
-            updateUI();
-            resetProgressBarUI(getMoldConfig().simCount);
-            showMessage('Resultados limpos.');
+            generatedPortfolio = []; portfolioHeatmapCounts = new Array(61).fill(0); activeGeneratedIndex = -1; heatmapMode = false;
+            document.getElementById('resultsSection').classList.add('d-none'); document.getElementById('heatmapToggleBtn').classList.add('d-none');
+            selectedNumbers.clear(); updateUI(); resetProgressBarUI(getMoldConfig().simCount);
         }
-
         function copyGeneratedGames() {
             if (!generatedPortfolio.length) return;
-            const text = generatedPortfolio.map((g, i) =>
-                `Jogo ${String(i + 1).padStart(2, '0')} (${g.numbers.length} dez.): ${g.numbers.map(n => String(n).padStart(2, '0')).join(' - ')}`
-            ).join('\n');
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); showMessage(`${generatedPortfolio.length} jogos copiados!`); } catch (_) {}
-            document.body.removeChild(ta);
+            const text = generatedPortfolio.map((g, i) => `Jogo ${String(i + 1).padStart(2, '0')} (${g.numbers.length} dez.): ${g.numbers.map(n => String(n).padStart(2, '0')).join(' - ')}`).join('\n');
+            navigator.clipboard?.writeText(text).then(() => showMessage(`${generatedPortfolio.length} jogos copiados!`)).catch(() => {});
         }
-
         function exportGamesToExcel() {
             if (!generatedPortfolio.length || typeof XLSX === 'undefined') return;
             const maxLen = Math.max(...generatedPortfolio.map(g => g.numbers.length));
-            const headers = ['Jogo', 'Qtd Dezenas'];
-            for (let b = 1; b <= maxLen; b++) headers.push(`Bola ${b}`);
-            headers.push('Soma', 'Pares', 'Ímpares', 'Primos', 'Múltiplos de 3', 'Linhas Cobertas');
-
-            const rows = [headers];
-            generatedPortfolio.forEach((g, idx) => {
-                const padded = [...g.numbers];
-                while (padded.length < maxLen) padded.push('');
-                rows.push([
-                    `Jogo ${String(idx + 1).padStart(2, '0')}`,
-                    g.numbers.length,
-                    ...padded,
-                    g.stats.sum,
-                    g.stats.evens,
-                    g.stats.odds,
-                    g.stats.primes,
-                    g.stats.mult3,
-                    g.stats.rowsCovered
-                ]);
-            });
-
+            const headers = ['Jogo', 'Qtd Dezenas', ...Array.from({ length: maxLen }, (_, b) => `Bola ${b + 1}`), 'Soma', 'Pares', 'Ímpares', 'Primos', 'Múltiplos de 3', 'Linhas Cobertas'];
+            const rows = [headers, ...generatedPortfolio.map((g, idx) => [
+                `Jogo ${String(idx + 1).padStart(2, '0')}`, g.numbers.length,
+                ...g.numbers, ...Array(Math.max(0, maxLen - g.numbers.length)).fill(''),
+                g.stats.sum, g.stats.evens, g.stats.odds, g.stats.primes, g.stats.mult3, g.stats.rowsCovered
+            ])];
             const wb = XLSX.utils.book_new();
-            const ws = XLSX.utils.aoa_to_sheet(rows);
-            XLSX.utils.book_append_sheet(wb, ws, 'Apostas_Monte_Carlo');
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'Apostas_Monte_Carlo');
             XLSX.writeFile(wb, 'Mega-Sena_MonteCarlo_Otimizado.xlsx');
-            showMessage(`Exportados ${generatedPortfolio.length} jogos para Mega-Sena_MonteCarlo_Otimizado.xlsx!`);
         }
 
-        if (quadrantSlider) {
-            quadrantSlider.addEventListener('input', (e) => setSliderMode(e.target.value));
-        }
-
+        quadrantSlider.addEventListener('input', (e) => setSliderMode(e.target.value));
         document.addEventListener('DOMContentLoaded', () => {
+            const cores = Math.min(Math.max(1, navigator.hardwareConcurrency || 4), 16);
+            document.getElementById('cpuThreadsBadge').textContent = `${cores} Web Workers ativos`;
             renderGrid();
             refreshHistoricalSummaryUI();
             syncSimulationVolumeUI(50000000);
             atualizarSimuladorApostas();
+            updateWheelingEstimate();
             carregarResumoArrecadacao();
             carregarChavesPix();
             carregarPesosIniciaisDoBanco();
